@@ -1,0 +1,184 @@
+import base64, io, json, os, sqlite3, time, uuid
+from fastapi import FastAPI, Form, HTTPException, UploadFile
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+from sarvamai import SarvamAI
+
+client = SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"])
+app = FastAPI()
+CODE = os.environ.get("APP_CODE", "")
+
+@app.middleware("http")
+async def lock(request, call_next):
+    # every API call is a POST or /patterns; the page files stay public
+    if CODE and (request.method == "POST" or request.url.path == "/patterns"):
+        if request.headers.get("x-code", "") != CODE:
+            return JSONResponse({"detail": "Wrong access code"}, status_code=401)
+    return await call_next(request)
+db = sqlite3.connect("saathi.db", check_same_thread=False)
+db.execute("CREATE TABLE IF NOT EXISTS reasons(task TEXT, reason TEXT)")
+VOICE = "en hi bn ta te kn ml mr gu pa od".split()
+REASONS = {"busy": "Busy with other work", "confused": "Confused or stuck", "big": "Task feels too big",
+           "mood": "Not in the mood", "sick": "Sick or emergency"}
+
+def llm(system, user):
+    r = client.chat.completions(model="sarvam-105b", reasoning_effort=None, messages=[
+        {"role": "system", "content": "You are Saathi, a kind study and task companion. Never scold or shame. "
+         "Reply in simple English, no markdown. " + system}, {"role": "user", "content": user}])
+    return r.choices[0].message.content.strip()
+
+def pick(state, question, options):
+    a = client.decisions.create(model="sarvam-prism", state=state, questions={
+        "q": {"type": "choice", "instructions": question, "criteria": options}}).answers["q"]
+    return a.choice
+
+class Text(BaseModel):
+    text: str
+    task: str = ""
+    extra: str = ""
+    speaker: str = ""
+
+@app.post("/plan")
+def plan(x: Text):
+    out = llm('Return only a JSON list: [{"task":str,"time":"HH:MM" or "","minutes":int,'
+              '"proof":str,"type":"study"|"bill"|"call"|"other"}]. 24-hour time. Never invent a time. '
+              '"proof" is what the user says they will show or do to prove the task is done. Use "" if not said. '
+              'If the task is a break (the user says break in any language), set "proof" to "" and "type" to "break". '
+              'A break never needs proof. If the text only asks about pending tasks or says to keep tasks pending, and gives no new task, return [].', x.text)
+    items = json.loads(out[out.find("["):out.rfind("]") + 1])
+    for it in items:
+        if it.get("type") == "break" or "break" in str(it.get("task", "")).lower():
+            it["proof"] = ""
+            it["type"] = "break"
+    return items
+
+@app.post("/cannot")
+def cannot(x: Text):
+    key = pick(f"Task: {x.task}\nReason: {x.text}", "Why can they not do it now?", REASONS)
+    db.execute("INSERT INTO reasons VALUES(?,?)", (x.task, key))
+    db.commit()
+    fixed = {"busy": "Okay, it stays pending for today. What new time works?",
+             "mood": "Is this a real reason? Try just 2 minutes with me.",
+             "sick": "Take care. I will move it, no pushing. Choose a new time when you are ready."}
+    reply = fixed.get(key) or llm("Explain the task or break it into small steps." if key == "confused"
+                                  else "Give only a 2-minute first step.", f"Task: {x.task}\n{x.text}")
+    return {"reason": key, "reply": reply}
+
+@app.post("/question")
+def question(x: Text):
+    return {"reply": llm("Ask ONE short follow-up question testing understanding.",
+                         f"Task: {x.task}\nStudent explained: {x.text}\nPage: {x.extra}")}
+
+@app.post("/check")
+def check(x: Text):
+    state = f"Task: {x.task}\nExpected proof: {x.extra or 'not set'}\nProof given by the user: {x.text}"
+    mark = pick(state, "Does the proof given match the SAME topic as the task, and does it show the task was really done or the topic was understood correctly?",
+                {"clear": "The proof is about the same topic as the task AND shows the task was done or the topic was understood correctly. For an explanation, the main facts are correct and fit the task topic. A wrong topic, unrelated notes, a document for another subject, or random words is NEVER clear.",
+                 "partly": "The proof is about the same topic as the task but is vague, too short, or has one small mistake. It needs one small follow-up question.",
+                 "no": "The proof is about a different topic than the task, is unrelated, is random text, has no readable content, is empty, or gives no evidence that the task was done. If the task asks to study a topic and the proof explains a different topic, choose no."})
+    reply = llm("You are a strict but kind teacher checking a student's proof for a task. "
+                "The proof can be a document or an explanation of the topic in the student's own words. "
+                "First check if the proof is about the SAME topic as the task. If it explains a different topic or is unrelated, the verdict is no. "
+                "If it is about a document, check if the document content matches the task topic. "
+                "Reply in 1 or 2 short sentences, simple English, no markdown. "
+                "If clear: praise the student and say the task is ticked. "
+                "If partly: say what is missing or wrong and ask one small question about the topic. "
+                "If no: say that the proof is not about this task or topic, and what proof is needed.", f"{state}\nVerdict: {mark}")
+
+@app.post("/help")
+def help_(x: Text):
+    prompt = {"call": "Prepare 4 short lines to say on this call, then invite them to rehearse.",
+              "study": "Make 3 quick questions. Suggest 20 minutes study, 5 minutes break.",
+              "bill": "State the amount and due date if present. The user pays themselves. Never ask for OTP or PIN."}
+    return {"reply": llm(prompt.get(x.extra, "Give a short if-then plan."), f"Task: {x.task}\n{x.text}")}
+
+@app.get("/patterns")
+def patterns():
+    rows = db.execute("SELECT reason, COUNT(*) FROM reasons GROUP BY reason ORDER BY 2 DESC").fetchall()
+    return {"reply": "Most common blocker: " + REASONS[rows[0][0]] if rows else "No blockers yet."}
+
+@app.post("/say")
+def say(x: Text):
+    lang, text = x.extra, x.text
+    if lang != "en-IN":
+        try:
+            text = client.text.translate(input=text[:2000], source_language_code="en-IN",
+                                         target_language_code=lang, model="sarvam-translate:v1").translated_text
+        except Exception:
+            pass
+    audio = None
+    if lang.split("-")[0] in VOICE:
+        speaker = x.speaker or "shubh"
+        # sarvamai 0.1.5x uses language_code (not target_language_code). Girl voice: priya.
+        for sp in (speaker, "shubh" if speaker != "shubh" else "priya"):
+            try:
+                audio = client.text_to_speech.convert(text=text[:2500], language_code=lang, speaker=sp,
+                                                      model="bulbul:v3", output_audio_codec="wav").audios[0]
+                break
+            except Exception:
+                audio = None
+    return {"text": text, "audio": audio}
+
+@app.post("/listen")
+def listen(file: UploadFile):
+    f = io.BytesIO(file.file.read())
+    f.name = file.filename
+    # transcribe, not translate: the user's own words are kept and shown as spoken
+    return {"text": client.speech_to_text.transcribe(file=f, model="saaras:v4", mode="transcribe").transcript}
+
+def _doc_text(node, out):
+    if isinstance(node, dict):
+        t = node.get("text")
+        if isinstance(t, str) and t.strip():
+            out.append(t.strip())
+        for k, v in node.items():
+            if k != "text":
+                _doc_text(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _doc_text(v, out)
+
+
+@app.post("/read")
+def read(file: UploadFile, lang: str = "en-IN"):
+    raw = file.file.read()
+    if (file.filename or "").lower().endswith(".txt"):
+        return {"text": raw.decode("utf-8", "ignore")[:6000]}
+    # Sarvam Document Parse (Sarvam Vision): OCR the PDF or photo and keep the text blocks.
+    job = client.doc_ai.parse(file=[(file.filename, raw, file.content_type)],
+                              idempotency_key=str(uuid.uuid4()),
+                              language=lang, output_format="md")
+    status = "running"
+    for _ in range(60):
+        status = str(client.doc_ai.get_status(job.job_id).status).lower()
+        if status not in ("pending", "running", "accepted"):
+            break
+        time.sleep(2)
+    if "completed" not in status:
+        raise HTTPException(502, "Could not read the document")
+    res = client.doc_ai.get_results(job.job_id)
+    data = res.model_dump() if hasattr(res, "model_dump") else json.loads(res.json())
+    out = []
+    _doc_text(data, out)
+    text = "\n".join(out).strip()
+    if not text:
+        raise HTTPException(422, "No readable text found in the document")
+    return {"text": text[:6000]}
+
+class Chat(BaseModel):
+    name: str
+    habit: str
+    history: list  # [{"role": "user", "content": "..."}]
+
+@app.post("/checkin")
+def checkin(c: Chat):
+    path = os.path.join(os.path.dirname(__file__), "coach.txt")
+    with open(path, encoding="utf-8") as f:
+        prompt = f.read().replace("{name}", c.name).replace("{habit}", c.habit)
+    start = [{"role": "user", "content": "(The call has connected.)"}]
+    r = client.chat.completions(model="sarvam-105b", reasoning_effort=None,
+        messages=[{"role": "system", "content": prompt}] + start + c.history)
+    return {"reply": r.choices[0].message.content}
+
+app.mount("/", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "..", "frontend"), html=True))
