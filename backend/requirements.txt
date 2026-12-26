@@ -1,4 +1,4 @@
 fastapi
 uvicorn
 python-multipart
-sarvamai>=0.1.43
+sarvamai==0.1.52

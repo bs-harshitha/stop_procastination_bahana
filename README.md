@@ -1,4 +1,4 @@
-# Bahaana
+# Bahana
  
 **Say it. Do it. Prove it.** A voice buddy in Indian languages that helps you start and finish your tasks.
  

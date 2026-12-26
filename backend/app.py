@@ -18,13 +18,26 @@ async def lock(request, call_next):
     return await call_next(request)
 db = sqlite3.connect("saathi.db", check_same_thread=False)
 db.execute("CREATE TABLE IF NOT EXISTS reasons(task TEXT, reason TEXT)")
-VOICE = "en hi bn ta te kn ml mr gu pa od".split()
+VOICE = "en hi bn ta te kn ml mr gu pa od ur".split()
+SPEAKERS = {
+    "en-IN": ("priya", "shubh_en_narration", "shubh"),
+    "hi-IN": ("priya_hi_recovery", "aayan_hi_conversational", "priya", "shubh_hi_customer"),
+    "bn-IN": ("roopa_bn_conversational", "bimal_bn_suspense", "priya"),
+    "ta-IN": ("gokul_ta_narration", "vijay_ta_narration", "priya"),
+    "te-IN": ("kavitha_te_conversation", "kavitha_te_narration", "priya"),
+    "kn-IN": ("chaitra_kn_conversation", "chaitra_kn_narration", "priya"),
+    "ml-IN": ("ishita", "priya", "shubh"),
+    "mr-IN": ("ishita_mr_conversational", "mrunal_mr_narration", "priya"),
+    "gu-IN": ("pooja_gu_conversational", "bhavik_gu_conversation", "priya"),
+    "pa-IN": ("anand_pa_conversation", "harpreet_pa_narration", "priya"),
+    "od-IN": ("priya", "shubh"),
+}
 REASONS = {"busy": "Busy with other work", "confused": "Confused or stuck", "big": "Task feels too big",
            "mood": "Not in the mood", "sick": "Sick or emergency"}
 
 def llm(system, user):
     r = client.chat.completions(model="sarvam-105b", reasoning_effort=None, messages=[
-        {"role": "system", "content": "You are Saathi, a kind study and task companion. Never scold or shame. "
+        {"role": "system", "content": "You are Bahana, a kind study and task companion. Never scold or shame. "
          "Reply in simple English, no markdown. " + system}, {"role": "user", "content": user}])
     return r.choices[0].message.content.strip()
 
@@ -108,24 +121,64 @@ def say(x: Text):
         except Exception:
             pass
     audio = None
-    if lang.split("-")[0] in VOICE:
-        speaker = x.speaker or "shubh"
-        # sarvamai 0.1.5x uses language_code (not target_language_code). Girl voice: priya.
-        for sp in (speaker, "shubh" if speaker != "shubh" else "priya"):
+    if lang in SPEAKERS:
+        requested = x.speaker if x.speaker in SPEAKERS[lang] else None
+        speakers = (requested,) + SPEAKERS[lang] if requested else SPEAKERS[lang]
+        last_error = None
+        for sp in dict.fromkeys(speakers):
             try:
-                audio = client.text_to_speech.convert(text=text[:2500], language_code=lang, speaker=sp,
-                                                      model="bulbul:v3", output_audio_codec="wav").audios[0]
-                break
-            except Exception:
-                audio = None
-    return {"text": text, "audio": audio}
+                response = client.text_to_speech.convert(text=text[:2500], language_code=lang, speaker=sp,
+                                                         model="bulbul:v3", output_audio_codec="wav")
+                if getattr(response, "audios", None):
+                    audio = response.audios[0]
+                    break
+            except Exception as exc:
+                last_error = exc
+        if audio is None:
+            print("TTS unavailable:", lang, last_error)
+    else:
+        print("TTS unsupported language:", lang)
+        return {"text": text, "audio": None, "language": lang, "error": "server_tts_unsupported"}
+    return {"text": text, "audio": audio, "language": lang, "error": None if audio else "server_tts_unavailable"}
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "sarvam_key_configured": bool(os.environ.get("SARVAM_API_KEY"))}
 
 @app.post("/listen")
-def listen(file: UploadFile):
-    f = io.BytesIO(file.file.read())
-    f.name = file.filename
-    # transcribe, not translate: the user's own words are kept and shown as spoken
-    return {"text": client.speech_to_text.transcribe(file=f, model="saaras:v4", mode="transcribe").transcript}
+def listen(file: UploadFile, lang: str = "en-IN"):
+    raw = file.file.read()
+    if not raw:
+        raise HTTPException(400, "Empty audio recording")
+    if len(raw) < 1024:
+        raise HTTPException(400, "Recording is too short or empty")
+    f = io.BytesIO(raw)
+    f.name = file.filename or "voice.webm"
+    supported = {"unknown", "hi-IN", "bn-IN", "kn-IN", "ml-IN", "mr-IN", "od-IN", "pa-IN", "ta-IN", "te-IN", "en-IN", "gu-IN", "as-IN", "ur-IN"}
+    language_code = lang if lang in supported else "unknown"
+    filename = (file.filename or "").lower()
+    content_type = (file.content_type or "").lower()
+    if filename.endswith(".wav") or "wav" in content_type:
+        codec = "wav"
+    elif filename.endswith(".mp4") or "mp4" in content_type:
+        codec = "mp4"
+    elif filename.endswith(".m4a") or "m4a" in content_type:
+        codec = "x-m4a"
+    elif "opus" in content_type:
+        codec = "opus"
+    else:
+        codec = "webm"
+    try:
+        result = client.speech_to_text.transcribe(
+            file=f,
+            model="saaras:v4",
+            mode="transcribe",
+            language_code=language_code,
+            input_audio_codec=codec,
+        )
+        return {"text": (getattr(result, "transcript", "") or "").strip(), "language": language_code}
+    except Exception as exc:
+        raise HTTPException(502, f"Speech transcription failed: {exc}")
 
 def _doc_text(node, out):
     if isinstance(node, dict):

@@ -1,2 +1,2 @@
-{"name":"Saathi","short_name":"Saathi","description":"Day-wise voice task buddy with a pet that reminds you and asks for proof","start_url":"/","scope":"/","display":"standalone","orientation":"portrait","background_color":"#fdf5ea","theme_color":"#3d3292",
+{"name":"Bahana","short_name":"Bahana","description":"Day-wise voice task buddy with a pet that reminds you and asks for proof","start_url":"/","scope":"/","display":"standalone","orientation":"portrait","background_color":"#931221","theme_color":"#3d3292",
 "icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

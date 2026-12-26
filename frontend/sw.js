@@ -1,5 +1,5 @@
 // network first, cached page as fallback. New versions take over at once.
-const CACHE = "saathi-v10";
+const CACHE = "bahana-v25";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {

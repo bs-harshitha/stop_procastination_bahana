@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Saathi</title>
+<title>Bahana</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#3d3292">
+<meta name="theme-color" content="#931221">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Saathi">
+<meta name="apple-mobile-web-app-title" content="Bahana">
 <style>
-:root{color-scheme:light dark;--bg:#F7EBDD;--ink:#32134D;--hot:#F8B72D;--card:#fff;--soft:#efe8ff;--violet:#8051B5;--orchid:#8051B5;--red:#e02b2b;--pink:#f491a4;--peach:#f9c29a;--sun:#faf3a6;--green:#4cb963;--deep:#32134D}
-@media(prefers-color-scheme:dark){:root{--bg:#1c1740;--ink:#f4f0ff;--hot:#F8B72D;--card:#262056;--soft:#372f78}}
+:root{color-scheme:light dark;--bg:#f1e5b9;--ink:#172a3a;--hot:#f8b72d;--card:#fff4d8;--soft:#cbd49d;--violet:#9f3f3a;--orchid:#9f3f3a;--red:#9f3f3a;--pink:#bd7f89;--peach:#c99258;--sun:#d4bd63;--green:#75a58f;--deep:#172a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#26352f;--ink:#f0e8c8;--hot:#d4bd63;--card:#34443e;--soft:#587c6d;--violet:#c87569;--orchid:#c87569;--red:#c87569;--pink:#95636d;--peach:#9f7045;--sun:#b59f50;--green:#587c6d;--deep:#172a3a}}
 *{box-sizing:border-box}
-html{background:var(--bg);overscroll-behavior:none}
-body{font:17px system-ui;background:var(--bg);color:var(--ink);max-width:480px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(196px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;touch-action:manipulation}
+html{background:#171217;overscroll-behavior:none}
+body{font:17px system-ui;background:var(--bg);color:var(--ink);max-width:480px;width:100%;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(196px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;touch-action:manipulation}
 input,textarea{-webkit-user-select:text;user-select:text}
+@media(min-width:600px){html{background:radial-gradient(circle at 50% 20%,#34273a 0,#171217 62%,#0d0b10 100%)}body{min-height:100dvh;box-shadow:0 0 0 1px rgba(255,244,216,.14),0 24px 80px rgba(0,0,0,.48)}.posterWord{font-size:92px}.posterMark{width:100%} }
+
 h1{font:700 42px Georgia,serif;margin:0 0 8px}
 h2{font:700 26px Georgia,serif;margin:0}
 button,input,select{font:inherit;color:inherit;background:transparent;border:2px solid var(--ink);border-radius:12px;padding:10px 12px}
@@ -38,8 +40,42 @@ button{cursor:pointer}
 .buddyGrid button[data-gender="boy"]{background:#728fa3}
 .buddyGrid button.sel{outline:3px solid #162638;outline-offset:2px;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #162638;font-weight:700}
 /* splash loading page */
+<<<<<<< HEAD
 #splash{position:fixed;inset:0;z-index:80;max-width:480px;margin:auto;background:#d8dfb3 url('/splash.jpg') center/cover no-repeat;transition:opacity .5s}
 #splash.out{opacity:0;pointer-events:none}
+=======
+#splash{--cream:#fff4d8;--gold:#d4bd63;--crimson:#931221;--navy:#172a3a;--rose:#bd7f89;--mint:#75a58f;--parchment:#f1e5b9;position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:480px;z-index:80;transform:translateX(-50%);display:grid;place-items:center;overflow:hidden;background:var(--pale)!important;color:var(--navy);padding:26px;text-align:center;isolation:isolate;transition:opacity .55s ease,visibility .55s}
+#splash::before{content:none}
+#splash::after{content:"";position:absolute;inset:-8%;z-index:-1;opacity:.96;transform:perspective(900px) rotateX(3deg) scale(1.04);box-shadow:inset 40px 40px 70px rgba(23,42,58,.16),inset -50px -55px 90px rgba(255,244,216,.28);background-image:linear-gradient(rgba(23,42,58,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(23,42,58,.16) 1px,transparent 1px),radial-gradient(circle at 92% 8%,rgba(212,189,99,.28) 0 70px,transparent 71px),radial-gradient(circle at 8% 52%,rgba(117,165,143,.24) 0 82px,transparent 83px),radial-gradient(circle at 84% 92%,rgba(189,127,137,.24) 0 74px,transparent 75px);background-size:24px 24px,24px 24px,100% 100%,100% 100%,100% 100%;mix-blend-mode:normal}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+body:has(#onboard:not(.hidden)) #splash,body:has(#app:not(.hidden)) #splash{display:none!important}
+.poster{position:relative;width:min(920px,100%);min-height:min(620px,calc(100dvh - 52px));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 30px 42px}
+.posterMark{width:100%;transform-origin:center;animation:springIn .82s cubic-bezier(.16,1.28,.35,1) both}
+.posterKicker{margin:0 0 10px;padding:4px 9px;border:2px solid var(--navy);box-shadow:3px 3px 0 var(--navy);background:var(--parchment);color:var(--navy);font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.posterWord{margin:0;max-width:100%;line-height:.82;white-space:nowrap;font-family:Impact,"Arial Black",Georgia,serif;font-size:clamp(52px,17vw,92px);font-weight:900;letter-spacing:.015em;color:var(--gold);text-transform:uppercase;-webkit-text-stroke:2px var(--navy);text-shadow:-1px 2px 0 var(--parchment),-5px 7px 0 var(--navy),5px 10px 0 var(--rose),8px 13px 0 var(--navy)}
+.loadingBlock{position:absolute;left:50%;bottom:18px;width:min(330px,70vw);transform:translateX(-50%)}
+.loadingLabel{display:block;margin-bottom:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
+#splashBar{height:10px;border:2px solid var(--navy);box-shadow:3px 3px 0 var(--rose);border-radius:999px;background:rgba(255,244,216,.12);overflow:hidden}
+#splashBar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--gold),var(--rose));box-shadow:0 0 10px rgba(248,183,45,.65);animation:load 1.7s .35s cubic-bezier(.22,.7,.32,1) forwards}
+.voiceWave{display:flex;align-items:center;justify-content:center;gap:5px;height:20px;margin:0 0 6px}
+.voiceWave i{display:block;width:3px;height:7px;border-radius:3px;background:var(--gold)}
+.voiceWave i:nth-child(2),.voiceWave i:nth-child(6){height:13px;animation:wave .8s ease-in-out infinite alternate}
+.voiceWave i:nth-child(3),.voiceWave i:nth-child(5){height:17px;animation:wave .65s ease-in-out .15s infinite alternate}
+.voiceWave i:nth-child(4){height:20px;animation:wave .72s ease-in-out .08s infinite alternate}
+.cornerOrnament{display:none}
+.cornerOrnament::before,.cornerOrnament::after{content:none}
+.cornerOrnament::after{inset:48px;border-radius:2px;transform:rotate(45deg)}
+.cornerOrnament.tl{top:-55px;left:-55px}
+.cornerOrnament.tr{top:-55px;right:-55px;transform:rotate(90deg)}
+.cornerOrnament.bl{bottom:-55px;left:-55px;transform:rotate(-90deg)}
+.cornerOrnament.br{bottom:-55px;right:-55px;transform:rotate(180deg)}
+@keyframes load{to{width:100%}}
+@keyframes springIn{0%{opacity:0;transform:scale(.82) rotate(-2deg)}60%{opacity:1;transform:scale(1.035) rotate(.5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes wave{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+@media(max-width:520px){#splash{padding:18px}#splash::before{inset:8px}.poster{min-height:calc(100dvh - 36px);padding:35px 10px 80px}.posterWord{-webkit-text-stroke:1.5px var(--navy);text-shadow:-1px 2px 0 var(--parchment),-4px 6px 0 var(--navy),4px 9px 0 var(--rose),7px 12px 0 var(--navy)}.cornerOrnament{width:110px;height:110px}.loadingBlock{bottom:22px}}
+@media(min-width:600px){.overlay,.addbar,.bottomNav,.grassWrap{width:480px!important}.overlay{left:50%!important;right:auto!important;transform:translateX(-50%)}.addbar,.bottomNav,.grassWrap{left:50%!important;right:auto!important;transform:translateX(-50%)}.bubble{max-width:448px}.pet{left:calc(50% - 232px)}#remindCard{max-width:456px}.bottomNav{border-radius:0}.overlay{max-width:480px}}
+@media(prefers-reduced-motion:reduce){#splash,.posterMark,#splashBar i,.voiceWave i{animation:none!important;transition-duration:.01ms!important}.posterMark{opacity:1;transform:none}#splashBar i{width:100%}.voiceWave i{transform:none}}
+>>>>>>> 388aaf4 (Update Bahana voice assistant and language support)
 /* onboarding steps */
 .dots{display:flex;gap:8px;justify-content:center;margin:0 0 18px}
 .dots span{width:36px;height:6px;border-radius:4px;background:var(--soft)}
@@ -219,7 +255,7 @@ ul{list-style:none;padding:0;margin:0}
 #remindCard button{flex:1;padding:9px 8px;border-radius:12px;font-weight:700;border:2px solid #2b2260;color:#2b2260}
 #remindCard .rgo{background:#2b2260;color:var(--hot)}
 
-/* ---------- Baahana retro styling ---------- */
+/* ---------- Bahana retro styling ---------- */
 .brand{font:700 26px Georgia,serif}
 .brandSub{font-style:italic;opacity:.8;margin:-4px 0 10px}
 .dayheadCenter{text-align:center}
@@ -251,6 +287,7 @@ ul{list-style:none;padding:0;margin:0}
 .task .tick{border-radius:10px}
 .task .rgo{margin-top:6px}
 .rgo{background:var(--violet);color:#fff;border:none;border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer}
+<<<<<<< HEAD
 /* retro notebook-paper Bahana theme for main to-do UI */
 html,body{background-color:#cfd8a8;color:#162638}
 body{background-image:linear-gradient(to right,rgba(22,38,56,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(22,38,56,.07) 1px,transparent 1px),linear-gradient(to right,transparent 22px,rgba(180,60,60,.45) 22px,rgba(180,60,60,.45) 23px,transparent 23px);background-size:20px 20px,20px 20px,100% 100%}
@@ -271,20 +308,85 @@ body{background-image:linear-gradient(to right,rgba(22,38,56,.07) 1px,transparen
 .bnav{background:#f9f0cf;border-top:2px solid #162638}
 .bnav button:first-child{background:#7aa48d;color:#162638}
 .bnav button:last-child{background:#d7b95c;color:#162638}
+=======
+
+/* ---------- Paper planner redesign ---------- */
+:root{--pale:#cbd49d;--paper:#fff4d8;--navy:#172a3a;--red:#931221;--yellow:#d4bd63;--orange:#c99258;--pink:#bd7f89;--mint:#75a58f;--blue:#55748a;--sky:#aebfc0;--graph:#75806a}
+html{background:var(--pale)!important}
+body{background-color:var(--pale);background-image:linear-gradient(rgba(23,42,58,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(23,42,58,.09) 1px,transparent 1px),radial-gradient(circle at 92% 8%,rgba(201,146,88,.26) 0 58px,transparent 59px),radial-gradient(circle at 8% 52%,rgba(117,165,143,.24) 0 70px,transparent 71px);background-size:24px 24px,24px 24px,100% 100%,100% 100%;color:var(--navy)!important;position:relative}
+body::before{content:"";position:fixed;left:max(16px,calc(50% - 224px));top:0;bottom:0;width:2px;background:rgba(159,63,58,.82);pointer-events:none;z-index:5}
+@media(max-width:479px){body::before{left:18px}}
+.hidden{display:none!important}
+.overlay{background:var(--pale)!important;background-image:linear-gradient(rgba(23,42,58,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(23,42,58,.09) 1px,transparent 1px),linear-gradient(135deg,rgba(212,189,99,.28) 0 12%,transparent 12% 75%,rgba(189,127,137,.22) 75%)!important;background-size:24px 24px,24px 24px,100% 100%!important;color:var(--navy)!important}
+.overlay .sheet,.overlay#onboard>div{background:var(--paper);border:2px solid var(--navy);border-radius:0!important;box-shadow:7px 7px 0 var(--navy);padding:18px}
+.overlay h1,.sheet h2{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--navy)}
+button,input,select{border:2px solid var(--navy);border-radius:6px;color:var(--navy);background:var(--paper)}
+.primary,.rgo{background:var(--navy)!important;border-color:var(--navy)!important;color:var(--paper)!important;box-shadow:3px 3px 0 var(--orange)}
+.langGrid button,.picks button{background:var(--paper);border:2px solid var(--navy);border-radius:4px;box-shadow:4px 4px 0 var(--navy)}
+.langGrid button:nth-child(6n+1){background:var(--yellow)}.langGrid button:nth-child(6n+2){background:var(--orange)}.langGrid button:nth-child(6n+3){background:var(--pink)}.langGrid button:nth-child(6n+4){background:var(--mint)}.langGrid button:nth-child(6n+5){background:var(--red);color:var(--paper)}.langGrid button:nth-child(6n+6){background:var(--paper)}
+.langGrid button.sel,.picks button.sel,.genderGrid button.sel{background:var(--yellow)!important;box-shadow:4px 4px 0 var(--navy)!important}
+.genderGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}.genderGrid button{padding:12px 8px;background:var(--pink);box-shadow:4px 4px 0 var(--navy)}.genderGrid button:nth-child(2){background:var(--mint)}.genderGrid button.sel{background:var(--yellow)!important}
+.top{background:linear-gradient(135deg,var(--yellow) 0 18%,var(--paper) 18% 82%,var(--mint) 82%)!important;border:2px solid var(--navy)!important;box-shadow:5px 5px 0 var(--navy);padding:8px 8px 6px!important;margin-bottom:8px}.brand{font-family:Georgia,"Times New Roman",serif!important;font-style:italic;font-size:27px!important}.brandSub{font-family:Georgia,"Times New Roman",serif;font-size:12px;color:var(--red)}
+.topbtns button,#settings,#calBtn{border:2px solid var(--navy)!important;border-radius:50%!important;background:var(--paper)!important;box-shadow:3px 3px 0 var(--navy)}
+#greet{display:none}.dayhead{position:relative;margin:6px 0 8px!important;min-height:112px;align-items:center;padding-left:82px}.dayheadCenter{padding-left:8px}.arrow{border-radius:50%!important;background:var(--paper)!important;box-shadow:3px 3px 0 var(--navy)}
+.dayheadCenter{flex:1}.dayheadCenter h2{font-family:Georgia,"Times New Roman",serif;font-size:19px;font-style:italic}.clockLabel{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1;font-style:italic;font-weight:700;color:var(--navy);margin:2px 0}.clockLabel small{display:block;font-family:Arial,sans-serif;font-size:11px;font-style:normal;font-weight:800;text-transform:uppercase;color:var(--red);letter-spacing:.08em}
+.buddySlot{position:absolute;left:0;top:-2px;width:112px;height:112px;z-index:31;pointer-events:none}.buddySlot .pet{position:absolute!important;left:0!important;bottom:auto!important;top:0;width:92px}.buddySlot .petbox{width:92px}.buddySlot .bubble{position:absolute;left:76px;bottom:8px;width:210px;max-width:210px;transform:none;background:var(--paper);border:2px solid var(--navy);border-radius:6px;box-shadow:4px 4px 0 var(--navy);color:var(--navy);font-size:12px;line-height:1.25;padding:7px 9px}
+#ymRow{display:none!important}.daysBar{justify-content:flex-start!important;border:2px solid var(--navy);background:var(--paper);box-shadow:5px 5px 0 var(--navy);padding:5px!important;gap:3px!important;margin:10px 0 12px}.daypill{flex:1;min-width:0!important;border:0!important;border-radius:3px!important;background:transparent!important;color:var(--navy)!important;padding:6px 2px!important;font-family:Arial,sans-serif}.daypill small{display:block;font-size:9px;text-transform:uppercase}.daypill b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:17px}.daypill.sel{background:var(--navy)!important;color:var(--paper)!important;box-shadow:none!important}
+#progressDash{display:none!important}.sumCards{display:flex!important;margin:10px 0 14px}.sumCard{border:2px solid var(--navy)!important;border-radius:4px!important;box-shadow:4px 4px 0 var(--navy);background:var(--paper)!important;color:var(--navy)!important}.sumCard .scIcon{display:none}.sumCard b{font-size:15px}.sumCard span{font-size:11px}
+.prog{display:none}.task{position:relative;border:2px solid var(--navy)!important;border-radius:5px!important;box-shadow:5px 5px 0 var(--navy)!important;margin:0 0 14px!important;padding:12px!important;color:var(--navy)!important;min-height:92px}.task:nth-of-type(4n+1){background:var(--yellow)!important}.task:nth-of-type(4n+2){background:var(--orange)!important}.task:nth-of-type(4n+3){background:var(--pink)!important}.task:nth-of-type(4n+4),.task:nth-of-type(8n){background:var(--mint)!important}.task.done{opacity:.68}.task:not(.done){filter:saturate(1.08) contrast(1.03)}.task.locked{border-style:solid!important}.task .tick{width:28px!important;height:28px!important;border:2px solid var(--navy)!important;border-radius:50%!important;background:var(--paper)!important;color:var(--navy)!important}.task .tick.on{background:var(--navy)!important;border-color:var(--navy)!important;color:var(--paper)!important}.task .name{font-size:16px!important}.chip{border:0!important;border-radius:0!important;padding:0!important;font-family:Georgia,"Times New Roman",serif;font-size:14px!important;font-style:italic}.tag{border:0!important;border-radius:3px!important;padding:3px 6px!important;font-size:9px!important;text-transform:uppercase}.tag.wait{background:var(--paper);color:var(--navy)}.tag.ok{background:var(--green);color:var(--navy)}.tag.miss{background:var(--red)!important;color:#fff!important}.proofLine{font-size:12px!important;opacity:.9!important}.rgo{border-radius:4px!important;padding:6px 10px!important;font-size:12px!important;box-shadow:2px 2px 0 var(--navy)}
+.empty{background:linear-gradient(135deg,var(--paper) 0 76%,var(--pink) 76%)!important;border:2px dashed var(--navy);box-shadow:4px 4px 0 var(--navy);border-radius:4px;color:var(--navy)}
+.ask{background:linear-gradient(135deg,var(--yellow) 0 18%,var(--paper) 18%)!important;border:2px solid var(--navy)!important;border-radius:4px!important;box-shadow:4px 4px 0 var(--navy);color:var(--navy)}
+.addbar{left:50%!important;right:auto!important;bottom:58px!important;transform:translateX(-50%);width:480px!important;background:var(--paper)!important;border-top:2px solid var(--navy)!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important}.addbar input{background:var(--paper);border:2px solid var(--navy);border-radius:4px}.addbar #send{display:none}#mic{position:fixed;right:max(18px,calc(50% - 222px));bottom:calc(66px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%!important;background:var(--red)!important;border:2px solid var(--navy)!important;color:var(--paper)!important;box-shadow:5px 5px 0 var(--orange)!important;font-size:24px!important;z-index:45}@media(max-width:479px){#mic{right:18px}}
+.bottomNav{background:linear-gradient(90deg,var(--mint) 0 50%,var(--yellow) 50%)!important;width:480px!important;left:50%!important;right:auto!important;transform:translateX(-50%);border-top:2px solid var(--navy)!important;color:var(--navy)!important;height:58px}.bnavItem{background:transparent!important;border:0!important;color:var(--navy)!important;font-family:Arial,sans-serif!important;font-size:12px!important}.bnavItem:nth-child(n+2):not(#bnavTrophy){display:none!important}.bnavItem:nth-child(1){border-right:2px solid var(--navy)!important}.bottomNav #bnavHome{font-size:0!important}.bottomNav #bnavTrophy{font-size:0!important}.bottomNav #bnavHome::before{content:"Today";font-size:12px}.bottomNav #bnavTrophy::before{content:"Summary";font-size:12px}
+.grassWrap{display:none}#bubble{z-index:32}.bubble:not(.buddySlot .bubble){position:fixed!important}
+#remindCard{background:linear-gradient(135deg,var(--yellow) 0 72%,var(--orange) 72%)!important;color:var(--navy)!important;border:2px solid var(--navy)!important;border-radius:6px!important;box-shadow:6px 6px 0 var(--navy)}#remindCard button{border:2px solid var(--navy)!important;color:var(--navy)!important}.sheet{background:linear-gradient(135deg,var(--paper) 0 82%,var(--pink) 82%)!important;color:var(--navy)!important}.calgrid button,.calgrid .wd{border:0!important}.calgrid button.sel{background:var(--navy)!important;color:var(--paper)!important}
+#summaryBtn{display:none!important}
+.sumCard:nth-of-type(1){background:var(--yellow)!important}.sumCard:nth-of-type(2){background:var(--pink)!important}.sumCard:nth-of-type(1){box-shadow:5px 5px 0 var(--navy)}.sumCard:nth-of-type(2){box-shadow:5px 5px 0 var(--navy)}
+.daypill:nth-of-type(7n+1){background:rgba(245,223,121,.32)!important}.daypill:nth-of-type(7n+3){background:rgba(142,205,184,.32)!important}.daypill:nth-of-type(7n+5){background:rgba(239,174,184,.32)!important}.daypill.sel{background:var(--navy)!important;color:var(--paper)!important}
+.calgrid button:nth-of-type(7n+2),.calgrid button:nth-of-type(7n+6){background:var(--pink)!important}.calgrid button:nth-of-type(7n+3){background:var(--yellow)!important}.calgrid button:nth-of-type(7n+4){background:var(--mint)!important}.calgrid button:nth-of-type(7n+5){background:var(--orange)!important}.calgrid button.sel{background:var(--navy)!important;color:var(--paper)!important}
+#remindCard .rgo{background:var(--navy)!important;color:var(--paper)!important}
+#splash{--cream:#fff4d8;--gold:#d4bd63;--crimson:#931221;--navy:#172a3a;--rose:#bd7f89;--mint:#75a58f;--parchment:#f1e5b9;background:var(--pale)!important;background-image:linear-gradient(rgba(23,42,58,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(23,42,58,.09) 1px,transparent 1px),radial-gradient(circle at 92% 8%,rgba(212,189,99,.28) 0 70px,transparent 71px),radial-gradient(circle at 8% 52%,rgba(117,165,143,.24) 0 82px,transparent 83px),radial-gradient(circle at 84% 92%,rgba(189,127,137,.22) 0 74px,transparent 75px)!important;background-size:24px 24px,24px 24px,100% 100%,100% 100%,100% 100%!important;box-shadow:inset 28px 24px 70px rgba(23,42,58,.12),inset -35px -30px 80px rgba(255,244,216,.34)!important;color:var(--navy)!important}#splash::before{content:none!important;border:0!important;box-shadow:none!important}#splash .posterWord{color:var(--crimson)!important;filter:drop-shadow(0 12px 5px rgba(23,42,58,.24));transform:perspective(700px) rotateX(-3deg) scale(1.02);-webkit-text-stroke:2px var(--navy)!important;text-shadow:-1px 2px 0 var(--parchment),-5px 7px 0 var(--navy),5px 10px 0 var(--rose),8px 13px 0 var(--navy)!important}#splash .posterTag{display:none!important}#splash .posterKicker,#splash .loadingLabel{color:var(--navy)!important}#splashBar{border:2px solid var(--navy)!important;box-shadow:3px 3px 0 var(--rose);background:var(--parchment)!important}#splashBar i{background:linear-gradient(90deg,var(--mint),var(--gold),var(--rose))!important}.cornerOrnament{display:none!important}
+@media(prefers-color-scheme:dark){:root{--pale:#26352f;--paper:#34443e;--navy:#f0e8c8;--red:#c87569;--yellow:#b59f50;--orange:#9f7045;--pink:#95636d;--mint:#587c6d;--graph:#9aab9e}body{color:var(--navy)!important}body::before{background:rgba(215,109,100,.75)}.top{background:linear-gradient(var(--pale) 78%,transparent)!important}.task,.overlay .sheet,.overlay#onboard>div,.daysBar,.sumCard,.empty,.ask{color:var(--navy)!important}.task .tick,.topbtns button,#settings,#calBtn{background:var(--paper)!important}.bottomNav,.addbar{background:var(--paper)!important}.tag.wait{background:var(--paper);color:var(--navy)}#mic{box-shadow:5px 5px 0 var(--orange)!important}}
+@media(max-width:520px){#splash .posterWord{-webkit-text-stroke:1.5px var(--navy)!important;text-shadow:-1px 2px 0 var(--parchment),-4px 6px 0 var(--navy),4px 9px 0 var(--rose),7px 12px 0 var(--navy)!important}.dayhead{padding-left:76px}.dayheadCenter{padding-left:0}.buddySlot{left:0;top:-2px}.posterWord{font-size:clamp(48px,17vw,92px)!important}.buddySlot{left:2px;top:76px}.buddySlot .bubble{left:68px;width:min(190px,calc(100vw - 126px));max-width:190px}.dayhead{min-height:108px}.clockLabel{font-size:30px}.addbar{width:100%!important}.bottomNav{width:100%!important}.task{margin-right:2px!important}}
+>>>>>>> 388aaf4 (Update Bahana voice assistant and language support)
 </style>
 </head>
 <body>
 
 <!-- loading page -->
+<<<<<<< HEAD
 <div id="splash"></div>
 <script>setTimeout(()=>{const s=document.getElementById("splash");if(s){s.classList.add("out");setTimeout(()=>s.classList.add("hidden"),550)}},1700);</script>
+=======
+<div id="splash" role="status" aria-label="Loading Bahana">
+  <div class="cornerOrnament tl" aria-hidden="true"></div>
+  <div class="cornerOrnament tr" aria-hidden="true"></div>
+  <div class="cornerOrnament bl" aria-hidden="true"></div>
+  <div class="cornerOrnament br" aria-hidden="true"></div>
+  <main class="poster">
+    <div class="posterMark">
+      <p class="posterKicker">Voice buddy</p>
+      <h1 class="posterWord">BAHANA</h1>
+    </div>
+    <div class="loadingBlock">
+      <div class="voiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="loadingLabel">Loading your proof loop...</span>
+      <div id="splashBar"><i></i></div>
+    </div>
+  </main>
+</div>
+>>>>>>> 388aaf4 (Update Bahana voice assistant and language support)
 
-<!-- first start: language -> gender + hair -->
+<!-- first start: gender -> language -->
 <div id="onboard" class="overlay hidden">
   <div id="langStep">
     <h1>Bahana</h1>
     <p class="lead">Choose who your buddy will be.</p>
+<<<<<<< HEAD
     <div id="buddyGrid" class="buddyGrid">
+=======
+    <div id="genderGrid" class="genderGrid">
+>>>>>>> 388aaf4 (Update Bahana voice assistant and language support)
       <button type="button" data-gender="girl">Girl buddy</button>
       <button type="button" data-gender="boy">Boy buddy</button>
     </div>
@@ -297,7 +399,7 @@ body{background-image:linear-gradient(to right,rgba(22,38,56,.07) 1px,transparen
 <!-- main app -->
 <div id="app" class="hidden">
   <header class="top">
-    <div class="brand">Baahana</div>
+    <div class="brand">Bahana</div>
     <div class="brandSub">Your AI Companion</div>
     <div class="topbtns">
       <button id="menuBtn" title="More options">⋮</button>
@@ -316,7 +418,9 @@ body{background-image:linear-gradient(to right,rgba(22,38,56,.07) 1px,transparen
     <div class="dayheadCenter">
       <h2 id="appTitle">My Tasks</h2>
       <div id="dateLabel">25 December</div>
+      <div id="clockLabel" class="clockLabel"></div>
       <div id="dateSub" class="sub">Today</div>
+      <div id="buddySlot" class="buddySlot"></div>
     </div>
     <button id="next" class="arrow" aria-label="Next day">›</button>
   </div>
@@ -406,22 +510,22 @@ body{background-image:linear-gradient(to right,rgba(22,38,56,.07) 1px,transparen
 
 <div class="grassWrap" aria-hidden="true">
   <svg class="grassSide l" viewBox="0 0 90 64">
-    <path d="M2 64 Q4 40 12 26 Q12 44 16 64Z" fill="#3fa35a"/>
-    <path d="M14 64 Q18 34 28 18 Q27 42 30 64Z" fill="#4cb963"/>
-    <path d="M28 64 Q32 42 42 32 Q40 48 44 64Z" fill="#3fa35a"/>
-    <path d="M40 64 Q44 40 54 24 Q53 46 56 64Z" fill="#4cb963"/>
-    <path d="M52 64 Q58 38 66 28 Q64 48 68 64Z" fill="#3fa35a"/>
-    <circle cx="26" cy="30" r="5" fill="#f491a4"/><circle cx="26" cy="30" r="2" fill="#faf3a6"/>
-    <circle cx="52" cy="36" r="4.5" fill="#faf3a6"/><circle cx="52" cy="36" r="1.8" fill="#f6a800"/>
+    <path d="M2 64 Q4 40 12 26 Q12 44 16 64Z" fill="#587c6d"/>
+    <path d="M14 64 Q18 34 28 18 Q27 42 30 64Z" fill="#75a58f"/>
+    <path d="M28 64 Q32 42 42 32 Q40 48 44 64Z" fill="#587c6d"/>
+    <path d="M40 64 Q44 40 54 24 Q53 46 56 64Z" fill="#75a58f"/>
+    <path d="M52 64 Q58 38 66 28 Q64 48 68 64Z" fill="#587c6d"/>
+    <circle cx="26" cy="30" r="5" fill="#bd7f89"/><circle cx="26" cy="30" r="2" fill="#fff4d8"/>
+    <circle cx="52" cy="36" r="4.5" fill="#fff4d8"/><circle cx="52" cy="36" r="1.8" fill="#d4bd63"/>
   </svg>
   <svg class="grassSide r" viewBox="0 0 90 64">
-    <path d="M2 64 Q4 40 12 26 Q12 44 16 64Z" fill="#3fa35a"/>
-    <path d="M14 64 Q18 34 28 18 Q27 42 30 64Z" fill="#4cb963"/>
-    <path d="M28 64 Q32 42 42 32 Q40 48 44 64Z" fill="#3fa35a"/>
-    <path d="M40 64 Q44 40 54 24 Q53 46 56 64Z" fill="#4cb963"/>
-    <path d="M52 64 Q58 38 66 28 Q64 48 68 64Z" fill="#3fa35a"/>
-    <circle cx="26" cy="30" r="5" fill="#f491a4"/><circle cx="26" cy="30" r="2" fill="#faf3a6"/>
-    <circle cx="52" cy="36" r="4.5" fill="#faf3a6"/><circle cx="52" cy="36" r="1.8" fill="#f6a800"/>
+    <path d="M2 64 Q4 40 12 26 Q12 44 16 64Z" fill="#587c6d"/>
+    <path d="M14 64 Q18 34 28 18 Q27 42 30 64Z" fill="#75a58f"/>
+    <path d="M28 64 Q32 42 42 32 Q40 48 44 64Z" fill="#587c6d"/>
+    <path d="M40 64 Q44 40 54 24 Q53 46 56 64Z" fill="#75a58f"/>
+    <path d="M52 64 Q58 38 66 28 Q64 48 68 64Z" fill="#587c6d"/>
+    <circle cx="26" cy="30" r="5" fill="#bd7f89"/><circle cx="26" cy="30" r="2" fill="#fff4d8"/>
+    <circle cx="52" cy="36" r="4.5" fill="#fff4d8"/><circle cx="52" cy="36" r="1.8" fill="#d4bd63"/>
   </svg>
 </div>
 
@@ -443,16 +547,19 @@ window.fetch=async(u,o={})=>{const send=()=>rawFetch(u,{...o,headers:{...o.heade
 
 const $=i=>document.getElementById(i), player=new Audio();
 const LANGS=[["en-IN","English","English"],["hi-IN","हिंदी","Hindi"],["bn-IN","বাংলা","Bengali"],["ta-IN","தமிழ்","Tamil"],["te-IN","తెలుగు","Telugu"],["kn-IN","ಕನ್ನಡ","Kannada"],["ml-IN","മലയാളം","Malayalam"],["mr-IN","मराठी","Marathi"],["gu-IN","ગુજરાતી","Gujarati"],["pa-IN","ਪੰਜਾਬੀ","Punjabi"],["od-IN","ଓଡ଼ିଆ","Odia"],["ur-IN","اردو","Urdu"]];
-const HAIRS=["#241c18","#5a3a24","#a5683a","#f0c35a","#e02b2b","#7b80f2","#f491a4","#23a9b8"];
+const HAIRS=["#241c18","#5a3a24","#a5683a","#d4bd63","#931221","#55748a","#bd7f89","#75a58f"];
 
-const api=async(u,o)=>{const r=await fetch(u,o);if(!r.ok){let d="";try{d=(await r.json()).detail||""}catch(e){}throw Error(typeof d==="string"&&d?d:"Failed: "+u)}return r.json()};
-const post=(u,text,extra="")=>api(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,task:draft?.task||verifyTask?.task||"",extra,speaker:petSpeaker()})});
+const api=async(u,o)=>{const r=await fetch(u,o);if(!r.ok){let d="";try{d=(await r.json()).detail||""}catch(e){}const err=Error(typeof d==="string"&&d?d:"Failed: "+u);err.status=r.status;throw err}return r.json()};
+const post=(u,text,extra="")=>api(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,task:draft?.task||verifyTask?.task||"",extra:extra||lang(),speaker:petSpeaker()})});
 
 let profile=JSON.parse(localStorage.getItem("saathiProfile")||"null");
+if(profile && typeof profile.lang!=="string")profile=null;
+if(profile && typeof profile.lang!=="string")profile=null;
+if(profile && !profile.lang){profile=null;localStorage.removeItem("saathiProfile");}
 let days=JSON.parse(localStorage.getItem("saathiDays")||"{}");
 let viewDate=new Date();viewDate.setHours(0,0,0,0);
 let mode="idle";           // idle | time | proof | verify
-let queue=[], draft=null, verifyTask=null, rec=null, obGender="", obHair="", obLang="";
+let queue=[], draft=null, verifyTask=null, rec=null, voiceRec=null, obGender="girl", obHair="", obLang="en-IN";
 
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
@@ -495,12 +602,13 @@ function browserSpeak(text,code){
     speechSynthesis.cancel();
     const lc=code||"en-IN",base=lc.split("-")[0],male=!wantsFemale();
     const vs=speechSynthesis.getVoices()||[], norm=v=>v.lang.replace("_","-");
-    const fit=vs.filter(v=>norm(v)===lc),near=vs.filter(v=>norm(v).startsWith(base)),en=vs.filter(v=>/^en/i.test(v.lang));
-    const pool=fit.length?fit:near.length?near:en.length?en:vs;
+    const fit=vs.filter(v=>norm(v)===lc),near=vs.filter(v=>norm(v).startsWith(base));
+    const pool=fit.length?fit:near;
     const F=/\b(female|woman|girl|heera|swara|kalpana|priya|neha|ananya|aditi|zira|samantha|susan|karen|tessa|anushka|manisha|vidya|arya|jenny|aria|sonia|natasha|kavya|ishita|shreya|ritu|pooja|simran|shruti|suhani|roopa|tanya)\b/i;
     const M=/\b(male|man|boy|ravi|madhav|arjun|karan|aditya|kabir|rahul|amit|dev|anand|daniel|alex|david|mark|george|james|rishi|guy|ryan|prabhat|shubh|hemant|madhur|kunal|mani|suman|varun|girish|sunny|rohan|ratan|soham|nilesh|jaspal|gokul|vijay|tarun|mohit|rehan|arnab|bimal|ashwin|deven|kalpit|nachiket|rustom|sarang|bhavik|aayan|ashutosh|manan|sumit|advait)\b/i;
     const want=male?M:F,no=male?F:M;
     const name=v=>v.name+" "+(v.voiceURI||"");
+    if(!pool.length)return false;
     const v=pool.find(v=>want.test(name(v))&&!no.test(name(v)))||pool.find(v=>want.test(name(v)))||pool.find(v=>!no.test(name(v)))||pool[0];
     const u=new SpeechSynthesisUtterance(text);
     if(v){u.voice=v;u.lang=v.lang}else u.lang=lc;
@@ -540,7 +648,22 @@ const GREET={
 "od-IN":{gm:"ଶୁଭ ସକାଳ",ga:"ଶୁଭ ମଧ୍ୟାହ୍ନ",ge:"ଶୁଭ ସନ୍ଧ୍ୟା"},
 "ur-IN":{gm:"صبح بخیر",ga:"دوپہر بخیر",ge:"شام بخیر"}
 };
-const greetKey=()=>{const h=new Date().getHours();return h<12?"gm":h<17?"ga":"ge"};
+const greetKey=()=>{const h=new Date().getHours();if(h<12)return "gm";if(h<17)return "ga";if(h<21)return "ge";return "gn"};
+const LOCAL_TIME_GREETINGS={
+"en-IN":["Good morning! Ready to make today productive?","Good afternoon! Let's make some progress today.","Good evening! What would you like to accomplish?","Good night! Let's wrap up your day."],
+"hi-IN":["सुप्रभात! आज को उत्पादक बनाने के लिए तैयार हैं?","शुभ दोपहर! चलिए आज प्रगति करें।","शुभ संध्या! आप आज क्या पूरा करना चाहेंगे?","शुभ रात्रि! चलिए अपना दिन पूरा करें।"],
+"bn-IN":["সুপ্রভাত! আজকে উৎপাদনশীল করতে প্রস্তুত?","শুভ অপরাহ্ণ! চলুন আজ এগিয়ে যাই।","শুভ সন্ধ্যা! আজ কী সম্পন্ন করতে চান?","শুভ রাত্রি! চলুন দিনটা শেষ করি।"],
+"ta-IN":["காலை வணக்கம்! இன்று சிறப்பாக செயல்பட தயாரா?","மதிய வணக்கம்! இன்று முன்னேறுவோம்।","மாலை வணக்கம்! இன்று என்ன செய்து முடிக்க விரும்புகிறீர்கள்?","இரவு வணக்கம்! இன்று நாம் முடிவுக்கு வருவோம்."],
+"te-IN":["శుభోదయం! ఈరోజు ఉత్పాదకంగా ఉండటానికి సిద్దంగా ఉన్నారా?","శుభ మధ్యాహ్నం! ఈరోజు ముందుకు సాగుదాం।","శుభ సాయంత్రం! ఈరోజు ఏం పూర్తి చేయాలనుకుంటున్నారు?","శుభరాత్రి! ఈరోజు మన పనులను ముగిద్దాం."],
+"kn-IN":["ಶುಭೋದಯ! ಇಂದು ಉತ್ಪಾದಕವಾಗಲು ಸಿದ್ಧರಿದ್ದೀರಾ?","ಶುಭ ಮಧ್ಯಾಹ್ನ! ಇಂದು ಮುಂದುವರಿಯೋಣ।","ಶುಭ ಸಂಜೆ! ಇಂದು ಏನು ಸಾಧಿಸಲು ಬಯಸುತ್ತೀರಿ?","ಶುಭ ರಾತ್ರಿ! ಇಂದು ನಮ್ಮ ದಿನವನ್ನು ಮುಗಿಸೋಣ."],
+"ml-IN":["സുപ്രഭാതം! ഇന്ന് ഉൽപ്പാദനപരമായി പോകാൻ തയ്യാറാണോ?","ശുഭ മധ്യാഹ്നം! ഇന്ന് മുന്നേറാം।","ശുഭ സായാഹ്നം! ഇന്ന് എന്ത് പൂർത്തിയാക്കാൻ ആഗ്രഹിക്കുന്നു?","ശുഭരാത്രി! ഇന്ന് ദിവസത്തെ അവസാനിപ്പിക്കാം."],
+"mr-IN":["सुप्रभात! आज उत्पादक दिवसासाठी तयार आहात?","शुभ दुपार! आज प्रगती करूया।","शुभ संध्याकाळ! आज तुम्ही काय पूर्ण करणार?","शुभ रात्री! आजचा दिवस संपवूया।"],
+"gu-IN":["સુપ્રભાત! આજે ઊર્જાવાન રહેવા તૈયાર છો?","શુભ બપોર! ચાલો આજે પ્રગતિ કરીએ।","શુભ સાંજ! આજે તમે શું પૂરું કરવું છો?","શુભ રાત્રિ! ચાલો આજે દિવસ સમાપ્ત કરીએ।"],
+"pa-IN":["ਸ਼ੁਭ ਸਵੇਰ! ਅੱਜ ਉਤਪਾਦਕ ਦਿਨ ਲਈ ਤਿਆਰ ਹੋ?","ਸ਼ੁਭ ਦੁਪਹਿਰ! ਅੱਜ ਅੱਗੇ ਵੱਧੀਏ।","ਸ਼ੁਭ ਸ਼ਾਮ! ਅੱਜ ਤੁਸੀਂ ਕੀ ਪੂਰਾ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?","ਸ਼ੁਭ ਰਾਤ! ਅੱਜ ਦਾ ਦਿਨ ਸਮੇਟੀਏ।"],
+"od-IN":["ଶୁଭ ସକାଳ! ଆଜି ଉତ୍ପାଦକ ଦିନ ପାଇଁ ପ୍ରସ୍ତୁତ କି?","ଶୁଭ ମଧ୍ୟାହ୍ନ! ଆଜି ଆଗକୁ ବଢ଼ିବା।","ଶୁଭ ସନ୍ଧ୍ୟା! ଆଜି କଣ ସାଧନ କରିବେ?","ଶୁଭ ରାତି! ଆଜି ଦିନକୁ ସମାପ୍ତ କରିବା।"],
+"ur-IN":["صبح بخیر! آج کو کاروبردار بنانے کے لیے تیار ہیں؟","دوپہر بخیر! چلیے آج پیش رفت کریں۔","شام بخیر! آج آپ کیا مکمل کرنا چاہتے ہیں؟","شب بخیر! چلیے آج کا دن ختم کریں۔"]
+};
+const localGreeting=()=>{const h=new Date().getHours(),i=h<12?0:h<17?1:h<21?2:3;return (LOCAL_TIME_GREETINGS[lang()]||LOCAL_TIME_GREETINGS["en-IN"])[i]};
 function phrase(code,key,vars){
   if(!vars&&GREET[code]&&GREET[code][key])return GREET[code][key];
   const P=PHRASES[code]||PHRASES["en-IN"],E=PHRASES["en-IN"];
@@ -550,6 +673,9 @@ function phrase(code,key,vars){
 }
 // Server voice first (Sarvam, in the pet's voice and your language), then browser voice in your language.
 async function speakNow(text,code,key,vars){
+  if(player&&player.paused===false)player.pause();
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  endTalk();
   try{
     const r=await post("/say",text,code);
     if(r.audio){
@@ -573,7 +699,7 @@ async function say(t,key,vars){
   const ok=await speakNow(t,code,key,vars);
   pendingSpeak=ok?null:{text:t,lang:code,key,vars};
 }
-const greeting=()=>{const h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"};
+const greeting=()=>{const h=new Date().getHours();if(h<12)return "Good morning! Ready to make today productive?";if(h<17)return "Good afternoon! Let's make some progress today.";if(h<21)return "Good evening! What would you like to accomplish?";return "Good night! Let's wrap up your day."};
 
 /* ---------- animated 3D-style pet ---------- */
 function mix(hex,amt){
@@ -588,8 +714,8 @@ function petSVG(){
     <linearGradient id="dEar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c6433"/><stop offset="1" stop-color="#6d4420"/></linearGradient>
     <radialGradient id="dMuzzle" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3e2"/><stop offset="1" stop-color="#f3d3ac"/></radialGradient>
     <radialGradient id="dIris" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#7a4c24"/><stop offset="1" stop-color="#231207"/></radialGradient>
-    <linearGradient id="dCollar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9db0"/><stop offset="1" stop-color="#e8557a"/></linearGradient>
-    <linearGradient id="dBall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#faf3a6"/><stop offset="1" stop-color="#f6a800"/></linearGradient>
+    <linearGradient id="dCollar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bd7f89"/><stop offset="1" stop-color="#931221"/></linearGradient>
+    <linearGradient id="dBall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d8"/><stop offset="1" stop-color="#d4bd63"/></linearGradient>
   </defs>`;
   const shadow=`<ellipse class="pshadow" cx="62" cy="166" rx="44" ry="7" fill="#000" opacity=".2"/>`;
   const tail=`<g class="tail"><path d="M30 104 C12 100 4 82 14 72 C18 68 25 70 23 76 C17 86 22 94 34 95 Z" fill="url(#dFur)" stroke="#8a5427" stroke-width="2" stroke-linejoin="round"/></g>`;
@@ -621,7 +747,7 @@ function petSVG(){
     ${ears}
     <ellipse cx="97" cy="74" rx="31" ry="29" fill="url(#dFur)"/>
     <path d="M88 47 Q94 38 100 44 Q104 37 108 46" fill="none" stroke="#c98544" stroke-width="3" stroke-linecap="round"/>
-    <g class="bow"><path d="M78 42 L64 32 L66 50 Z" fill="#f491a4" stroke="#d94a72" stroke-width="2" stroke-linejoin="round"/><path d="M78 42 L92 32 L90 50 Z" fill="#f491a4" stroke="#d94a72" stroke-width="2" stroke-linejoin="round"/><circle cx="78" cy="42" r="5" fill="#e8557a" stroke="#d94a72" stroke-width="2"/><circle cx="76.5" cy="40.5" r="1.6" fill="#fff" opacity=".7"/></g>
+    <g class="bow"><path d="M78 42 L64 32 L66 50 Z" fill="#bd7f89" stroke="#931221" stroke-width="2" stroke-linejoin="round"/><path d="M78 42 L92 32 L90 50 Z" fill="#bd7f89" stroke="#931221" stroke-width="2" stroke-linejoin="round"/><circle cx="78" cy="42" r="5" fill="#931221" stroke="#931221" stroke-width="2"/><circle cx="76.5" cy="40.5" r="1.6" fill="#fff4d8" opacity=".7"/></g>
     ${eyesOpen}${eyesHappy}${eyesSleep}
     <g fill="none" stroke="#3b271a" stroke-width="2" stroke-linecap="round"><path d="M79 67 l-6 -4"/><path d="M79 71 l-7 -1"/><path d="M115 67 l6 -4"/><path d="M115 71 l7 -1"/></g>
     ${muzzle}
@@ -647,6 +773,9 @@ function buildPet(){
   petSvgEl=$("petChar").querySelector(".psvg");
   petSvgEl.onclick=petClick;
   setState("idle");
+  if($("buddySlot")&&!$("buddySlot").contains($("pet"))){
+    $("buddySlot").append($("pet"),$("bubble"));
+  }
 }
 function petWalk(speed){
   const max=petMax();
@@ -692,7 +821,7 @@ function petClick(){
 function notify(title,body){
   try{
     if("Notification" in window&&Notification.permission==="granted"){
-      const n=new Notification(title,{body,icon:"icon.png",tag:"saathi-remind"});
+      const n=new Notification(title,{body,icon:"icon.png",tag:"bahana-remind"});
       n.onclick=()=>{window.focus();n.close()};
     }
   }catch(e){}
@@ -704,7 +833,8 @@ function remind(t){
   later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);
   navigator.vibrate?.([400,150,400]);
   showRemind(t);
-  notify("Saathi: start the task",`${t.task} · ${t.start} \u2013 ${t.end}`+(noProof(t)?"":` · Proof at end: ${t.proof||"\u2014"}`));
+  const proofLine=noProof(t)?"":" · Proof at end: "+(t.proof||"—");
+  notify("Bahana: start the task",`${t.task} · ${t.start} – ${t.end}${proofLine}`);
   say(noProof(t)?`Start the task: ${t.task}! From ${t.start} to ${t.end}.`:`Start the task: ${t.task}! From ${t.start} to ${t.end}. Proof is needed at the end: ${t.proof}`,noProof(t)?"startNo":"start",{task:t.task,start:t.start,end:t.end,proof:t.proof});
 }
 // Reminder when the task time is over and the task is still not done.
@@ -715,13 +845,13 @@ function remindEnd(t){
   later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);
   navigator.vibrate?.([400,150,400]);
   showRemind(t,true);
-  notify("Saathi: time is over \u2013 give proof",`${t.task} · ${t.start} \u2013 ${t.end} · You have 20 minutes to give proof`);
+  notify("Bahana: time is over \u2013 give proof",`${t.task} · ${t.start} \u2013 ${t.end} · You have 20 minutes to give proof`);
   say(`Time is over for ${t.task}! Give proof in 20 minutes to tick it.`,"over",{task:t.task,start:t.start,end:t.end,proof:t.proof});
 }
 // 20 minutes after the end time the task is still not ticked: lock it and keep it pending.
 function remindLock(t){
   navigator.vibrate?.([200,100,200]);
-  notify("Saathi: task locked \u2013 pending",`${t.task} · ${t.start} \u2013 ${t.end} · Proof time is over. The task is locked and stays pending`);
+  notify("Bahana: task locked \u2013 pending",`${t.task} · ${t.start} \u2013 ${t.end} · Proof time is over. The task is locked and stays pending`);
   say(`Time is over for ${t.task}. The task is locked and stays pending.`,"lock",{task:t.task});
 }
 let remTask=null, remTimer=null;
@@ -752,6 +882,8 @@ function ask(text,photo){
 
 /* ---------- render ---------- */
 function render(){
+  const clock=new Date();
+  $("clockLabel").innerHTML=clock.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+"<small>Planner clock</small>";
   const today=new Date();today.setHours(0,0,0,0);
   const diff=Math.round((viewDate-today)/864e5);
   try{$("dateLabel").textContent=viewDate.toLocaleDateString(lang(),{day:"numeric",month:"long"})}catch(e){$("dateLabel").textContent=viewDate.toLocaleDateString("en-IN",{day:"numeric",month:"long"})}
@@ -765,6 +897,7 @@ function render(){
   if(want!==petKey){petKey=want;buildPet()}
   renderList();
 }
+setInterval(()=>{if($("clockLabel"))$("clockLabel").innerHTML=new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+"<small>Planner clock</small>"},30000);
 function endDate(t,day=viewDate){
   const [y,m,d]=iso(day).split("-").map(Number);
   const [h,mi]=(t.end||t.start||"23:59").split(":").map(Number);
@@ -793,7 +926,7 @@ function renderList(){
     const meta=document.createElement("div");meta.className="meta";
     const time=document.createElement("span");time.className="chip";time.textContent=(t.start||"?")+" – "+(t.end||"?");
     const tag=document.createElement("span");tag.className="tag "+(t.done?"ok":lk||endDate(t)<now?"miss":"wait");
-    tag.textContent=t.done?"Done":lk?"\ud83d\udd12 Locked":endDate(t)<now?"Give proof":"Pending";
+    tag.textContent=t.done?"Done":lk||endDate(t)<now?"PAST DUE":"Pending";
     meta.append(time,tag);
     const proof=document.createElement("div");proof.className="proofLine";proof.textContent=noProof(t)?"No proof needed":"Proof needed: "+(t.proof||"—");
     body.append(name,meta,proof);
@@ -1009,7 +1142,7 @@ function renderDays(){
   for(let i=0;i<7;i++){
     const dt=new Date(start.getTime()+i*864e5),b=document.createElement("button");
     b.className="daypill"+(iso(dt)===iso(v)?" sel":"");
-    b.textContent=dt.getDate();
+    b.innerHTML="<small>"+dt.toLocaleDateString("en-IN",{weekday:"short"})+"</small><b>"+dt.getDate()+"</b>";
     b.setAttribute("aria-label",dt.toLocaleDateString("en-IN",{day:"numeric",month:"long"}));
     b.onclick=()=>{viewDate=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());render();};
     g.append(b);
@@ -1080,25 +1213,47 @@ function paintLangs(){
   }));
 }
 function openOnboard(){
+<<<<<<< HEAD
   obGender=profile?.gender||"girl";
   obLang=profile?.lang||"en-IN";
   $("onboard").scrollTop=0;
   paintBuddies();
+=======
+  obLang=profile?.lang||obLang||"en-IN";
+  obGender=profile?.gender||obGender||"girl";
+  if(!profile)obLang="en-IN";
+  $("onboard").scrollTop=0;
+  window.scrollTo(0,0);
+  document.querySelectorAll("#genderGrid button").forEach(b=>b.classList.toggle("sel",b.dataset.gender===obGender));
+>>>>>>> 388aaf4 (Update Bahana voice assistant and language support)
   paintLangs();
   $("onboard").classList.remove("hidden");
 }
 $("settings").onclick=openOnboard;
+document.querySelectorAll("#genderGrid button").forEach(b=>b.onclick=()=>{obGender=b.dataset.gender;document.querySelectorAll("#genderGrid button").forEach(x=>x.classList.toggle("sel",x===b))});
 $("langNext").onclick=()=>{
   unlock();
+<<<<<<< HEAD
   const gender=obGender||profile?.gender||"girl";
   profile={gender,lang:obLang||profile?.lang||"en-IN"};
+=======
+  obGender=obGender||"girl";
+  obLang=obLang||"en-IN";
+  profile={gender:obGender,lang:obLang};
+  localStorage.setItem("saathiSetupComplete","true");
+>>>>>>> 388aaf4 (Update Bahana voice assistant and language support)
   localStorage.setItem("saathiProfile",JSON.stringify(profile));
   $("onboard").classList.add("hidden");$("app").classList.remove("hidden");
+  window.scrollTo(0,0);
   petKey="";render();
   lastActive=Date.now();
   if("Notification" in window&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
+<<<<<<< HEAD
   const g=phrase(lang(),greetKey()), ge=greeting();
   say(ge+"! I am your "+gender+" pet. Tell me your tasks with time and proof.",gender==="boy"?"introBoy":"introGirl",{g});
+=======
+  say(localGreeting());
+>>>>>>> 388aaf4 (Update Bahana voice assistant and language support)
 };
 $("doc").onchange=e=>{const f=e.target.files[0];if(!f)return;
   (async()=>{
@@ -1121,32 +1276,75 @@ $("mic").onclick=()=>{
       rec.onstop=async()=>{
         s.getTracks().forEach(t=>t.stop());$("mic").classList.remove("rec");$("mic").textContent="🎤";
         try{
-          const type=rec.mimeType.split(";")[0],fd=new FormData();
+          const mime=rec.mimeType||"audio/webm";const type=mime.split(";")[0],fd=new FormData();
           fd.append("file",new Blob(parts,{type}),"a."+(type.includes("mp4")?"mp4":"webm"));
           bubble("Listening…");
-          const text=(await api("/listen",{method:"POST",body:fd})).text;
-          await handle(text);
-        }catch(err){bubble("Could not hear you. Check the mic or type your task.")}
+          const text=(await api("/listen?lang="+encodeURIComponent(lang()),{method:"POST",body:fd})).text;
+          if(!text?.trim())throw Error("No speech detected");
+          await handle(text.trim());
+        }catch(err){
+          if(err.status===502)bubble("Voice recognition service is unavailable. Check the Sarvam API key or try again.");
+          else if(err.status===400)bubble("No audio was recorded. Tap the mic and speak for longer.");
+          else if(err.message==="No speech detected")bubble("I did not hear anything. Tap the mic and speak for longer.");
+          else bubble("Could not hear you. Check the mic or type your task.");
+        }
       };
       rec.start();$("mic").classList.add("rec");$("mic").textContent="■";
-    }catch(err){bubble("Mic is blocked. Type your task instead.")}
+    }catch(err){
+      if(err.name==="NotAllowedError"){
+        bubble("Microphone permission is blocked. Allow microphone access or type your task.");
+        return;
+      }
+      const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(SpeechRecognition){
+        try{
+          voiceRec=new SpeechRecognition();
+          voiceRec.lang=lang();voiceRec.continuous=false;voiceRec.interimResults=false;voiceRec.maxAlternatives=1;
+          voiceRec.onstart=()=>{$("mic").classList.add("rec");$("mic").textContent="■";bubble("Listening…")};
+          voiceRec.onresult=e=>{const text=e.results?.[0]?.[0]?.transcript?.trim();if(text)handle(text).catch(x=>bubble(x.message))};
+          voiceRec.onend=()=>{$("mic").classList.remove("rec");$("mic").textContent="🎤"};
+          voiceRec.onerror=e=>{$("mic").classList.remove("rec");$("mic").textContent="🎤";bubble(e.error==="not-allowed"?"Microphone permission is blocked. Allow microphone access or type your task.":e.error==="no-speech"?"I did not hear anything. Tap the mic and try again.":"Could not hear you. Check microphone access or type your task.")};
+          voiceRec.start();
+          return;
+        }catch(e){}
+      }
+      bubble(err.name==="NotAllowedError"?"Microphone permission is blocked. Allow microphone access or type your task.":"Mic could not start. Check microphone access or type your task.")
+    }
   })();
 };
 
 /* ---------- boot: splash loading -> language -> tasks ---------- */
+<<<<<<< HEAD
 try{paintLangs()}catch(e){console.error(e)}
 setTimeout(()=>{
   const sp=$("splash");
   sp.classList.add("out");
   setTimeout(()=>sp.classList.add("hidden"),550);
   if(profile){
+=======
+const validLanguages=new Set(LANGS.map(([code])=>code));
+if(!profile || !validLanguages.has(profile.lang)){
+  profile=null;
+  obGender="girl";
+  obLang="en-IN";
+}
+paintLangs();
+const splashDuration=matchMedia("(prefers-reduced-motion: reduce)").matches?350:1700;
+setTimeout(()=>{
+  $("splash").classList.add("out");
+  setTimeout(()=>{$("splash").style.display="none";$("splash").setAttribute("hidden","")},550);
+  if(profile && profile.lang){
+>>>>>>> 388aaf4 (Update Bahana voice assistant and language support)
     $("onboard").classList.add("hidden");$("app").classList.remove("hidden");
     render();
-    setTimeout(()=>{if(mode==="idle")say(greeting()+"! Tap me for your next task.","welcome",{g:phrase(lang(),greetKey())})},400);
+    if(!sessionStorage.getItem("bahanaGreetingPlayed")){
+      sessionStorage.setItem("bahanaGreetingPlayed","true");
+      setTimeout(()=>{if(mode==="idle")say(localGreeting())},400);
+    }
   }else{
     $("app").classList.add("hidden");openOnboard();
   }
-},1700);
+},splashDuration);
 </script>
 </body>
 </html>
