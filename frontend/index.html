@@ -29,26 +29,26 @@ button{cursor:pointer}
 .hidden{display:none!important}
 .sub{font-size:14px;opacity:.75}
 /* onboarding */
-.overlay{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 10% 6%,rgba(249,194,154,.6) 0,transparent 30%),radial-gradient(circle at 92% 10%,rgba(244,145,164,.55) 0,transparent 28%),radial-gradient(circle at 85% 92%,rgba(250,243,166,.7) 0,transparent 34%),radial-gradient(circle at 8% 88%,rgba(123,128,242,.4) 0,transparent 28%),var(--bg);overflow:auto;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;max-width:480px;margin:auto}
+.overlay{position:fixed;inset:0;z-index:50;background:#f9f0cf;color:#162638;overflow:auto;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;max-width:480px;margin:auto}
+#langStep h1{font:italic 700 42px Georgia,serif;color:#162638;margin:0 0 10px}
+#langStep .lead{font:400 18px system-ui,sans-serif;color:#162638;margin:8px 0 10px}
+.buddyGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.buddyGrid button{padding:12px 10px;border-radius:8px;border:2px solid #162638;box-shadow:3px 3px 0 #162638;color:#162638;font:500 16px system-ui,sans-serif;transition:transform .1s,box-shadow .1s}
+.buddyGrid button[data-gender="girl"]{background:#d7b95c}
+.buddyGrid button[data-gender="boy"]{background:#728fa3}
+.buddyGrid button.sel{outline:3px solid #162638;outline-offset:2px;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #162638;font-weight:700}
 /* splash loading page */
-#splash{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,#7b80f2 0%,#3d3292 55%,#2b2260 100%);color:#fff;padding:24px;text-align:center;transition:opacity .5s}
+#splash{position:fixed;inset:0;z-index:80;max-width:480px;margin:auto;background:#d8dfb3 url('/splash.jpg') center/cover no-repeat;transition:opacity .5s}
 #splash.out{opacity:0;pointer-events:none}
-#splash h1{font:700 56px Georgia,serif;color:#fff;margin:4px 0 0;text-shadow:0 4px 0 rgba(0,0,0,.18)}
-#splash .tag{font-size:16px;opacity:.9}
-#splashPet{width:124px;height:164px}
-#splashPet .psvg{width:100%;pointer-events:none;cursor:default;animation:splashBob 1.5s ease-in-out infinite}
-#splashBar{width:190px;height:8px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:20px}
-#splashBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#faf3a6,#f9c29a,#f491a4);border-radius:6px;animation:load 1.6s ease forwards}
-@keyframes load{to{width:100%}}
-@keyframes splashBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
 /* onboarding steps */
 .dots{display:flex;gap:8px;justify-content:center;margin:0 0 18px}
 .dots span{width:36px;height:6px;border-radius:4px;background:var(--soft)}
 .dots span.on{background:var(--hot)}
-.langGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:52vh;overflow:auto;padding:2px;margin-bottom:16px}
-.langGrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:16px;background:var(--card);border:2px solid var(--ink);font-size:17px}
-.langGrid button small{font-size:12px;opacity:.7;font-family:system-ui}
-.langGrid button.sel{background:var(--sun);box-shadow:0 0 0 3px var(--orchid)}
+.langGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:46vh;overflow:auto;padding:4px 6px 6px 2px;margin-bottom:18px;border:2px solid #162638;border-radius:10px;background:#f9f0cf}
+.langGrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:8px;background:var(--lc,#d7b95c);border:2px solid #162638;box-shadow:3px 3px 0 #162638;color:#162638;font-size:17px;font-weight:500}
+.langGrid button small{font-size:12px;opacity:.8;font-family:system-ui;color:#162638}
+.langGrid button.sel{outline:3px solid #162638;outline-offset:1px;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #162638;font-weight:700}
+#langNext{background:#162638;color:#fff;border:2px solid #162638;border-radius:14px;box-shadow:0 4px 0 #d4a682;font-weight:700}
 .lead{font-size:20px;margin:6px 0 14px}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .picks button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:18px;background:var(--card)}
@@ -251,22 +251,43 @@ ul{list-style:none;padding:0;margin:0}
 .task .tick{border-radius:10px}
 .task .rgo{margin-top:6px}
 .rgo{background:var(--violet);color:#fff;border:none;border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer}
+/* retro notebook-paper Bahana theme for main to-do UI */
+html,body{background-color:#cfd8a8;color:#162638}
+body{background-image:linear-gradient(to right,rgba(22,38,56,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(22,38,56,.07) 1px,transparent 1px),linear-gradient(to right,transparent 22px,rgba(180,60,60,.45) 22px,rgba(180,60,60,.45) 23px,transparent 23px);background-size:20px 20px,20px 20px,100% 100%}
+.top{background:#f9f0cf;border:2px solid #162638;border-radius:10px;padding:8px 12px;box-shadow:3px 3px 0 #162638;margin-bottom:10px}
+.brand{font:italic 700 26px Georgia,serif;color:#162638}
+.brandSub{font:italic 400 13px Georgia,serif;color:#9c5a3c}
+#menuBtn,#calBtn,#settings,.arrow{background:#f9f0cf;color:#162638;border:2px solid #162638;box-shadow:2px 2px 0 #162638}
+.dayheadCenter h2{font:italic 700 24px Georgia,serif;color:#162638}
+.daysBar{background:#f9f0cf;border:2px solid #162638;border-radius:10px;padding:6px;box-shadow:3px 3px 0 #162638}
+.daysBar button.on,.daysBar .on{background:#162638;color:#fff;border-radius:6px}
+.card,.empty,.task{background:#f9f0cf;color:#162638;border:2px solid #162638;border-radius:10px;box-shadow:3px 3px 0 #162638}
+.empty{border-style:dashed}
+.bubble{background:#f9f0cf;color:#162638;border:2px solid #162638;box-shadow:3px 3px 0 #162638}
+#mic{background:#162638;color:#fff;border:2px solid #162638;box-shadow:3px 3px 0 #d4a682}
+.bar,.dock,.inputBar{background:#f9f0cf!important;border-top:2px solid #162638!important}
+.bar input,.dock input,.inputBar input,#txt{background:#f9f0cf!important;color:#162638!important;border:2px solid #162638!important}
+#send{background:#162638!important;color:#fff!important;border:2px solid #162638!important;box-shadow:2px 2px 0 #d4a682}
+.bnav{background:#f9f0cf;border-top:2px solid #162638}
+.bnav button:first-child{background:#7aa48d;color:#162638}
+.bnav button:last-child{background:#d7b95c;color:#162638}
 </style>
 </head>
 <body>
 
 <!-- loading page -->
-<div id="splash">
-  <div id="splashPet"></div>
-  <h1>Saathi</h1>
-  <div class="tag">Your study and task buddy</div>
-  <div id="splashBar"><i></i></div>
-</div>
+<div id="splash"></div>
+<script>setTimeout(()=>{const s=document.getElementById("splash");if(s){s.classList.add("out");setTimeout(()=>s.classList.add("hidden"),550)}},1700);</script>
 
 <!-- first start: language -> gender + hair -->
 <div id="onboard" class="overlay hidden">
   <div id="langStep">
-    <h1>Saathi</h1>
+    <h1>Bahana</h1>
+    <p class="lead">Choose who your buddy will be.</p>
+    <div id="buddyGrid" class="buddyGrid">
+      <button type="button" data-gender="girl">Girl buddy</button>
+      <button type="button" data-gender="boy">Boy buddy</button>
+    </div>
     <p class="lead">Choose the language your pet will speak.</p>
     <div id="langGrid" class="langGrid"></div>
     <button id="langNext" class="primary big">Start</button>
@@ -1040,8 +1061,17 @@ $("dayView").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:t
 $("dayView").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)shiftDay(dx<0?1:-1)},{passive:true});
 
 function paintLangs(){
-  $("langGrid").replaceChildren(...LANGS.map(([code,native,en])=>{
+const LANG_COLORS=["#d7b95c","#cc8b54","#c47f8c","#7aa48d","#b2c1c5","#f2e8c4"];
+function paintBuddies(){
+  $("buddyGrid").querySelectorAll("button").forEach(b=>{
+    b.classList.toggle("sel",b.dataset.gender===obGender);
+    b.onclick=()=>{obGender=b.dataset.gender;paintBuddies()};
+  });
+}
+function paintLangs(){
+  $("langGrid").replaceChildren(...LANGS.map(([code,native,en],i)=>{
     const b=document.createElement("button");b.className=code===obLang?"sel":"";
+    b.style.setProperty("--lc",LANG_COLORS[i%LANG_COLORS.length]);
     const s=document.createElement("span");s.textContent=native;
     const sm=document.createElement("small");sm.textContent=en;
     b.append(s,sm);
@@ -1050,22 +1080,25 @@ function paintLangs(){
   }));
 }
 function openOnboard(){
+  obGender=profile?.gender||"girl";
   obLang=profile?.lang||"en-IN";
   $("onboard").scrollTop=0;
+  paintBuddies();
   paintLangs();
   $("onboard").classList.remove("hidden");
 }
 $("settings").onclick=openOnboard;
 $("langNext").onclick=()=>{
   unlock();
-  profile={gender:"girl",lang:obLang||profile?.lang||"en-IN"};
+  const gender=obGender||profile?.gender||"girl";
+  profile={gender,lang:obLang||profile?.lang||"en-IN"};
   localStorage.setItem("saathiProfile",JSON.stringify(profile));
   $("onboard").classList.add("hidden");$("app").classList.remove("hidden");
   petKey="";render();
   lastActive=Date.now();
   if("Notification" in window&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
   const g=phrase(lang(),greetKey()), ge=greeting();
-  say(ge+"! I am your girl pet. Tell me your tasks with time and proof.","introGirl",{g});
+  say(ge+"! I am your "+gender+" pet. Tell me your tasks with time and proof.",gender==="boy"?"introBoy":"introGirl",{g});
 };
 $("doc").onchange=e=>{const f=e.target.files[0];if(!f)return;
   (async()=>{
@@ -1101,11 +1134,11 @@ $("mic").onclick=()=>{
 };
 
 /* ---------- boot: splash loading -> language -> tasks ---------- */
-paintLangs();
-$("splashPet").innerHTML=petSVG();
+try{paintLangs()}catch(e){console.error(e)}
 setTimeout(()=>{
-  $("splash").classList.add("out");
-  $("splashPet").innerHTML="";
+  const sp=$("splash");
+  sp.classList.add("out");
+  setTimeout(()=>sp.classList.add("hidden"),550);
   if(profile){
     $("onboard").classList.add("hidden");$("app").classList.remove("hidden");
     render();
