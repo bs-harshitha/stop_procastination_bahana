@@ -5,7 +5,30 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sarvamai import SarvamAI
 
-client = SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"])
+# Load a project-local environment file only if it exists. Environment variables
+# set in the terminal take precedence.
+def load_project_env():
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for path in (os.path.join(base, ".env"), os.path.join(base, "backend", ".env")):
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, "r", encoding="utf-8") as env_file:
+                for line in env_file:
+                    line = line.strip()
+                    if not line or line.startswith("#") or "=" not in line:
+                        continue
+                    key, value = line.split("=", 1)
+                    key = key.strip()
+                    value = value.strip().strip('"').strip("'")
+                    if key and key not in os.environ:
+                        os.environ[key] = value
+        except OSError:
+            pass
+
+load_project_env()
+SARVAM_KEY = os.environ.get("SARVAM_API_KEY")
+client = SarvamAI(api_subscription_key=SARVAM_KEY) if SARVAM_KEY else None
 app = FastAPI()
 CODE = os.environ.get("APP_CODE", "")
 
@@ -36,6 +59,8 @@ REASONS = {"busy": "Busy with other work", "confused": "Confused or stuck", "big
            "mood": "Not in the mood", "sick": "Sick or emergency"}
 
 def llm(system, user):
+    if client is None:
+        raise HTTPException(503, "Sarvam API key is not configured")
     r = client.chat.completions(model="sarvam-105b", reasoning_effort=None, messages=[
         {"role": "system", "content": "You are Bahana, a kind study and task companion. Never scold or shame. "
          "Reply in simple English, no markdown. " + system}, {"role": "user", "content": user}])
@@ -54,7 +79,8 @@ class Text(BaseModel):
 
 @app.post("/plan")
 def plan(x: Text):
-    out = llm('Return only a JSON list: [{"task":str,"time":"HH:MM" or "","minutes":int,'
+    language = x.extra or "en-IN"
+    out = llm('Respond in the selected language: ' + language + '. Return only a JSON list: [{"task":str,"time":"HH:MM" or "","minutes":int,'
               '"proof":str,"type":"study"|"bill"|"call"|"other"}]. 24-hour time. Never invent a time. '
               '"proof" is what the user says they will show or do to prove the task is done. Use "" if not said. '
               'If the task is a break (the user says break in any language), set "proof" to "" and "type" to "break". '
@@ -99,6 +125,15 @@ def check(x: Text):
                 "If partly: say what is missing or wrong and ask one small question about the topic. "
                 "If no: say that the proof is not about this task or topic, and what proof is needed.", f"{state}\nVerdict: {mark}")
 
+@app.post("/intent")
+def intent(x: Text):
+    language = x.extra or "en-IN"
+    reply = llm(
+        "Reply in the selected language: " + language + ". You are Bahana, a kind productivity companion. Understand greetings, task requests, reminders, excuses, procrastination, completion updates, stuck/help requests, and progress questions. Give one short helpful response, no markdown.",
+        f"Selected language: {language}\nUser said: {x.text}",
+    )
+    return {"reply": reply, "language": language}
+
 @app.post("/help")
 def help_(x: Text):
     prompt = {"call": "Prepare 4 short lines to say on this call, then invite them to rehearse.",
@@ -113,6 +148,8 @@ def patterns():
 
 @app.post("/say")
 def say(x: Text):
+    if client is None:
+        return {"text": x.text, "audio": None, "error": "sarvam_key_missing"}
     lang, text = x.extra, x.text
     if lang != "en-IN":
         try:
@@ -135,18 +172,30 @@ def say(x: Text):
             except Exception as exc:
                 last_error = exc
         if audio is None:
-            print("TTS unavailable:", lang, last_error)
+            message=str(last_error or "TTS unavailable")
+            low=message.lower()
+            if "403" in message or "invalid_api_key" in low:
+                raise HTTPException(401, "Sarvam rejected the API key. Check SARVAM_API_KEY.")
+            if "429" in message:
+                raise HTTPException(429, "Sarvam TTS quota exceeded. Try again later.")
+            if "503" in message:
+                raise HTTPException(503, "Sarvam TTS is temporarily unavailable.")
+            raise HTTPException(502, f"Bulbul voice generation failed: {message}")
     else:
-        print("TTS unsupported language:", lang)
         return {"text": text, "audio": None, "language": lang, "error": "server_tts_unsupported"}
-    return {"text": text, "audio": audio, "language": lang, "error": None if audio else "server_tts_unavailable"}
+    return {"text": text, "audio": audio, "language": lang, "error": None}
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "sarvam_key_configured": bool(os.environ.get("SARVAM_API_KEY"))}
+    # Reload-safe health response; the key value is never returned.
+    if not SARVAM_KEY:
+        return {"status":"missing_key","sarvam_key_configured":False}
+    return {"status":"ok","sarvam_key_configured":True}
 
 @app.post("/listen")
 def listen(file: UploadFile, lang: str = "en-IN"):
+    if client is None:
+        raise HTTPException(503, "Sarvam API key is not configured")
     raw = file.file.read()
     if not raw:
         raise HTTPException(400, "Empty audio recording")
@@ -178,6 +227,16 @@ def listen(file: UploadFile, lang: str = "en-IN"):
         )
         return {"text": (getattr(result, "transcript", "") or "").strip(), "language": language_code}
     except Exception as exc:
+        message=str(exc)
+        low=message.lower()
+        if "403" in message or "invalid_api_key" in low:
+            raise HTTPException(401, "Sarvam rejected the API key. Check SARVAM_API_KEY.")
+        if "429" in message:
+            raise HTTPException(429, "Sarvam speech quota exceeded. Try again later.")
+        if "400" in message:
+            raise HTTPException(400, "Sarvam could not process this audio format or language.")
+        if "503" in message:
+            raise HTTPException(503, "Sarvam speech recognition is temporarily unavailable.")
         raise HTTPException(502, f"Speech transcription failed: {exc}")
 
 def _doc_text(node, out):
