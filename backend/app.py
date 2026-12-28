@@ -218,6 +218,46 @@ def help_(x: Text):
               "bill": "State the amount and due date if present. The user pays themselves. Never ask for OTP or PIN."}
     return {"reply": llm(prompt.get(x.extra, "Give a short if-then plan."), f"Task: {x.task}\n{x.text}")}
 
+def _fallback_tip(problem: str):
+    low = (problem or "").lower()
+    if any(k in low for k in ("overwhelm", "big", "scary", "anxious", "anxiety", "panic", "too much", "stress", "stressed", "nervous")):
+        return "overwhelmed", "Take one slow breath. You don't have to finish everything right now—just shrink it to a 2-minute first step, like opening the page and writing one line."
+    if any(k in low for k in ("tired", "sleepy", "exhaust", "low energy", "fatigue", "headache", "drained", "weak")):
+        return "tired", "Low energy is a real signal, not laziness. Drink a glass of water, stretch for 60 seconds, and try just 5 gentle minutes—or take a short planned rest."
+    if any(k in low for k in ("distract", "phone", "reel", "instagram", "youtube", "scroll", "focus", "concentrate")):
+        return "distracted", "Put your phone across the room or face-down on Do Not Disturb for just 15 minutes. Keep only one tab or notebook open and start a tiny 5-minute sprint."
+    if any(k in low for k in ("confus", "stuck", "hard", "difficult", "don't understand", "doubt", "lost", "tough")):
+        return "confused", "Being stuck means you hit a real puzzle, not that you failed. Write down the exact one question blocking you and spend 5 minutes checking just one example."
+    if any(k in low for k in ("bore", "mood", "lazy", "unmotivat", "don't feel", "procrastinat", "later", "kal se")):
+        return "bored", "Motivation usually shows up after you start, not before. Make a deal with yourself for just 5 minutes—once the timer starts, resistance drops fast."
+    if any(k in low for k in ("guilt", "sad", "bad", "failed", "behind", "late", "missed", "regret", "hopeless")):
+        return "guilty", "Drop yesterday's guilt—it only makes starting harder. Pick one tiny 5-minute win right now so you rebuild momentum gently."
+    return "stuck", "Start with the 5-minute rule: pick one tiny action you can finish in 5 minutes and decide your proof before you begin."
+
+@app.post("/tip")
+def tip(x: Text):
+    problem = (x.text or "").strip()
+    if not problem:
+        raise HTTPException(400, "Tell me how you feel or what problem you're facing.")
+    language = x.extra or "en-IN"
+    task_ctx = (x.task or "").strip()
+    emotion, fallback_text = _fallback_tip(problem)
+    if client is None:
+        return {"emotion": emotion, "tip": fallback_text, "language": language, "fallback": True}
+    try:
+        sys_prompt = (
+            f"Reply in the selected language ({language}) using its native script when non-English. "
+            "The user is sharing an emotion or problem causing procrastination. "
+            "Acknowledge their feeling warmly in one short phrase, then give ONE practical anti-procrastination tip "
+            "and ONE tiny 2-to-5-minute first step. Keep the entire reply to 2 or 3 short sentences, under 55 words, "
+            "plain text, no markdown, never scold."
+        )
+        user_prompt = f"Emotion or problem: {problem}" + (f"\nCurrent pending task: {task_ctx}" if task_ctx else "")
+        reply = llm(sys_prompt, user_prompt)
+        return {"emotion": emotion, "tip": reply, "language": language, "fallback": False}
+    except HTTPException:
+        return {"emotion": emotion, "tip": fallback_text, "language": language, "fallback": True}
+
 @app.post("/reason")
 def log_reason(x: Text):
     label_map = {

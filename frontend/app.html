@@ -395,6 +395,38 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
 .addbar,.bottomNav{width:min(520px,100%)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
 .grassWrap{width:min(520px,100%)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
 #remindCard{max-width:520px}
+/* ---------- Procrastination tips card & modal ---------- */
+.tipCard{margin:0 0 12px;padding:10px 12px;border:2px solid var(--navy);border-radius:4px;background:var(--paper);color:var(--navy);box-shadow:4px 4px 0 var(--navy);text-align:left;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.tipCard:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--navy)}
+.tipCardFoot{margin-top:8px;padding-top:6px;border-top:1.5px dashed var(--navy);display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;color:var(--red)}
+.tipVoiceBox{margin:10px 0 12px;padding:10px;border:2px solid var(--navy);border-radius:6px;background:rgba(117,165,143,.16);box-shadow:3px 3px 0 var(--navy)}
+.tipVoiceRow{display:flex;gap:8px;align-items:center}
+.tipVoiceRow input{flex:1;min-width:0;height:40px;padding:0 10px;border:2px solid var(--navy);border-radius:6px;background:var(--paper);color:var(--navy);font:inherit;font-size:14px}
+#tipMic{width:40px;height:40px;flex:0 0 40px;padding:0!important;border-radius:50%!important;background:var(--red)!important;color:var(--paper)!important;border:2px solid var(--navy)!important;box-shadow:2px 2px 0 var(--navy);display:inline-flex;align-items:center;justify-content:center;font-size:18px}
+#tipMic.rec{background:var(--navy)!important;color:var(--paper)!important}
+#tipAskSend{height:40px;padding:0 12px!important;flex:0 0 auto;border-radius:6px!important;font-size:13px;font-weight:800}
+.tipMoodChips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tipMoodChips button{padding:4px 8px;font-size:11.5px;font-weight:700;border:1.5px solid var(--navy);border-radius:999px;background:var(--paper);color:var(--navy)}
+.tipVoiceStatus{font-size:12px;margin:6px 0 0;min-height:16px;font-weight:700}
+.tipAnswer{margin-top:8px;padding:10px;border:2px solid var(--navy);border-radius:6px;background:var(--yellow);color:#172a3a;box-shadow:3px 3px 0 var(--navy)}
+.tipAnswerHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:12px;font-weight:800;text-transform:uppercase}
+.tipAnswer p{margin:0;font-size:13.5px;line-height:1.4;font-weight:600}
+.tipCardHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.tipCardLabel{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.tipCat{padding:2px 7px;border:1.5px solid var(--navy);border-radius:999px;background:var(--yellow);color:#172a3a;font-size:10px;font-weight:800;text-transform:uppercase}
+.tipActions{display:flex;gap:5px;align-items:center}
+.tipBtn{height:28px;min-width:28px;padding:0 8px!important;border:2px solid var(--navy)!important;border-radius:4px!important;background:var(--paper)!important;color:var(--navy)!important;font-size:12px!important;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--navy)}
+.tipCardTitle{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15px;font-weight:700;margin:0 0 3px;line-height:1.25}
+.tipCardText{margin:0;font-size:13px;line-height:1.4;opacity:.92}
+#tipsModal .sheet{max-height:84dvh;display:flex;flex-direction:column}
+.tipsFilter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tipsFilter button{padding:5px 10px;font-size:12px;font-weight:800;border:2px solid var(--navy);border-radius:999px;background:var(--paper);color:var(--navy);box-shadow:2px 2px 0 var(--navy)}
+.tipsFilter button.sel{background:var(--navy);color:var(--paper)}
+.tipsList{overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px;margin:0 0 12px}
+.tipItem{padding:10px 12px;border:2px solid var(--navy);border-radius:6px;background:var(--paper);color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
+.tipItemTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.tipItemTop b{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15px}
+.tipItem p{margin:0;font-size:13px;line-height:1.4}
 @media(min-width:860px){
   body{max-width:1040px!important;padding:18px 24px 140px}
   body::before{left:max(10px,calc(50% - 512px))}
@@ -534,6 +566,20 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
         <span class="stuckLeft">🆘 <b>I'm stuck</b> <small>Kal Se Rescue</small></span>
         <span id="stuckBadge" class="stuckBadge">⭐ 0</span>
       </button>
+
+      <div id="tipCard" class="tipCard" role="button" tabindex="0" aria-label="Procrastination tip — tap to speak your emotion or problem">
+        <div class="tipCardHead">
+          <span class="tipCardLabel">💡 Tip <span id="tipCategory" class="tipCat">Starting</span></span>
+          <div class="tipActions">
+            <button id="tipSpeak" class="tipBtn" type="button" title="Hear tip in your language" aria-label="Hear tip">🔊</button>
+            <button id="tipNext" class="tipBtn" type="button" title="Next tip" aria-label="Next tip">↻</button>
+            <button id="tipAllBtn" class="tipBtn" type="button" title="View all tips">All</button>
+          </div>
+        </div>
+        <div id="tipTitle" class="tipCardTitle"></div>
+        <p id="tipText" class="tipCardText"></p>
+        <div class="tipCardFoot"><span>🎤 Tap to share how you feel &amp; ask for a tip</span><span>→</span></div>
+      </div>
     </aside>
 
     <main class="appMain">
@@ -597,6 +643,39 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
       <button id="editCancel" type="button" class="ghost" style="margin-top:0">Cancel</button>
       <button id="editSave" type="button" class="primary">Save</button>
     </div>
+  </div>
+</div>
+
+<div id="tipsModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Tips to reduce procrastination">
+  <div class="sheet">
+    <h2>Beat Procrastination Tips</h2>
+    <div class="sub">Speak or type how you feel, or tap 🔊 on any tip below.</div>
+    <div class="tipVoiceBox">
+      <div class="tipVoiceRow">
+        <button id="tipMic" type="button" title="Speak your emotion or problem" aria-label="Speak your emotion or problem">🎤</button>
+        <input id="tipAskInput" type="text" placeholder="Say or type how you feel (e.g. tired, overwhelmed)…" autocomplete="off">
+        <button id="tipAskSend" type="button" class="primary">Ask</button>
+      </div>
+      <div id="tipMoodChips" class="tipMoodChips">
+        <button type="button" data-mood="I feel overwhelmed and the task feels too big">😰 Overwhelmed</button>
+        <button type="button" data-mood="I feel tired and low on energy">😴 Tired</button>
+        <button type="button" data-mood="I keep getting distracted by my phone">📱 Distracted</button>
+        <button type="button" data-mood="I feel confused and don't know where to start">😵 Confused</button>
+        <button type="button" data-mood="I feel bored and not in the mood">😐 Bored</button>
+        <button type="button" data-mood="I feel stressed and guilty about delaying">😔 Stressed</button>
+      </div>
+      <div id="tipVoiceStatus" class="tipVoiceStatus"></div>
+      <div id="tipAnswer" class="tipAnswer hidden">
+        <div class="tipAnswerHead">
+          <span>✨ Personalized Tip</span>
+          <button id="tipAnswerReplay" type="button" class="tipBtn" title="Hear this tip again" aria-label="Hear tip again">🔊</button>
+        </div>
+        <p id="tipAnswerText"></p>
+      </div>
+    </div>
+    <div id="tipsFilter" class="tipsFilter"></div>
+    <div id="tipsList" class="tipsList"></div>
+    <button id="tipsClose" type="button" class="primary big">Close</button>
   </div>
 </div>
 
@@ -1663,6 +1742,199 @@ setTimeout(()=>{
     $("app").classList.add("hidden");openOnboard();
   }
 },splashDuration);
+
+/* ---------- anti-procrastination tips ---------- */
+const PROCRASTINATION_TIPS=[
+  {cat:"Starting",title:"Use the 5-minute rule",text:"Promise yourself just 5 minutes on the task. Starting breaks resistance, and you can stop after 5 minutes if you still want to."},
+  {cat:"Starting",title:"Shrink the first step",text:"Break a scary task into one tiny action, like opening your notebook and writing the heading or solving just question 1."},
+  {cat:"Starting",title:"Decide your proof first",text:"Before starting, pick what proof finishes the task—a photo of notes, 3 bullet takeaways, or a screenshot. Clear finish lines beat vague plans."},
+  {cat:"Focus",title:"Park your phone out of reach",text:"Put your phone across the room or turn on Do Not Disturb for 20 minutes. Making distractions harder to reach beats relying on willpower."},
+  {cat:"Focus",title:"Close extra tabs first",text:"Keep only the one page, book, or file you need open. Less visual clutter helps your brain lock onto the task faster."},
+  {cat:"Focus",title:"Work in short sprints",text:"Set a 15 to 25 minute sprint followed by a 5 minute guilt-free break. A visible timer keeps your focus steady."},
+  {cat:"Energy",title:"Drink water and stretch for 60 seconds",text:"Feeling stuck is often low energy, not laziness. Stand up, sip water, and reset before trying again."},
+  {cat:"Energy",title:"Match hard tasks to peak energy",text:"Do heavy studying or deep work when your energy is highest, and save easy admin or chores for low-energy hours."},
+  {cat:"Mindset",title:"Name the blocker, not yourself",text:"Ask if the task feels too big, confusing, boring, distracting, or tiring—then use Kal Se Rescue instead of calling yourself lazy."},
+  {cat:"Mindset",title:"Forgive yesterday, win today",text:"Self-criticism makes procrastination worse. Let yesterday go and focus on finishing one small task today."}
+];
+const TIP_CATEGORIES=["All","Starting","Focus","Energy","Mindset"];
+let tipIdx=new Date().getDate()%PROCRASTINATION_TIPS.length;
+let tipFilterCat="All";
+function renderTipCard(){
+  const cur=PROCRASTINATION_TIPS[tipIdx];
+  $("tipCategory").textContent=cur.cat;
+  $("tipTitle").textContent=cur.title;
+  $("tipText").textContent=cur.text;
+}
+function renderTipsModal(){
+  const fWrap=$("tipsFilter");
+  fWrap.innerHTML="";
+  TIP_CATEGORIES.forEach(cat=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.textContent=cat;
+    if(cat===tipFilterCat)b.className="sel";
+    b.onclick=()=>{tipFilterCat=cat;renderTipsModal()};
+    fWrap.appendChild(b);
+  });
+  const list=$("tipsList");
+  list.innerHTML="";
+  PROCRASTINATION_TIPS.filter(t=>tipFilterCat==="All"||t.cat===tipFilterCat).forEach(item=>{
+    const card=document.createElement("div");
+    card.className="tipItem";
+    const top=document.createElement("div");
+    top.className="tipItemTop";
+    const title=document.createElement("b");
+    title.textContent=item.title;
+    const right=document.createElement("div");
+    right.className="tipActions";
+    const badge=document.createElement("span");
+    badge.className="tipCat";
+    badge.textContent=item.cat;
+    const spk=document.createElement("button");
+    spk.type="button";
+    spk.className="tipBtn";
+    spk.title="Hear tip in your language";
+    spk.setAttribute("aria-label","Hear tip: "+item.title);
+    spk.textContent="🔊";
+    spk.onclick=()=>{
+      $("tipsModal").classList.add("hidden");
+      unlock();
+      say(item.title+". "+item.text);
+    };
+    right.append(badge,spk);
+    top.append(title,right);
+    const p=document.createElement("p");
+    p.textContent=item.text;
+    card.append(top,p);
+    list.appendChild(card);
+  });
+}
+let tipRec=null,tipRecTimer=null,tipVoiceRec=null,lastVoiceTip="";
+function openTipsModal(focusInput){
+  tipFilterCat="All";
+  renderTipsModal();
+  $("tipsModal").classList.remove("hidden");
+  if(focusInput){setTimeout(()=>{try{$("tipAskInput").focus()}catch(e){}},60)}
+}
+function stopTipMic(){
+  clearTimeout(tipRecTimer);
+  try{if(tipRec?.state==="recording")tipRec.stop()}catch(e){}
+  try{if(tipVoiceRec)tipVoiceRec.stop()}catch(e){}
+  tipVoiceRec=null;
+  $("tipMic").classList.remove("rec");
+  $("tipMic").textContent="🎤";
+}
+function closeTipsModal(){
+  stopTipMic();
+  $("tipsModal").classList.add("hidden");
+}
+async function askTipForProblem(problemText){
+  const q=(problemText||"").trim();
+  if(!q){$("tipVoiceStatus").textContent="Say or type how you feel first.";return}
+  $("tipVoiceStatus").textContent="Finding a tip for you…";
+  $("tipAskSend").disabled=true;
+  const pend=dayTasks(viewDate).find(t=>t&&!t.done&&t.task);
+  try{
+    const r=await api("/tip",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text:q,task:pend?String(pend.task):"",extra:lang()})
+    });
+    const text=(r&&r.tip)||PROCRASTINATION_TIPS[tipIdx].text;
+    lastVoiceTip=text;
+    $("tipAnswerText").textContent=text;
+    $("tipAnswer").classList.remove("hidden");
+    $("tipVoiceStatus").textContent=r&&r.fallback?"Here is a quick tip for you:":"Spoken in your language.";
+    unlock();
+    say(text);
+  }catch(err){
+    const fallback=PROCRASTINATION_TIPS[tipIdx];
+    const text=fallback.title+". "+fallback.text;
+    lastVoiceTip=text;
+    $("tipAnswerText").textContent=text;
+    $("tipAnswer").classList.remove("hidden");
+    $("tipVoiceStatus").textContent="Using an offline tip:";
+    unlock();
+    say(text);
+  }finally{
+    $("tipAskSend").disabled=false;
+  }
+}
+$("tipCard").onclick=()=>openTipsModal(false);
+$("tipCard").addEventListener("keydown",e=>{if(e.target===$("tipCard")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openTipsModal(false)}});
+$("tipNext").onclick=e=>{e.stopPropagation();tipIdx=(tipIdx+1)%PROCRASTINATION_TIPS.length;renderTipCard()};
+$("tipSpeak").onclick=e=>{e.stopPropagation();unlock();const cur=PROCRASTINATION_TIPS[tipIdx];say(cur.title+". "+cur.text)};
+$("tipAllBtn").onclick=e=>{e.stopPropagation();openTipsModal(false)};
+$("tipAskSend").onclick=()=>askTipForProblem($("tipAskInput").value.trim());
+$("tipAskInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();askTipForProblem($("tipAskInput").value.trim())}});
+document.querySelectorAll("#tipMoodChips button").forEach(btn=>{
+  btn.onclick=()=>{
+    const mood=btn.dataset.mood||btn.textContent.trim();
+    $("tipAskInput").value=mood;
+    askTipForProblem(mood);
+  };
+});
+$("tipAnswerReplay").onclick=()=>{unlock();if(lastVoiceTip)say(lastVoiceTip)};
+$("tipMic").onclick=()=>{
+  unlock();lastActive=Date.now();
+  if(tipRec?.state==="recording"){clearTimeout(tipRecTimer);tipRec.stop();return}
+  if(tipVoiceRec){stopTipMic();return}
+  (async()=>{
+    try{
+      const s=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[];
+      tipRec=new MediaRecorder(s);
+      tipRec.ondataavailable=e=>parts.push(e.data);
+      tipRec.onstop=async()=>{
+        clearTimeout(tipRecTimer);
+        s.getTracks().forEach(t=>t.stop());
+        $("tipMic").classList.remove("rec");$("tipMic").textContent="🎤";
+        if(!parts.length){$("tipVoiceStatus").textContent="No audio recorded. Try again.";return}
+        try{
+          const mime=tipRec.mimeType||"audio/webm",type=mime.split(";")[0],fd=new FormData();
+          fd.append("file",new Blob(parts,{type}),"tip."+(type.includes("mp4")?"mp4":"webm"));
+          $("tipVoiceStatus").textContent="Listening…";
+          const text=(await api("/listen?lang="+encodeURIComponent(lang()),{method:"POST",body:fd})).text;
+          if(!text?.trim())throw Error("No speech detected");
+          $("tipAskInput").value=text.trim();
+          await askTipForProblem(text.trim());
+        }catch(err){
+          if(err.status===401)$("tipVoiceStatus").textContent="Sarvam authentication failed. Check the server API key.";
+          else if(err.status===429)$("tipVoiceStatus").textContent="Sarvam speech quota exceeded. Try again later.";
+          else if(err.status===503)$("tipVoiceStatus").textContent="Speech recognition is temporarily unavailable.";
+          else if(err.status===502)$("tipVoiceStatus").textContent="Voice recognition is unavailable. Type how you feel instead.";
+          else if(err.message==="No speech detected")$("tipVoiceStatus").textContent="I didn't hear anything. Tap 🎤 and speak clearly.";
+          else $("tipVoiceStatus").textContent="Could not hear you. Check mic access or type below.";
+        }
+      };
+      tipRec.start();
+      $("tipMic").classList.add("rec");$("tipMic").textContent="■";
+      $("tipVoiceStatus").textContent="🔴 Listening… share how you feel, then tap ■";
+      tipRecTimer=setTimeout(()=>{if(tipRec?.state==="recording")tipRec.stop()},30000);
+    }catch(err){
+      if(err.name==="NotAllowedError"){
+        $("tipVoiceStatus").textContent="Microphone permission is blocked. Allow mic access or type below.";
+        return;
+      }
+      const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(SpeechRecognition){
+        try{
+          tipVoiceRec=new SpeechRecognition();
+          tipVoiceRec.lang=lang();tipVoiceRec.continuous=false;tipVoiceRec.interimResults=false;tipVoiceRec.maxAlternatives=1;
+          tipVoiceRec.onstart=()=>{$("tipMic").classList.add("rec");$("tipMic").textContent="■";$("tipVoiceStatus").textContent="🔴 Listening…"};
+          tipVoiceRec.onresult=e=>{const text=e.results?.[0]?.[0]?.transcript?.trim();if(text){$("tipAskInput").value=text;askTipForProblem(text)}};
+          tipVoiceRec.onend=()=>{$("tipMic").classList.remove("rec");$("tipMic").textContent="🎤";tipVoiceRec=null};
+          tipVoiceRec.onerror=e=>{$("tipMic").classList.remove("rec");$("tipMic").textContent="🎤";tipVoiceRec=null;$("tipVoiceStatus").textContent=e.error==="not-allowed"?"Microphone permission is blocked. Allow mic access or type below.":e.error==="no-speech"?"I didn't hear anything. Tap 🎤 and try again.":"Could not hear you. Type how you feel instead."};
+          tipVoiceRec.start();
+          return;
+        }catch(e){}
+      }
+      $("tipVoiceStatus").textContent="Mic could not start. Type how you feel or tap a mood chip.";
+    }
+  })();
+};
+$("tipsClose").onclick=closeTipsModal;
+$("tipsModal").addEventListener("click",e=>{if(e.target===$("tipsModal"))closeTipsModal()});
+renderTipCard();
 
 window.Bahana={
   lang,

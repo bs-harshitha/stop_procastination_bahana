@@ -301,14 +301,19 @@ footer .privacy{
   font-weight:600;
 }
 
+.tipsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tipNum{display:inline-block;padding:2px 8px;border:1.5px solid var(--navy);border-radius:999px;background:var(--paper);color:var(--navy);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.tipsCta{margin-top:20px}
+
 @media(max-width:900px){
   .heroGrid{grid-template-columns:1fr}
   .featGrid{grid-template-columns:repeat(2,1fr)}
+  .tipsGrid{grid-template-columns:repeat(2,1fr)}
   .stepsGrid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:580px){
   .navLinks a.textLink{display:none}
-  .featGrid,.stepsGrid{grid-template-columns:1fr}
+  .featGrid,.tipsGrid,.stepsGrid{grid-template-columns:1fr}
   .hero{padding:28px 0 24px}
   .finalCta{padding:26px 18px}
 }
@@ -326,6 +331,7 @@ footer .privacy{
       <nav class="navLinks" aria-label="Primary">
         <a class="textLink" href="#features">Features</a>
         <a class="textLink" href="#how-it-works">How it works</a>
+        <a class="textLink" href="#tips">Tips</a>
         <a class="textLink" href="#languages">Languages</a>
         <a class="btn btnPrimary btnSmall" href="/app.html">Use Bahana →</a>
       </nav>
@@ -478,6 +484,50 @@ footer .privacy{
         <h3>Prove It &amp; Tick It</h3>
         <p>Explain what you learned or upload a photo/document. Only verified proof ticks the square checkbox.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Tips -->
+  <section id="tips">
+    <div class="secHead">
+      <div class="kicker">Anti-Procrastination Tips</div>
+      <h2>6 simple habits to stop putting things off.</h2>
+      <p>Practical, science-backed ways to break the "Kal Se" loop without guilt.</p>
+    </div>
+    <div class="tipsGrid">
+      <article class="card tintY">
+        <span class="tipNum">Starting</span>
+        <h3>Use the 5-Minute Rule</h3>
+        <p>Tell yourself you only have to work for 5 minutes. Starting breaks the fear, and momentum usually carries you further.</p>
+      </article>
+      <article class="card tintM">
+        <span class="tipNum">Clarity</span>
+        <h3>Shrink the First Step</h3>
+        <p>Replace vague goals like "Study Physics" with "Open chapter 3 and solve question 1." Tiny, concrete steps remove overwhelm.</p>
+      </article>
+      <article class="card tintP">
+        <span class="tipNum">Accountability</span>
+        <h3>Pick Your Proof First</h3>
+        <p>Decide what proof you'll show before starting—a notes photo, 3 key takeaways, or a receipt. Clear finish lines stop endless delaying.</p>
+      </article>
+      <article class="card tintO">
+        <span class="tipNum">Focus</span>
+        <h3>Remove One Distraction</h3>
+        <p>Put your phone in another room or silence notifications for one short sprint. Less friction to focus beats relying on willpower.</p>
+      </article>
+      <article class="card tintS">
+        <span class="tipNum">Self-Kindness</span>
+        <h3>Name the Real Blocker</h3>
+        <p>Ask why you're stuck—too big, confused, bored, distracted, or tired—instead of calling yourself lazy. Then fix that exact blocker.</p>
+      </article>
+      <article class="card">
+        <span class="tipNum">Mindset</span>
+        <h3>Forgive Yesterday, Win Today</h3>
+        <p>Guilt triggers more procrastination. Drop yesterday's missed tasks and claim one small, finished win right now.</p>
+      </article>
+    </div>
+    <div class="tipsCta">
+      <a class="btn btnPrimary" href="/app.html">Practice these in Bahana →</a>
     </div>
   </section>
 
