@@ -427,6 +427,47 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
 .tipItemTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .tipItemTop b{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15px}
 .tipItem p{margin:0;font-size:13px;line-height:1.4}
+/* ---------- Coco reads your important mail (Stage 1: Demo) ---------- */
+.mailBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 12px;background:var(--yellow)!important;color:#172a3a!important;border:2px solid var(--navy)!important;border-radius:4px!important;box-shadow:4px 4px 0 var(--navy);text-align:left;cursor:pointer}
+.mailBtn .mailLeft{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mailBtn b{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:16px;color:#172a3a}
+.mailBtn small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85;color:#172a3a}
+.mailDemoPill{display:inline-flex;align-items:center;padding:2px 8px;border:2px solid var(--navy);border-radius:999px;background:var(--paper);color:var(--navy);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+#mailModal .sheet{max-height:86dvh;display:flex;flex-direction:column}
+.mailHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.mailHead h2{margin:0}
+.mailDemoBanner{padding:7px 10px;margin:0 0 8px;border:2px dashed var(--navy);border-radius:6px;background:rgba(212,189,99,.28);color:var(--navy);font-size:12px;font-weight:700;line-height:1.35}
+.mailStatus{font-size:12.5px;font-weight:700;margin:0 0 8px;min-height:18px;opacity:.92}
+.mailTopActions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.mailList{overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px;margin:0 0 12px}
+.mailItem{padding:10px 12px;border:2px solid var(--navy);border-radius:6px;background:var(--paper);color:var(--navy);box-shadow:3px 3px 0 var(--navy);text-align:left}
+.mailItem.ignored{opacity:.72;background:rgba(174,191,192,.2)}
+.mailItemTop{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.mailBadges{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.mailCat{padding:2px 7px;border:1.5px solid var(--navy);border-radius:999px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.mailCat.urgent{background:var(--red);color:#fff}
+.mailCat.needs_reply{background:var(--yellow);color:#172a3a}
+.mailCat.ignore{background:var(--sky);color:#172a3a}
+.mailSpoken{padding:2px 7px;border:1.5px solid var(--navy);border-radius:999px;background:var(--mint);color:#172a3a;font-size:10px;font-weight:800}
+.mailSender{font-size:11.5px;opacity:.8;margin-bottom:2px;word-break:break-word}
+.mailSubject{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15px;font-weight:700;margin:0 0 4px;line-height:1.25}
+.mailSummary{margin:0 0 6px;font-size:13px;line-height:1.4}
+.mailDeadline{display:inline-block;padding:2px 8px;margin:0 0 8px;border:1.5px solid var(--navy);border-radius:4px;background:var(--yellow);color:#172a3a;font-size:11.5px;font-weight:800}
+.mailRemindBtn{padding:6px 10px!important;font-size:12px!important;font-weight:800;border:2px solid var(--navy)!important;border-radius:4px!important;background:var(--navy)!important;color:var(--paper)!important;box-shadow:2px 2px 0 var(--orange)}
+.mailRemindBox{margin:0 0 10px;padding:10px 12px;border:2px solid var(--navy);border-radius:6px;background:rgba(117,165,143,.18);box-shadow:3px 3px 0 var(--navy);text-align:left}
+.mailRemindTitle{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:14.5px;font-weight:700;margin:0 0 6px}
+.mailTimeRow{display:flex;gap:8px;align-items:center}
+.mailTimeRow input{flex:1;min-width:0}
+.mailConfirmSummary{padding:7px 9px;margin:4px 0 8px;border:1.5px solid var(--navy);border-radius:4px;background:var(--yellow);color:#172a3a;font-size:12.5px;font-weight:700;line-height:1.35}
+.mailConnectBox{margin:0 0 10px;padding:10px;border:2px solid var(--navy);border-radius:6px;background:rgba(117,165,143,.16);box-shadow:3px 3px 0 var(--navy);text-align:left}
+.mailConnectTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.mailAccount{font-size:12px;font-weight:700;word-break:break-word;margin-bottom:6px}
+.mailConsentLabel{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.35;margin:6px 0 8px;cursor:pointer}
+.mailConsentLabel input{margin-top:2px;flex:0 0 auto;width:16px;height:16px;accent-color:var(--navy)}
+.mailConnectBtns{display:flex;gap:8px;flex-wrap:wrap}
+.mailConnectBtns button{flex:1;min-width:120px;padding:7px 10px;font-size:12.5px;font-weight:800;border:2px solid var(--navy);border-radius:4px;background:var(--paper);color:var(--navy);box-shadow:2px 2px 0 var(--navy)}
+.mailConnectBtns .mailConnectPrimary{background:var(--navy);color:var(--paper)}
+.mailConnectBtns .mailDisconnectBtn{background:var(--pink);color:#172a3a}
 @media(min-width:860px){
   body{max-width:1040px!important;padding:18px 24px 140px}
   body::before{left:max(10px,calc(50% - 512px))}
@@ -567,6 +608,11 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
         <span id="stuckBadge" class="stuckBadge">⭐ 0</span>
       </button>
 
+      <button id="mailBtn" class="mailBtn" type="button" aria-label="Check my mail">
+        <span class="mailLeft">✉️ <b>Check my mail</b> <small>Coco reads top 3</small></span>
+        <span id="mailModePill" class="mailDemoPill">DEMO / LIVE</span>
+      </button>
+
       <div id="tipCard" class="tipCard" role="button" tabindex="0" aria-label="Procrastination tip — tap to speak your emotion or problem">
         <div class="tipCardHead">
           <span class="tipCardLabel">💡 Tip <span id="tipCategory" class="tipCat">Starting</span></span>
@@ -676,6 +722,63 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
     <div id="tipsFilter" class="tipsFilter"></div>
     <div id="tipsList" class="tipsList"></div>
     <button id="tipsClose" type="button" class="primary big">Close</button>
+  </div>
+</div>
+
+<div id="mailModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Coco reads your important mail">
+  <div class="sheet">
+    <div class="mailHead">
+      <h2>Coco's Mail Briefing</h2>
+      <span id="mailHeadBadge" class="mailDemoPill">DEMO / LIVE</span>
+    </div>
+    <div id="mailGmailBox" class="mailConnectBox">
+      <div class="mailConnectTop">
+        <b>📬 Real-Time Gmail (read-only)</b>
+        <span id="mailConnBadge" class="callBadge">NOT CONNECTED</span>
+      </div>
+      <div id="mailAccountLabel" class="mailAccount">Connect Google Mail with gmail.readonly to read your real inbox, or test with Demo mail below.</div>
+      <label id="mailConsentWrap" class="mailConsentLabel hidden">
+        <input id="mailSarvamConsent" type="checkbox">
+        <span>I consent to send redacted email text (read-only; OTPs, passwords &amp; bank details stripped) to Sarvam AI to summarize my top 3 emails.</span>
+      </label>
+      <div class="mailConnectBtns">
+        <button id="mailConnectBtn" type="button" class="mailConnectPrimary">Connect Google Mail</button>
+        <button id="mailLiveBtn" type="button" class="mailConnectPrimary hidden">Read Live Gmail</button>
+        <button id="mailDisconnectBtn" type="button" class="mailDisconnectBtn hidden">Disconnect</button>
+      </div>
+    </div>
+    <div id="mailBanner" class="mailDemoBanner">Demo mail only (5 made-up sample emails). Read-only — OTPs, passwords &amp; bank details are never read out.</div>
+    <div id="mailStatus" class="mailStatus">Tap Read Live Gmail or Demo mail to let Coco read your top 3 emails.</div>
+    <div class="mailTopActions">
+      <button id="mailReplayBtn" type="button" class="tipBtn hidden">🔊 Replay top 3</button>
+      <button id="mailRefreshBtn" type="button" class="tipBtn">🧪 Demo mail</button>
+    </div>
+    <div id="mailRemindBox" class="mailRemindBox hidden">
+      <div id="mailRemindTitle" class="mailRemindTitle"></div>
+      <div id="mailStepTime">
+        <label class="editField">What time should I remind you?
+          <div class="mailTimeRow">
+            <input id="mailRemindTime" type="time">
+            <input id="mailRemindText" type="text" placeholder="or type e.g. 6 pm">
+          </div>
+        </label>
+        <div class="editActions">
+          <button id="mailRemindCancel" type="button" class="ghost" style="margin-top:0">Cancel</button>
+          <button id="mailTimeNext" type="button" class="primary">Next: Confirm</button>
+        </div>
+      </div>
+      <div id="mailStepConfirm" class="hidden">
+        <div id="mailConfirmSummary" class="mailConfirmSummary"></div>
+        <label class="editField">Task<input id="mailConfirmTask" type="text"></label>
+        <label class="editField">Proof required (No proof, no tick)<input id="mailConfirmProof" type="text"></label>
+        <div class="editActions">
+          <button id="mailBackTime" type="button" class="ghost" style="margin-top:0">Change time</button>
+          <button id="mailConfirmAdd" type="button" class="primary">✓ Confirm &amp; Add Task</button>
+        </div>
+      </div>
+    </div>
+    <div id="mailList" class="mailList"></div>
+    <button id="mailClose" type="button" class="primary big">Close</button>
   </div>
 </div>
 
@@ -1226,6 +1329,13 @@ async function handle(text){
   text=(text||"").trim();if(!text||busy)return;
   busy=true;$("send").disabled=true;
   try{
+    if(isMailCheckAsk(text))return await openAndCheckMail();
+    if(isMailRemindAsk(text)&&lastMailTop3.length){
+      const idxM=text.match(/\b([123])\b/);
+      const pickIdx=idxM?Math.min(lastMailTop3.length-1,Math.max(0,parseInt(idxM[1],10)-1)):0;
+      $("mailModal").classList.remove("hidden");
+      return startMailReminder(lastMailTop3[pickIdx]);
+    }
     if(isPendingAsk(text))return showPending();
     if(mode==="idle"&&isTodayTasksAsk(text))return showTodayTasks();
     if(mode==="time")return await setTime(text);
@@ -1737,6 +1847,18 @@ setTimeout(()=>{
     render();
     bubble(localGreeting());
     loadCallSettings().then(()=>syncCallsForDay(viewDate));
+    loadMailStatus();
+    const mp=new URLSearchParams(location.search).get("mail_auth");
+    if(mp){
+      try{history.replaceState(null,"",location.pathname)}catch(e){}
+      $("mailModal").classList.remove("hidden");
+      loadMailStatus().then(()=>{
+        if(mp==="connected")$("mailStatus").textContent="Google Mail connected! Tick the consent box above, then tap Read Live Gmail.";
+        else if(mp==="canceled")$("mailStatus").textContent="Google sign-in was canceled. You can still try Demo mail below.";
+        else if(mp==="invalid_state")$("mailStatus").textContent="Sign-in session expired. Please tap Connect Google Mail again.";
+        else $("mailStatus").textContent="Could not finish Google Mail sign-in. Check server OAuth settings.";
+      });
+    }
     setTimeout(()=>{if(mode==="idle")wishUser()},400);
   }else{
     $("app").classList.add("hidden");openOnboard();
@@ -1935,6 +2057,336 @@ $("tipMic").onclick=()=>{
 $("tipsClose").onclick=closeTipsModal;
 $("tipsModal").addEventListener("click",e=>{if(e.target===$("tipsModal"))closeTipsModal()});
 renderTipCard();
+
+/* ---------- Coco reads your important mail (Stage 1: Demo) ---------- */
+let lastMailData=null,lastMailTop3=[],mailRemindEmail=null,mailRemindPickedTime="";
+function isMailCheckAsk(text){
+  return /\b(check (my )?(e?mail|inbox)|read (my )?(e?mail|inbox)|important (e?mail|mail)|my (e?mail|inbox))\b|मेरा मेल|ईमेल|ಮೇಲ್/i.test(text||"");
+}
+function isMailRemindAsk(text){
+  return /\bremind me about (this|that|the (e?mail|mail)|email|mail)\b/i.test(text||"");
+}
+function parseMailTimeInput(rawTime,rawText){
+  const tv=(rawTime||"").trim();
+  if(/^\d{1,2}:\d{2}$/.test(tv))return padTime(tv);
+  const s=(rawText||"").trim();
+  if(!s)return "";
+  const m=s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+  if(!m)return "";
+  const a=smartFixHour(m[1],m[2],m[3]);
+  if(a.h>23||a.mi>59)return "";
+  return String(a.h).padStart(2,"0")+":"+String(a.mi).padStart(2,"0");
+}
+function renderMailList(emails){
+  const list=$("mailList");
+  list.innerHTML="";
+  (emails||[]).forEach(em=>{
+    const card=document.createElement("div");
+    card.className="mailItem"+(em.category==="ignore"?" ignored":"");
+    const top=document.createElement("div");
+    top.className="mailItemTop";
+    const badges=document.createElement("div");
+    badges.className="mailBadges";
+    const cat=document.createElement("span");
+    cat.className="mailCat "+(em.category||"ignore");
+    cat.textContent=em.category_label||em.category||"Ignore";
+    badges.appendChild(cat);
+    if(em.spoken){
+      const sp=document.createElement("span");
+      sp.className="mailSpoken";
+      sp.textContent="🔊 Spoken";
+      badges.appendChild(sp);
+    }
+    const demoTag=document.createElement("span");
+    demoTag.className="mailDemoPill";
+    demoTag.textContent=em.demo?"Demo mail":"Live Gmail";
+    top.append(badges,demoTag);
+
+    const sender=document.createElement("div");
+    sender.className="mailSender";
+    sender.textContent=em.sender||"";
+    const subj=document.createElement("div");
+    subj.className="mailSubject";
+    subj.textContent=em.subject||"";
+    const summ=document.createElement("p");
+    summ.className="mailSummary";
+    summ.textContent=em.summary||"";
+    card.append(top,sender,subj,summ);
+
+    if(em.deadline){
+      const dl=document.createElement("div");
+      dl.className="mailDeadline";
+      dl.textContent="Deadline: "+em.deadline;
+      card.appendChild(dl);
+    }
+
+    const rbtn=document.createElement("button");
+    rbtn.type="button";
+    rbtn.className="mailRemindBtn";
+    rbtn.textContent="⏰ Remind me about this";
+    rbtn.onclick=()=>startMailReminder(em);
+    card.appendChild(rbtn);
+
+    list.appendChild(card);
+  });
+}
+function startMailReminder(email){
+  if(!email)return;
+  mailRemindEmail=email;
+  mailRemindPickedTime="";
+  $("mailRemindTitle").textContent="Remind me: "+(email.task||email.subject||"Email");
+  $("mailRemindTime").value="";
+  $("mailRemindText").value="";
+  $("mailStepTime").classList.remove("hidden");
+  $("mailStepConfirm").classList.add("hidden");
+  $("mailRemindBox").classList.remove("hidden");
+  $("mailRemindBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+  unlock();
+  say("What time should I remind you about "+(email.task||email.subject||"this email")+"?");
+}
+let mailStatusState={configured:false,connected:false,email:"",sarvam_consent:false};
+function paintMailStatus(s){
+  mailStatusState=Object.assign({configured:false,connected:false,email:"",sarvam_consent:false},s||{});
+  const conn=Boolean(mailStatusState.connected);
+  $("mailConnBadge").textContent=conn?"CONNECTED":(mailStatusState.configured?"NOT CONNECTED":"SETUP NEEDED");
+  $("mailConnBadge").classList.toggle("on",conn);
+  $("mailModePill").textContent=conn?"LIVE GMAIL":"DEMO / LIVE";
+  $("mailHeadBadge").textContent=conn?"LIVE GMAIL":"DEMO MAIL";
+  $("mailConnectBtn").classList.toggle("hidden",conn);
+  $("mailLiveBtn").classList.toggle("hidden",!conn);
+  $("mailDisconnectBtn").classList.toggle("hidden",!conn);
+  $("mailConsentWrap").classList.toggle("hidden",!conn);
+  $("mailSarvamConsent").checked=Boolean(mailStatusState.sarvam_consent);
+  if(conn){
+    $("mailAccountLabel").textContent="Connected: "+(mailStatusState.email||"Google account")+" (gmail.readonly — read-only)";
+  }else if(mailStatusState.configured){
+    $("mailAccountLabel").textContent="Connect Google Mail with gmail.readonly to read your real inbox, or test with Demo mail below.";
+  }else{
+    $("mailAccountLabel").textContent="Google OAuth env vars are not set on the server yet. Demo mail works right now.";
+  }
+}
+async function loadMailStatus(){
+  try{
+    const r=await api("/mail/status?user_id="+encodeURIComponent(getCallUserId()));
+    paintMailStatus(r);
+    return r;
+  }catch(e){
+    return mailStatusState;
+  }
+}
+async function startGoogleMailConnect(){
+  $("mailStatus").textContent="Opening Google Sign-In (gmail.readonly)…";
+  $("mailConnectBtn").disabled=true;
+  try{
+    const r=await api("/mail/google/start",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({user_id:getCallUserId()})
+    });
+    if(r&&r.auth_url){location.href=r.auth_url;return}
+    $("mailStatus").textContent="Could not start Google Sign-In.";
+  }catch(err){
+    $("mailStatus").textContent=(err&&err.message)||"Google Sign-In is not configured on the server yet.";
+  }finally{
+    $("mailConnectBtn").disabled=false;
+  }
+}
+async function saveMailConsent(checked){
+  try{
+    await api("/mail/google/consent",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({user_id:getCallUserId(),consent:Boolean(checked)})
+    });
+    mailStatusState.sarvam_consent=Boolean(checked);
+    $("mailStatus").textContent=checked?"Consent saved. Tap Read Live Gmail when ready.":"Consent removed. Live email text will not be sent to Sarvam AI.";
+  }catch(err){
+    $("mailSarvamConsent").checked=!checked;
+    $("mailStatus").textContent=(err&&err.message)||"Could not save consent.";
+  }
+}
+async function disconnectGoogleMail(){
+  $("mailDisconnectBtn").disabled=true;
+  try{
+    await api("/mail/google/disconnect",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({user_id:getCallUserId()})
+    });
+    lastMailData=null;
+    lastMailTop3=[];
+    mailRemindEmail=null;
+    $("mailList").innerHTML="";
+    $("mailReplayBtn").classList.add("hidden");
+    $("mailRemindBox").classList.add("hidden");
+    $("mailBanner").textContent="Demo mail only (5 made-up sample emails). Read-only — OTPs, passwords & bank details are never read out.";
+    $("mailStatus").textContent="Disconnected from Gmail and deleted stored tokens.";
+    await loadMailStatus();
+  }catch(err){
+    $("mailStatus").textContent=(err&&err.message)||"Could not disconnect right now.";
+  }finally{
+    $("mailDisconnectBtn").disabled=false;
+  }
+}
+async function checkLiveMail(){
+  unlock();
+  $("mailModal").classList.remove("hidden");
+  $("mailRemindBox").classList.add("hidden");
+  if(!mailStatusState.connected){
+    $("mailStatus").textContent="Connect Google Mail first, or tap Demo mail below.";
+    return;
+  }
+  if(!mailStatusState.sarvam_consent){
+    $("mailStatus").textContent="Please tick the consent box above before sending email text to Sarvam AI.";
+    return;
+  }
+  $("mailBanner").textContent="LIVE GMAIL (read-only) — Never sends, deletes, or edits emails. OTPs, passwords & bank details are never read out.";
+  $("mailStatus").textContent="Coco is reading your latest 5 inbox emails (Sarvam Prism + 105B)…";
+  $("mailLiveBtn").disabled=true;
+  $("mailReplayBtn").classList.add("hidden");
+  try{
+    const r=await api("/mail/live",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({user_id:getCallUserId(),lang:lang(),speaker:petSpeaker(),max_emails:5})
+    });
+    lastMailData=r;
+    lastMailTop3=Array.isArray(r.top3)?r.top3:[];
+    renderMailList(r.emails||[]);
+    const n=lastMailTop3.length;
+    $("mailStatus").textContent=`Live Gmail ready (${r.account||"inbox"}) · ${n} important email${n===1?"":"s"} spoken (${r.engine==="sarvam"?"Sarvam AI":"fallback"}).`;
+    if(r.speech_text){
+      $("mailReplayBtn").classList.remove("hidden");
+      bubble(r.speech_text);
+      if(r.audio){
+        const res=await playServerAudio(r.audio,r.speech_text,lang());
+        if(res!=="ok"&&res!=="blocked")browserSpeak(r.speech_text,lang());
+      }else{
+        browserSpeak(r.speech_text,lang());
+      }
+    }
+  }catch(err){
+    $("mailStatus").textContent=(err&&err.message)||"Could not read live Gmail right now.";
+    if(err&&err.status===401)await loadMailStatus();
+  }finally{
+    $("mailLiveBtn").disabled=false;
+  }
+}
+async function checkDemoMail(){
+  unlock();
+  $("mailModal").classList.remove("hidden");
+  $("mailRemindBox").classList.add("hidden");
+  $("mailBanner").textContent="Demo mail only (5 made-up sample emails). Read-only — OTPs, passwords & bank details are never read out.";
+  $("mailStatus").textContent="Coco is reading your 5 demo emails (Sarvam Prism + 105B)…";
+  $("mailRefreshBtn").disabled=true;
+  $("mailReplayBtn").classList.add("hidden");
+  try{
+    const r=await api("/mail/demo",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({lang:lang(),speaker:petSpeaker()})
+    });
+    lastMailData=r;
+    lastMailTop3=Array.isArray(r.top3)?r.top3:[];
+    renderMailList(r.emails||[]);
+    const n=lastMailTop3.length;
+    $("mailStatus").textContent=`Demo mail ready · ${n} important email${n===1?"":"s"} spoken (${r.engine==="sarvam"?"Sarvam AI":"demo fallback"}).`;
+    if(r.speech_text){
+      $("mailReplayBtn").classList.remove("hidden");
+      bubble(r.speech_text);
+      if(r.audio){
+        const res=await playServerAudio(r.audio,r.speech_text,lang());
+        if(res!=="ok"&&res!=="blocked")browserSpeak(r.speech_text,lang());
+      }else{
+        browserSpeak(r.speech_text,lang());
+      }
+    }
+  }catch(err){
+    $("mailStatus").textContent=(err&&err.message)||"Could not check demo mail right now.";
+  }finally{
+    $("mailRefreshBtn").disabled=false;
+  }
+}
+async function openAndCheckMail(){
+  unlock();
+  $("mailModal").classList.remove("hidden");
+  const st=await loadMailStatus();
+  if(st&&st.connected&&st.sarvam_consent)return checkLiveMail();
+  if(st&&st.connected){
+    $("mailStatus").textContent="Gmail is connected. Tick the consent box above, then tap Read Live Gmail.";
+    return;
+  }
+  return checkDemoMail();
+}
+$("mailBtn").onclick=()=>openAndCheckMail();
+$("mailConnectBtn").onclick=()=>startGoogleMailConnect();
+$("mailSarvamConsent").onchange=e=>saveMailConsent(e.target.checked);
+$("mailLiveBtn").onclick=()=>checkLiveMail();
+$("mailDisconnectBtn").onclick=()=>disconnectGoogleMail();
+$("mailRefreshBtn").onclick=()=>checkDemoMail();
+$("mailReplayBtn").onclick=async()=>{
+  if(!lastMailData||!lastMailData.speech_text)return;
+  unlock();
+  bubble(lastMailData.speech_text);
+  if(lastMailData.audio){
+    const res=await playServerAudio(lastMailData.audio,lastMailData.speech_text,lang());
+    if(res!=="ok"&&res!=="blocked")browserSpeak(lastMailData.speech_text,lang());
+  }else{
+    browserSpeak(lastMailData.speech_text,lang());
+  }
+};
+$("mailClose").onclick=()=>$("mailModal").classList.add("hidden");
+$("mailModal").addEventListener("click",e=>{if(e.target===$("mailModal"))$("mailModal").classList.add("hidden")});
+$("mailRemindCancel").onclick=()=>{mailRemindEmail=null;$("mailRemindBox").classList.add("hidden")};
+function goMailConfirm(){
+  if(!mailRemindEmail)return;
+  const t=parseMailTimeInput($("mailRemindTime").value,$("mailRemindText").value);
+  if(!t){
+    $("mailStatus").textContent="Enter a valid time (for example 18:00 or 6 pm).";
+    unlock();
+    say("Please tell me a valid time, like 6 pm.");
+    return;
+  }
+  mailRemindPickedTime=t;
+  const taskTitle=mailRemindEmail.task||mailRemindEmail.subject||"Follow up on email";
+  const defProof=mailRemindEmail.proof||"Screenshot or note of completion";
+  $("mailConfirmTask").value=taskTitle;
+  $("mailConfirmProof").value=defProof;
+  $("mailConfirmSummary").textContent="Reminder: "+t+(mailRemindEmail.deadline?" · Deadline: "+mailRemindEmail.deadline:"");
+  $("mailStepTime").classList.add("hidden");
+  $("mailStepConfirm").classList.remove("hidden");
+  $("mailStatus").textContent="Review the task, time, and proof, then confirm.";
+  unlock();
+  say(`Confirm reminder for ${taskTitle} at ${t}, with proof: ${defProof}?`);
+}
+$("mailTimeNext").onclick=goMailConfirm;
+$("mailRemindText").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();goMailConfirm()}});
+$("mailBackTime").onclick=()=>{$("mailStepConfirm").classList.add("hidden");$("mailStepTime").classList.remove("hidden")};
+$("mailConfirmAdd").onclick=()=>{
+  if(!mailRemindEmail||!mailRemindPickedTime)return;
+  const taskTitle=$("mailConfirmTask").value.trim()||mailRemindEmail.task||"Follow up on email";
+  const proofVal=$("mailConfirmProof").value.trim()||mailRemindEmail.proof||"Screenshot or note of completion";
+  const item={
+    id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    task:taskTitle,
+    start:mailRemindPickedTime,
+    minutes:30,
+    end:addMin(mailRemindPickedTime,30),
+    proof:proofVal,
+    type:mailRemindEmail.task_type||"other",
+    done:false,
+    reminded:false
+  };
+  const k=iso(viewDate);
+  (days[k]=days[k]||[]).push(item);
+  mailRemindEmail=null;
+  mailRemindPickedTime="";
+  $("mailRemindBox").classList.add("hidden");
+  $("mailModal").classList.add("hidden");
+  save();render();syncCallsForDay(viewDate);
+  unlock();
+  say(`Added ${item.task} at ${item.start}. Proof needed: ${item.proof}.`);
+};
 
 window.Bahana={
   lang,

@@ -1,5 +1,5 @@
 // network first, cached page as fallback. New versions take over at once.
-const CACHE = "bahana-v43";
+const CACHE = "bahana-v45";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
