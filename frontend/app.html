@@ -482,6 +482,10 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
 .testRemRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;flex-wrap:wrap}
 .testRemBtn{flex:1;min-width:170px;padding:8px 10px!important;border:2px solid var(--navy)!important;border-radius:4px!important;background:var(--paper)!important;color:var(--navy)!important;font-size:12.5px!important;font-weight:800;box-shadow:3px 3px 0 var(--navy);text-align:center}
 .testRemBtn.armed{background:var(--orange)!important;color:#172a3a!important}
+.notifPermBtn{flex:1;min-width:155px;padding:8px 10px!important;border:2px solid var(--navy)!important;border-radius:4px!important;background:var(--mint)!important;color:#172a3a!important;font-size:12px!important;font-weight:800;box-shadow:3px 3px 0 var(--navy);text-align:center}
+.notifPermBtn.on{background:var(--yellow)!important}
+.notifPermBtn.off{background:var(--pink)!important}
+#remSpeak{background:var(--paper)!important;color:var(--navy)!important;border:2px solid var(--navy)!important}
 .remStatusPill{padding:4px 8px;border:2px solid var(--navy);border-radius:999px;background:var(--paper);color:var(--navy);font-size:10.5px;font-weight:800;white-space:nowrap}
 .petTypeGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
 .petTypeGrid button{padding:8px 4px;border:2px solid var(--navy);border-radius:6px;background:var(--paper);color:var(--navy);font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:3px 3px 0 var(--navy)}
@@ -529,6 +533,16 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
 .obBrand{display:flex;align-items:center;gap:12px;margin:0 0 8px}
 .obBrand h1{margin:0}
 .obBrand img{width:48px;height:48px;border-radius:12px;display:block;flex:0 0 48px;box-shadow:3px 3px 0 var(--navy)}
+/* ---------- Splash loading screen layout fix (mobile & desktop) ---------- */
+#splash{display:flex!important;align-items:center!important;justify-content:center!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;height:100dvh!important;max-width:none!important;transform:none!important;padding:20px!important}
+#splash::before{content:""!important;position:absolute!important;inset:12px!important;pointer-events:none!important;z-index:0!important;border:2px solid var(--cream)!important;box-shadow:inset 0 0 0 5px var(--navy),inset 0 0 0 7px var(--rose)!important}
+#splash .cornerOrnament{display:none!important}
+#splash .poster{position:relative!important;z-index:2!important;width:min(460px,100%)!important;height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:24px 16px 110px!important;margin:0 auto!important}
+#splash .posterMark{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px}
+#splash .splashLogo{width:88px!important;height:88px!important;border-radius:22px!important;display:block!important;margin:0 auto 6px!important;box-shadow:0 8px 22px rgba(0,0,0,.38)}
+#splash .posterKicker{display:inline-block!important;margin:0 0 4px!important}
+#splash .posterWord{font-size:clamp(46px,15vw,84px)!important;line-height:.9!important}
+#splash .loadingBlock{position:absolute!important;left:50%!important;bottom:28px!important;transform:translateX(-50%)!important;width:min(320px,82vw)!important;z-index:3!important}
 @media(min-width:860px){
   body{max-width:1040px!important;padding:18px 24px 140px}
   body::before{left:max(10px,calc(50% - 512px))}
@@ -686,6 +700,7 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
 
       <div id="testRemRow" class="testRemRow">
         <button id="testRemBtn" class="testRemBtn" type="button">⏱ Test reminder in 1 min</button>
+        <button id="notifPermBtn" class="notifPermBtn" type="button">🔔 Enable voice alerts</button>
         <span id="remStatusPill" class="remStatusPill">🔇 Tap to unlock</span>
       </div>
 
@@ -898,7 +913,7 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
       <div class="rs" id="remSub"></div>
     </div>
   </div>
-  <div class="rbtns"><button id="remDone" class="rgo">Give proof</button><button id="remOk">OK</button></div>
+  <div class="rbtns"><button id="remSpeak" type="button" title="Hear voice notification again">🔊 Hear</button><button id="remDone" class="rgo">Give proof</button><button id="remOk">OK</button></div>
 </div>
 <div id="pet" class="pet"><div class="petbox"><div id="petChar"></div></div></div>
 
@@ -1086,8 +1101,7 @@ function remindPastIncomplete(force){
   $("remSub").textContent=`${names}${extra} · Move to today or give proof`;
   $("remindCard").classList.add("on");
   clearTimeout(remTimer);remTimer=setTimeout(hideRemind,45000);
-  notify("Bahana: unfinished tasks from earlier",`${names}${extra}`);
-  say(msg);
+  voiceNotify({title:`Bahana · ${petName()}`,body:`${names}${extra}`,englishSpeech:msg});
   return true;
 }
 // Fix old tasks whose time was not saved as HH:MM, so their reminder fires on time.
@@ -1481,25 +1495,60 @@ function petClick(){
   const t=ts[0];
   say(noProof(t)?`Next task: ${t.task}, from ${t.start} to ${t.end}.`:`Next task: ${t.task}, from ${t.start} to ${t.end}. Proof needed: ${t.proof}`,noProof(t)?"nextNo":"next",{task:t.task,start:t.start,end:t.end,proof:t.proof});
 }
-// Mobile-safe notification: Android Chrome requires Service Worker showNotification().
-function notify(title,body){
-  const opts={body,icon:"logo.png?v=2",badge:"logo.png?v=2",tag:"bahana-remind",renotify:true,vibrate:[400,150,400]};
+// WhatsApp-style screen notification (mobile & desktop) with voice replay action.
+let lastRemindSpeech=null;
+function notify(title,body,speakText){
+  const spoken=String(speakText||body||title);
+  const baseOpts={
+    body,
+    icon:"logo.png?v=2",
+    badge:"logo.png?v=2",
+    tag:"bahana-remind",
+    renotify:true,
+    requireInteraction:true,
+    silent:false,
+    vibrate:[300,100,300,100,400],
+    data:{text:spoken,lang:lang()}
+  };
+  const withActions={...baseOpts,actions:[{action:"listen",title:"🔊 Hear voice"},{action:"open",title:"Open"}]};
+  const fallbackDesktop=()=>{
+    try{
+      const n=new Notification(title,{body,icon:"logo.png?v=2",tag:"bahana-remind",requireInteraction:true,silent:false});
+      n.onclick=()=>{window.focus();n.close();unlock();say(spoken,null,null,spoken)};
+    }catch(e){}
+  };
   try{
     if("Notification" in window&&Notification.permission==="granted"){
       if("serviceWorker" in navigator){
         navigator.serviceWorker.ready.then(reg=>{
-          if(reg&&typeof reg.showNotification==="function")return reg.showNotification(title,opts);
-          const n=new Notification(title,{body,icon:"logo.png?v=2",tag:"bahana-remind"});
-          n.onclick=()=>{window.focus();n.close()};
-        }).catch(()=>{
-          try{const n=new Notification(title,{body,icon:"logo.png?v=2",tag:"bahana-remind"});n.onclick=()=>{window.focus();n.close()}}catch(e){}
-        });
+          if(reg&&typeof reg.showNotification==="function"){
+            return reg.showNotification(title,withActions).catch(()=>reg.showNotification(title,baseOpts));
+          }
+          fallbackDesktop();
+        }).catch(fallbackDesktop);
         return;
       }
-      const n=new Notification(title,{body,icon:"logo.png?v=2",tag:"bahana-remind"});
-      n.onclick=()=>{window.focus();n.close()};
+      fallbackDesktop();
     }
   }catch(e){}
+}
+function voiceNotify({title,body,englishSpeech,phraseKey,phraseVars,cachedAudio,cachedText}){
+  const code=lang();
+  const localized=cachedText||(phraseKey?phrase(code,phraseKey,phraseVars):englishSpeech);
+  const notifBody=body||localized||englishSpeech;
+  const spokenText=localized||englishSpeech;
+  lastRemindSpeech={text:englishSpeech,key:phraseKey,vars:phraseVars,localized:spokenText};
+  playChime();
+  navigator.vibrate?.([300,100,300,100,400]);
+  notify(title,notifBody,spokenText);
+  if(cachedAudio&&cachedText){
+    bubble(cachedText);
+    playServerAudio(cachedAudio,cachedText,code,phraseKey,phraseVars).then(res=>{
+      if(res!=="ok"&&res!=="blocked")browserSpeak(cachedText,code);
+    });
+  }else{
+    say(englishSpeech,phraseKey,phraseVars,phraseKey?localized:undefined);
+  }
 }
 function playChime(){
   try{
@@ -1524,12 +1573,11 @@ function remind(t){
   if(petSvgEl&&petSvgEl.classList.contains("sleep"))setState("idle");
   setState("jump");
   later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);
-  playChime();
-  navigator.vibrate?.([400,150,400]);
   showRemind(t);
-  const proofLine=noProof(t)?"":" · Proof at end: "+(t.proof||"—");
-  notify("Bahana: start the task",`${t.task} · ${t.start} – ${t.end}${proofLine}`);
-  say(noProof(t)?`Start the task: ${t.task}! From ${t.start} to ${t.end}.`:`Start the task: ${t.task}! From ${t.start} to ${t.end}. Proof is needed at the end: ${t.proof}`,noProof(t)?"startNo":"start",{task:t.task,start:t.start,end:t.end,proof:t.proof});
+  const key=noProof(t)?"startNo":"start";
+  const vars={task:t.task,start:t.start,end:t.end,proof:t.proof};
+  const eng=noProof(t)?`Start the task: ${t.task}! From ${t.start} to ${t.end}.`:`Start the task: ${t.task}! From ${t.start} to ${t.end}. Proof is needed at the end: ${t.proof}`;
+  voiceNotify({title:`${petName()} · Start task`,body:phrase(lang(),key,vars),englishSpeech:eng,phraseKey:key,phraseVars:vars});
 }
 // Reminder when the task time is over and the task is still not done.
 function remindEnd(t){
@@ -1537,17 +1585,16 @@ function remindEnd(t){
   if(petSvgEl&&petSvgEl.classList.contains("sleep"))setState("idle");
   setState("jump");
   later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);
-  playChime();
-  navigator.vibrate?.([400,150,400]);
   showRemind(t,true);
-  notify("Bahana: time is over \u2013 give proof",`${t.task} · ${t.start} \u2013 ${t.end} · You have 20 minutes to give proof`);
-  say(`Time is over for ${t.task}! Give proof in 20 minutes to tick it.`,"over",{task:t.task,start:t.start,end:t.end,proof:t.proof});
+  const vars={task:t.task,start:t.start,end:t.end,proof:t.proof};
+  const eng=`Time is over for ${t.task}! Give proof in 20 minutes to tick it.`;
+  voiceNotify({title:`${petName()} · Give proof`,body:phrase(lang(),"over",vars),englishSpeech:eng,phraseKey:"over",phraseVars:vars});
 }
 // 20 minutes after the end time the task is still not ticked: lock it and keep it pending.
 function remindLock(t){
-  navigator.vibrate?.([200,100,200]);
-  notify("Bahana: task locked \u2013 pending",`${t.task} · ${t.start} \u2013 ${t.end} · Proof time is over. The task is locked and stays pending`);
-  say(`Time is over for ${t.task}. The task is locked and stays pending.`,"lock",{task:t.task});
+  const vars={task:t.task};
+  const eng=`Time is over for ${t.task}. The task is locked and stays pending.`;
+  voiceNotify({title:`${petName()} · Task locked`,body:phrase(lang(),"lock",vars),englishSpeech:eng,phraseKey:"lock",phraseVars:vars});
 }
 let remTask=null, remTimer=null;
 function paintRemPet(){
@@ -1572,13 +1619,21 @@ function hideRemind(){$("remindCard").classList.remove("on");clearTimeout(remTim
 let audioUnlocked=false, audioCtx=null;
 function updateRemStatusPill(){
   const pill=$("remStatusPill");
+  const nb=$("notifPermBtn");
+  const perm=("Notification" in window)?Notification.permission:"unsupported";
+  if(nb){
+    nb.classList.toggle("on",perm==="granted");
+    nb.classList.toggle("off",perm==="denied");
+    nb.textContent=perm==="granted"?"🔔 Voice alerts ON":perm==="denied"?"🔕 Alerts blocked":perm==="unsupported"?"🔕 No OS alerts":"🔔 Enable voice alerts";
+  }
   if(!pill)return;
   const snd=audioUnlocked||(audioCtx&&audioCtx.state==="running");
   const wk=!!wakeLock;
-  if(snd&&wk)pill.textContent="🔊 Sound ready · ☀ Awake";
-  else if(snd)pill.textContent="🔊 Sound ready";
-  else if(wk)pill.textContent="🔇 Tap for sound · ☀ Awake";
-  else pill.textContent="🔇 Tap to unlock";
+  const parts=[];
+  if(perm==="granted")parts.push("🔔 Alerts ON");
+  parts.push(snd?"🔊 Voice":"🔇 Tap");
+  if(wk)parts.push("☀ Awake");
+  pill.textContent=parts.join(" · ");
 }
 function unlock(){
   try{
@@ -2054,19 +2109,49 @@ function fireTestReminder(){
   $("remindCard").classList.add("on");
   if(window.scrollY>120)window.scrollTo({top:0,behavior:"smooth"});
   clearTimeout(remTimer);remTimer=setTimeout(hideRemind,45000);
-  notify("Bahana test reminder",`${petName()} says: Mobile reminders are working!`);
-  if(cached&&cached.text){
-    bubble(cached.text);
-    if(cached.audio){
-      playServerAudio(cached.audio,cached.text,lang()).then(res=>{
-        if(res!=="ok"&&res!=="blocked")browserSpeak(cached.text,lang());
-      });
-    }else{
-      browserSpeak(cached.text,lang());
-    }
-  }else{
-    say("Test reminder worked! Your reminders are ready.");
+  voiceNotify({
+    title:`${petName()} · Test reminder`,
+    body:(cached&&cached.text)||`${petName()} says: Voice reminders are working!`,
+    englishSpeech:"Test reminder worked! Your reminders are ready.",
+    cachedAudio:cached&&cached.audio,
+    cachedText:cached&&cached.text
+  });
+}
+$("notifPermBtn").onclick=async()=>{
+  unlock();keepAwake();
+  if(!("Notification" in window)){
+    bubble("This browser does not support OS screen popups — in-app voice reminders still work while open.");
+    return;
   }
+  if(Notification.permission==="denied"){
+    updateRemStatusPill();
+    bubble("Notifications are blocked. Open browser Site Settings → Notifications → Allow.");
+    say("Notifications are blocked in your browser settings.");
+    return;
+  }
+  const perm=Notification.permission==="granted"?"granted":await Notification.requestPermission().catch(()=>"default");
+  updateRemStatusPill();
+  if(perm==="granted"){
+    const eng="Voice alerts are now enabled! You will get popups and voice in your selected language.";
+    voiceNotify({title:`${petName()} · Voice alerts ON`,body:eng,englishSpeech:eng});
+  }else{
+    bubble("Allow notifications so Bahana can pop up reminders on your screen.");
+  }
+};
+$("remSpeak").onclick=()=>{
+  unlock();
+  if(lastRemindSpeech){
+    say(lastRemindSpeech.text,lastRemindSpeech.key,lastRemindSpeech.vars,lastRemindSpeech.key?undefined:lastRemindSpeech.localized);
+  }
+};
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.addEventListener("message",e=>{
+    const d=e.data;
+    if(d&&d.type==="bahana_speak"&&d.text){
+      unlock();
+      say(d.text,null,null,d.text);
+    }
+  });
 }
 function updateTestRemLabel(){
   if(!testRemAt)return;
@@ -2575,7 +2660,17 @@ setTimeout(()=>{
     render();
     bubble(localGreeting());
     loadCallSettings().then(()=>syncCallsForDay(viewDate));
-    loadServerTasks().then(()=>{setTimeout(()=>{if(mode==="idle")wishUser()},400)});
+    loadServerTasks().then(()=>{
+      setTimeout(()=>{
+        const sp=new URLSearchParams(location.search).get("speak");
+        if(sp){
+          try{history.replaceState(null,"",location.pathname)}catch(e){}
+          say(sp,null,null,sp);
+          return;
+        }
+        if(mode==="idle")wishUser();
+      },400);
+    });
     loadMailStatus();
     const mp=new URLSearchParams(location.search).get("mail_auth");
     if(mp){
