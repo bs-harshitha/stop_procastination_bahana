@@ -505,6 +505,22 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
 .rwBadge{padding:2px 8px;border:1.5px solid var(--navy);border-radius:999px;background:var(--paper);color:var(--navy);font-size:10.5px;font-weight:800;white-space:nowrap}
 .rwWearBtn{padding:5px 10px!important;font-size:11.5px!important;font-weight:800;border:2px solid var(--navy)!important;border-radius:4px!important;background:var(--navy)!important;color:var(--paper)!important;white-space:nowrap}
 .rwWearBtn.active{background:var(--mint)!important;color:#172a3a!important}
+/* ---------- Previous-day incomplete tasks ---------- */
+.carryBox{margin:0 0 14px;padding:12px;border:2px solid var(--navy);border-radius:6px;background:rgba(201,146,88,.22);box-shadow:4px 4px 0 var(--navy);color:var(--navy);text-align:left}
+.carryHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.carryHead b{font:italic 700 16px Georgia,"Times New Roman",serif}
+.carryHeadBtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.carryList{display:flex;flex-direction:column;gap:8px}
+.carryItem{padding:9px 10px;border:2px solid var(--navy);border-radius:5px;background:var(--paper);color:var(--navy);box-shadow:2px 2px 0 var(--navy)}
+.carryItemTop{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.carryDateBadge{padding:2px 7px;border:1.5px solid var(--navy);border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:800;text-transform:uppercase}
+.carryItemName{font-weight:700;font-size:14.5px;word-break:break-word}
+.carryMeta{font-size:12px;opacity:.85;margin:2px 0 6px}
+.moveTodayBtn{background:var(--mint)!important;color:#172a3a!important;border:2px solid var(--navy)!important;border-radius:4px!important;padding:5px 9px!important;font-size:11.5px!important;font-weight:800;box-shadow:2px 2px 0 var(--navy)}
+.daypill{position:relative}
+.daypill .dpDot{display:block;width:6px;height:6px;border-radius:50%;margin:2px auto 0;background:var(--red)}
+.daypill .dpDot.all{background:#15803d}
+.daypill.sel .dpDot{background:var(--yellow)}
 @media(min-width:860px){
   body{max-width:1040px!important;padding:18px 24px 140px}
   body::before{left:max(10px,calc(50% - 512px))}
@@ -678,6 +694,17 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
         <div class="prog">
           <div id="progText" class="sub"></div>
           <div class="bar"><i id="progBar"></i></div>
+        </div>
+
+        <div id="carryoverBox" class="carryBox hidden" aria-label="Incomplete tasks from previous days">
+          <div class="carryHead">
+            <b id="carryTitle">⏪ Unfinished from previous days</b>
+            <div class="carryHeadBtns">
+              <button id="speakCarryBtn" type="button" class="tipBtn" title="Remind me aloud">🔊 Remind</button>
+              <button id="moveAllCarryBtn" type="button" class="moveTodayBtn">Move all to today</button>
+            </div>
+          </div>
+          <div id="carryList" class="carryList"></div>
         </div>
 
         <ul id="list"></ul>
@@ -916,7 +943,138 @@ const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padS
 const toMin=s=>{const m=String(s||"").trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);if(!m)return -1;let h=+m[1],mi=+(m[2]||0),ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;if(h>23||mi>59)return -1;return h*60+mi};
 const padTime=s=>{const v=toMin(s);return v<0?String(s||"").trim():String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0")};
 const addMin=(t,m)=>{const [h,mi]=t.split(":").map(Number);const x=(h*60+mi+m)%1440;return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
-const save=()=>localStorage.setItem("saathiDays",JSON.stringify(days));
+let taskSyncTimer=null, pendingRemovals=[];
+function save(){
+  localStorage.setItem("saathiDays",JSON.stringify(days));
+  clearTimeout(taskSyncTimer);
+  taskSyncTimer=setTimeout(()=>syncTasksToServer(),500);
+}
+async function syncTasksToServer(){
+  try{
+    if(typeof getCallUserId!=="function")return;
+    const rem=pendingRemovals.slice();
+    pendingRemovals=[];
+    const r=await api("/tasks/sync",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({user_id:getCallUserId(),days,remove:rem})
+    });
+    return r;
+  }catch(e){}
+}
+async function loadServerTasks(){
+  try{
+    if(typeof getCallUserId!=="function")return;
+    const r=await api("/tasks?user_id="+encodeURIComponent(getCallUserId()));
+    const serverDays=(r&&r.days)||{};
+    let changed=false;
+    Object.entries(serverDays).forEach(([dkey,items])=>{
+      if(!Array.isArray(items))return;
+      const cur=Array.isArray(days[dkey])?days[dkey]:[];
+      const ids=new Set(cur.map(t=>t&&t.id));
+      items.forEach(t=>{
+        if(t&&t.id&&t.task&&!ids.has(t.id)){
+          if(t.start)t.start=padTime(t.start);
+          if(t.end)t.end=padTime(t.end);
+          cur.push(t);
+          ids.add(t.id);
+          changed=true;
+        }
+      });
+      if(cur.length)days[dkey]=cur;
+    });
+    if(changed){
+      localStorage.setItem("saathiDays",JSON.stringify(days));
+      render();
+    }else if(Object.keys(days).length){
+      syncTasksToServer();
+    }
+  }catch(e){}
+}
+function formatShortPastDate(dateKey){
+  const yest=new Date();yest.setHours(0,0,0,0);yest.setDate(yest.getDate()-1);
+  if(dateKey===iso(yest))return "Yesterday";
+  const [y,m,d]=dateKey.split("-").map(Number);
+  const dt=new Date(y,(m||1)-1,d||1);
+  try{return dt.toLocaleDateString("en-IN",{day:"numeric",month:"short"})}catch(e){return dateKey}
+}
+function getIncompletePastTasks(){
+  const todayKey=iso(new Date());
+  const out=[];
+  Object.keys(days).filter(k=>k<todayKey).sort().reverse().forEach(k=>{
+    const arr=days[k];
+    if(!Array.isArray(arr))return;
+    arr.forEach(t=>{
+      if(t&&!t.done&&t.task)out.push({dateKey:k,task:t});
+    });
+  });
+  return out;
+}
+function nextUpcomingStart(){
+  const now=new Date();
+  let mins=now.getHours()*60+now.getMinutes()+15;
+  mins=Math.ceil(mins/5)*5;
+  if(mins>23*60+30)mins=23*60+30;
+  return String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0");
+}
+function moveTaskToToday(dateKey,taskId,silent){
+  const arr=days[dateKey];
+  if(!Array.isArray(arr))return false;
+  const idx=arr.findIndex(t=>t&&t.id===taskId);
+  if(idx<0)return false;
+  const [t]=arr.splice(idx,1);
+  if(!arr.length)delete days[dateKey];
+  pendingRemovals.push({date:dateKey,id:t.id});
+  const today=new Date();today.setHours(0,0,0,0);
+  const todayKey=iso(today);
+  t.fromDate=t.fromDate||dateKey;
+  t.locked=false;t.reminded=false;t.remindedEnd=false;t.allowPastProof=false;
+  const curMin=toMin(hm(new Date()));
+  if(toMin(t.start)<0||toMin(t.start)<curMin){
+    t.start=nextUpcomingStart();
+    t.end=addMin(t.start,t.minutes||45);
+  }
+  (days[todayKey]=days[todayKey]||[]).push(t);
+  save();
+  viewDate=today;
+  render();
+  syncCallsForDay(today);
+  if(!silent){unlock();say(`Moved ${t.task} to today at ${t.start}.`)}
+  return true;
+}
+function moveAllPastToToday(){
+  const past=getIncompletePastTasks();
+  if(!past.length)return;
+  past.forEach(item=>moveTaskToToday(item.dateKey,item.task.id,true));
+  unlock();
+  say(`Moved ${past.length} unfinished task${past.length===1?"":"s"} from previous days to today.`);
+}
+function remindPastIncomplete(force){
+  const past=getIncompletePastTasks();
+  if(!past.length)return false;
+  const todayKey=iso(new Date());
+  if(!force&&localStorage.getItem("bahanaPastRemindedDay")===todayKey)return false;
+  localStorage.setItem("bahanaPastRemindedDay",todayKey);
+  const names=past.slice(0,4).map(x=>x.task.task).join(", ");
+  const extra=past.length>4?` and ${past.length-4} more`:"";
+  const msg=`You still have ${past.length} unfinished task${past.length===1?"":"s"} from previous days: ${names}${extra}. Move them to today or give proof to finish them!`;
+  lastActive=Date.now();
+  if(petSvgEl&&petSvgEl.classList.contains("sleep"))setState("idle");
+  setState("jump");
+  later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);
+  playChime();
+  navigator.vibrate?.([300,120,300]);
+  remTask=null;
+  paintRemPet();
+  $("remDone").classList.add("hidden");
+  $("remTitle").textContent=`⏪ ${past.length} unfinished from earlier`;
+  $("remSub").textContent=`${names}${extra} · Move to today or give proof`;
+  $("remindCard").classList.add("on");
+  clearTimeout(remTimer);remTimer=setTimeout(hideRemind,45000);
+  notify("Bahana: unfinished tasks from earlier",`${names}${extra}`);
+  say(msg);
+  return true;
+}
 // Fix old tasks whose time was not saved as HH:MM, so their reminder fires on time.
 Object.values(days).forEach(ts=>Array.isArray(ts)&&ts.forEach(t=>{if(t.start)t.start=padTime(t.start);if(t.end)t.end=padTime(t.end)}));
 const dayTasks=dt=>days[iso(dt)]||[];
@@ -1150,7 +1308,7 @@ async function say(t,key,vars,displayOverride){
   else if(!pendingSpeak)pendingSpeak={text:t,lang:code,key,vars};
 }
 const greeting=()=>{const h=new Date().getHours();if(h<12)return "Good morning! Ready to make today productive?";if(h<17)return "Good afternoon! Let's make some progress today.";if(h<21)return "Good evening! What would you like to accomplish?";return "Good night! Let's wrap up your day."};
-const wishUser=()=>say(greeting(),null,null,localGreeting());
+const wishUser=()=>{if(!remindPastIncomplete(false))say(greeting(),null,null,localGreeting())};
 
 /* ---------- animated 3D-style pet ---------- */
 function mix(hex,amt){
@@ -1538,24 +1696,57 @@ function downloadTaskICS(task,dayDate){
     bubble("Could not create calendar file. Please try again.");
   }
 }
+function renderCarryover(){
+  const box=$("carryoverBox"),list=$("carryList");
+  if(!box||!list)return;
+  const today=new Date();today.setHours(0,0,0,0);
+  const isTodayView=iso(viewDate)===iso(today);
+  const past=isTodayView?getIncompletePastTasks():[];
+  box.classList.toggle("hidden",!past.length);
+  if(!past.length){list.replaceChildren();return}
+  $("carryTitle").textContent=`⏪ ${past.length} unfinished from previous day${past.length===1?"":"s"}`;
+  list.replaceChildren(...past.map(({dateKey,task:t})=>{
+    const card=document.createElement("div");card.className="carryItem";
+    const top=document.createElement("div");top.className="carryItemTop";
+    const nm=document.createElement("span");nm.className="carryItemName";nm.textContent=t.task;
+    const badge=document.createElement("span");badge.className="carryDateBadge";badge.textContent=formatShortPastDate(dateKey);
+    top.append(nm,badge);
+    const meta=document.createElement("div");meta.className="carryMeta";
+    meta.textContent=`${t.start||"?"} – ${t.end||"?"}`+(noProof(t)?" · No proof needed":` · Proof: ${t.proof||"—"}`);
+    const acts=document.createElement("div");acts.className="taskActions";
+    const mv=document.createElement("button");mv.type="button";mv.className="moveTodayBtn";mv.textContent="→ Move to today";
+    mv.onclick=()=>moveTaskToToday(dateKey,t.id,false);
+    acts.append(mv);
+    if(!noProof(t)){
+      const gp=document.createElement("button");gp.type="button";gp.className="rgo";gp.textContent="Give Proof";
+      gp.onclick=()=>startVerify(t,true);
+      acts.append(gp);
+    }
+    card.append(top,meta,acts);
+    return card;
+  }));
+}
 function renderList(){
+  renderCarryover();
   const ts=dayTasks(viewDate), now=new Date();
+  const today=new Date();today.setHours(0,0,0,0);
+  const viewingPast=iso(viewDate)<iso(today);
   $("empty").classList.toggle("hidden",ts.length>0);
   const done=ts.filter(t=>t.done).length;
   $("progText").textContent=ts.length?`${done} of ${ts.length} done`:"No tasks yet";
   $("progBar").style.width=ts.length?Math.round(done/ts.length*100)+"%":"0";
   $("list").replaceChildren(...ts.map(t=>{
-    const lk=isLocked(t);
+    const lk=isLocked(t)&&!t.allowPastProof;
     const li=document.createElement("li");li.className="task"+(t.done?" done":"")+(lk?" locked":"");
     const tick=document.createElement("button");
     tick.className="tick"+(t.done?" on":"");tick.setAttribute("role","checkbox");
     tick.setAttribute("aria-checked",t.done);tick.setAttribute("aria-label",t.done?"Done":"Not done");
     tick.textContent=t.done?"✓":"";
-    tick.onclick=()=>{if(t.done)return say("This task is already done.");if(isLocked(t))return say(`Time is over for ${t.task}. The task is locked and stays pending.`,"lock",{task:t.task});if(noProof(t)){t.done=true;cancelServerCall(t.id);safeSet("jump");later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);save();render();return say("Well done! Ticked.","done")}startVerify(t)};
+    tick.onclick=()=>{if(t.done)return say("This task is already done.");if(isLocked(t)&&!viewingPast)return say(`Time is over for ${t.task}. The task is locked and stays pending.`,"lock",{task:t.task});if(noProof(t)){t.done=true;cancelServerCall(t.id);safeSet("jump");later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);save();render();return say("Well done! Ticked.","done")}startVerify(t,viewingPast)};
 
     const body=document.createElement("div");body.className="body";
     const head=document.createElement("div");head.className="taskHead";
-    const name=document.createElement("div");name.className="name";name.textContent=t.task;
+    const name=document.createElement("div");name.className="name";name.textContent=t.task+(t.fromDate?" (from "+formatShortPastDate(t.fromDate)+")":"");
     const btns=document.createElement("div");btns.className="taskBtns";
     const editBtn=document.createElement("button");editBtn.type="button";editBtn.className="tactBtn";editBtn.textContent="✎";editBtn.title="Edit task";editBtn.setAttribute("aria-label","Edit "+t.task);
     editBtn.onclick=()=>openEditTask(t);
@@ -1569,9 +1760,14 @@ function renderList(){
     const proof=document.createElement("div");proof.className="proofLine";proof.textContent=noProof(t)?"No proof needed":"Proof needed: "+(t.proof||"—");
     body.append(head,meta,proof);
     const acts=document.createElement("div");acts.className="taskActions";
-    if(!noProof(t)&&!t.done&&!lk){
-      const gp=document.createElement("button");gp.type="button";gp.className="rgo";gp.textContent="Give Proof";gp.onclick=()=>startVerify(t);
+    if(!noProof(t)&&!t.done&&(!lk||viewingPast)){
+      const gp=document.createElement("button");gp.type="button";gp.className="rgo";gp.textContent="Give Proof";gp.onclick=()=>startVerify(t,viewingPast);
       acts.append(gp);
+    }
+    if(viewingPast&&!t.done){
+      const mv=document.createElement("button");mv.type="button";mv.className="moveTodayBtn";mv.textContent="→ Move to today";
+      mv.onclick=()=>moveTaskToToday(iso(viewDate),t.id,false);
+      acts.append(mv);
     }
     if(toMin(t.start)>=0){
       const calBtn=document.createElement("button");calBtn.type="button";calBtn.className="calExpBtn";calBtn.textContent="📅 Add to phone calendar";
@@ -1683,9 +1879,13 @@ async function handle(text){
 function showPending(){
   queue=[];draft=null;verifyTask=null;mode="idle";ask("");
   const ts=dayTasks(viewDate).filter(t=>!t.done);
-  if(!ts.length)return say("There are no pending tasks for this day.","none",{g:phrase(lang(),greetKey())});
-  const list=ts.map(t=>(t.task||"Task")+(t.start?" at "+t.start:"")).join(", ");
-  say("These tasks stay pending: "+list,"pending",{list});
+  const past=getIncompletePastTasks();
+  if(!ts.length&&!past.length)return say("There are no pending tasks for this day.","none",{g:phrase(lang(),greetKey())});
+  const parts=[];
+  if(ts.length)parts.push("Today pending: "+ts.map(t=>(t.task||"Task")+(t.start?" at "+t.start:"")).join(", "));
+  if(past.length)parts.push("Unfinished from previous days: "+past.slice(0,5).map(x=>x.task.task+" ("+formatShortPastDate(x.dateKey)+")").join(", "));
+  const list=parts.join(". ");
+  say(list,"pending",{list});
 }
 function showTodayTasks(){
   queue=[];draft=null;verifyTask=null;mode="idle";ask("");
@@ -1743,16 +1943,17 @@ function finishDraft(){
 }
 
 /* ---------- proof check before tick ---------- */
-let verifyBuf="";
-function startVerify(t){
-  if(isLocked(t)){verifyTask=null;mode="idle";ask("");return say(`Time is over for ${t.task}. The task is locked and stays pending.`,"lock",{task:t.task})}
+let verifyBuf="", verifyAllowPast=false;
+function startVerify(t,allowPast){
+  verifyAllowPast=!!allowPast;
+  if(isLocked(t)&&!verifyAllowPast){verifyTask=null;mode="idle";ask("");return say(`Time is over for ${t.task}. The task is locked and stays pending.`,"lock",{task:t.task})}
   verifyTask=t;verifyBuf="";mode="verify";
   ask(`Proof for "${t.task}". You said: ${t.proof||"—"}. Explain the topic in your own words with the mic or text, or upload a document or photo.`,true);
   say(`Give proof for ${t.task}. Explain what you studied in your own words, or upload your notes. You said the proof is: ${t.proof}`);
 }
 async function checkProof(text){
   const t=verifyTask;if(!t)return;
-  if(isLocked(t)){verifyTask=null;mode="idle";ask("");render();return say(`Time is over for ${t.task}. The task is locked and stays pending.`,"lock",{task:t.task})}
+  if(isLocked(t)&&!verifyAllowPast){verifyTask=null;mode="idle";ask("");render();return say(`Time is over for ${t.task}. The task is locked and stays pending.`,"lock",{task:t.task})}
   text=(text||"").trim();
   if(!text)return say("Give a proof first. Then I will tick it.");
   bubble("Checking your proof…");
@@ -1767,9 +1968,9 @@ async function checkProof(text){
     ok=false;
     reply="I cannot check your proof now. Please try again.";
   }
-  if(ok&&isLocked(t)){ok=false;verifyBuf="";verifyTask=null;mode="idle";ask("");render();const lm=`Time is over for ${t.task}. The task is locked and stays pending.`;bubble(lm);return say(lm,"lock",{task:t.task})}
+  if(ok&&isLocked(t)&&!verifyAllowPast){ok=false;verifyBuf="";verifyTask=null;mode="idle";ask("");render();const lm=`Time is over for ${t.task}. The task is locked and stays pending.`;bubble(lm);return say(lm,"lock",{task:t.task})}
   if(ok){
-    verifyBuf="";t.done=true;
+    verifyBuf="";t.done=true;verifyAllowPast=false;t.allowPastProof=false;
     const unlockedNow=recordProvedTask(t);
     cancelServerCall(t.id);safeSet("jump");later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);
     save();verifyTask=null;mode="idle";ask("");render();
@@ -1800,6 +2001,10 @@ function showSummary(){
   };
   sec("✅ Done ("+done.length+")",done);
   sec("⏳ Not done / pending ("+pend.length+")",pend);
+  const past=getIncompletePastTasks();
+  if(past.length){
+    sec("⏪ Unfinished from previous days ("+past.length+")",past.map(x=>({start:formatShortPastDate(x.dateKey),end:x.task.start||"?",task:x.task.task})));
+  }
   const pat=document.createElement("div");pat.id="sumPattern";pat.className="sub";pat.style.marginTop="10px";pat.textContent="Checking most common blocker…";
   body.append(pat);
   api("/patterns").then(r=>{if(pat.isConnected)pat.textContent=r?.reply||"No blockers yet."}).catch(()=>{if(pat.isConnected)pat.textContent=""});
@@ -1951,10 +2156,10 @@ function renderDays(){
   const v=viewDate;
   const start=new Date(v.getFullYear(),v.getMonth(),v.getDate()-v.getDay());
   for(let i=0;i<7;i++){
-    const dt=new Date(start.getTime()+i*864e5),b=document.createElement("button");
-    b.className="daypill"+(iso(dt)===iso(v)?" sel":"");
-    b.innerHTML="<small>"+dt.toLocaleDateString("en-IN",{weekday:"short"})+"</small><b>"+dt.getDate()+"</b>";
-    b.setAttribute("aria-label",dt.toLocaleDateString("en-IN",{day:"numeric",month:"long"}));
+    const dt=new Date(start.getTime()+i*864e5),b=document.createElement("button"),dk=iso(dt),ts=days[dk]||[];
+    b.className="daypill"+(dk===iso(v)?" sel":"");
+    b.innerHTML="<small>"+dt.toLocaleDateString("en-IN",{weekday:"short"})+"</small><b>"+dt.getDate()+"</b>"+(ts.length?`<i class="dpDot${ts.every(t=>t.done)?" all":""}"></i>`:"");
+    b.setAttribute("aria-label",dt.toLocaleDateString("en-IN",{day:"numeric",month:"long"})+(ts.length?`, ${ts.length} tasks`:""));
     b.onclick=()=>{viewDate=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());render();};
     g.append(b);
   }
@@ -1984,6 +2189,8 @@ $("summaryBtn").onclick=showSummary;
 $("sumClose").onclick=()=>$("summary").classList.add("hidden");
 $("prev").onclick=()=>shiftDay(-1);
 $("next").onclick=()=>shiftDay(1);
+$("speakCarryBtn").onclick=()=>remindPastIncomplete(true);
+$("moveAllCarryBtn").onclick=moveAllPastToToday;
 let todayBtnEl=$("todayBtn");todayBtnEl.onclick=()=>{pickCalDate(new Date())};
 $("ymArrow").onclick=shiftMonth;
 function getRescueStars(){
@@ -2353,6 +2560,7 @@ setTimeout(()=>{
     render();
     bubble(localGreeting());
     loadCallSettings().then(()=>syncCallsForDay(viewDate));
+    loadServerTasks().then(()=>{setTimeout(()=>{if(mode==="idle")wishUser()},400)});
     loadMailStatus();
     const mp=new URLSearchParams(location.search).get("mail_auth");
     if(mp){
@@ -2365,7 +2573,6 @@ setTimeout(()=>{
         else $("mailStatus").textContent="Could not finish Google Mail sign-in. Check server OAuth settings.";
       });
     }
-    setTimeout(()=>{if(mode==="idle")wishUser()},400);
   }else{
     $("app").classList.add("hidden");openOnboard();
   }

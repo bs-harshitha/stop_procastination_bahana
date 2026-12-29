@@ -41,8 +41,8 @@ async def lock(request, call_next):
     # Webhook uses its own CALL_WEBHOOK_SECRET validation; OAuth callback uses single-use CSRF state.
     if path in ("/calls/webhook", "/mail/google/callback"):
         return await call_next(request)
-    # Every API call (POST, /patterns, /calls/*, or /mail/*) is protected by APP_CODE when set.
-    if CODE and (request.method == "POST" or path == "/patterns" or path.startswith("/calls/") or path.startswith("/mail/")):
+    # Every API call (POST, /patterns, /calls/*, /mail/*, or /tasks*) is protected by APP_CODE when set.
+    if CODE and (request.method == "POST" or path == "/patterns" or path.startswith("/calls/") or path.startswith("/mail/") or path == "/tasks" or path.startswith("/tasks/")):
         if request.headers.get("x-code", "") != CODE:
             return JSONResponse({"detail": "Wrong access code"}, status_code=401)
     return await call_next(request)
@@ -83,6 +83,12 @@ with db_lock:
         "CREATE TABLE IF NOT EXISTS call_daily_limits("
         "phone TEXT, day_ist TEXT, call_count INTEGER DEFAULT 0, "
         "PRIMARY KEY(phone, day_ist))"
+    )
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS user_tasks("
+        "user_id TEXT, task_date TEXT, task_id TEXT, "
+        "payload_json TEXT, updated_at TEXT, "
+        "PRIMARY KEY(user_id, task_date, task_id))"
     )
     db.commit()
 VOICE = "en hi bn ta te kn ml mr gu pa od ur".split()
@@ -1660,5 +1666,71 @@ async def call_webhook(request: Request):
                     db.execute("UPDATE scheduled_calls SET status='completed' WHERE user_id=? AND task_id=?", (uid, tid))
                 db.commit()
     return {"ok": True}
+
+# ---------- Persistent Task History Storage (multi-day sync) ----------
+class TasksSyncReq(BaseModel):
+    user_id: str
+    days: dict = {}
+    remove: list = []
+
+@app.get("/tasks")
+def get_user_tasks(user_id: str):
+    uid = (user_id or "").strip()[:100]
+    if not uid:
+        raise HTTPException(400, "user_id is required")
+    out = {}
+    with db_lock:
+        rows = db.execute(
+            "SELECT task_date, payload_json FROM user_tasks WHERE user_id=? ORDER BY task_date ASC, rowid ASC",
+            (uid,),
+        ).fetchall()
+    for tdate, raw in rows:
+        try:
+            obj = json.loads(raw)
+        except (ValueError, TypeError):
+            continue
+        if isinstance(obj, dict):
+            out.setdefault(tdate, []).append(obj)
+    return {"days": out}
+
+@app.post("/tasks/sync")
+def sync_user_tasks(req: TasksSyncReq):
+    uid = (req.user_id or "").strip()[:100]
+    if not uid:
+        raise HTTPException(400, "user_id is required")
+    now_iso = datetime.now(IST).isoformat()
+    saved = 0
+    removed = 0
+    with db_lock:
+        for rem in req.remove or []:
+            if not isinstance(rem, dict):
+                continue
+            rdate = str(rem.get("date", "")).strip()
+            rid = str(rem.get("id", "")).strip()[:100]
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", rdate) and rid:
+                db.execute(
+                    "DELETE FROM user_tasks WHERE user_id=? AND task_date=? AND task_id=?",
+                    (uid, rdate, rid),
+                )
+                removed += 1
+        for tdate, items in (req.days or {}).items():
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(tdate or "")):
+                continue
+            if not isinstance(items, list):
+                continue
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                tid = str(item.get("id", "")).strip()[:100]
+                if not tid or not str(item.get("task", "")).strip():
+                    continue
+                db.execute(
+                    "INSERT OR REPLACE INTO user_tasks(user_id, task_date, task_id, payload_json, updated_at) "
+                    "VALUES(?,?,?,?,?)",
+                    (uid, str(tdate), tid, json.dumps(item, ensure_ascii=False), now_iso),
+                )
+                saved += 1
+        db.commit()
+    return {"ok": True, "saved": saved, "removed": removed}
 
 app.mount("/", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "..", "frontend"), html=True))
