@@ -79,6 +79,11 @@ with db_lock:
         "refresh_token TEXT, expires_at REAL, scope TEXT, "
         "sarvam_consent INTEGER DEFAULT 0, updated_at TEXT)"
     )
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS call_daily_limits("
+        "phone TEXT, day_ist TEXT, call_count INTEGER DEFAULT 0, "
+        "PRIMARY KEY(phone, day_ist))"
+    )
     db.commit()
 VOICE = "en hi bn ta te kn ml mr gu pa od ur".split()
 SPEAKERS = {
@@ -1113,13 +1118,45 @@ def _normalize_phone(phone: str) -> str:
     return raw
 
 def _allowed_numbers() -> set:
-    raw = os.environ.get("CALL_ALLOWED_NUMBERS", "")
+    raw = os.environ.get("CALL_ALLOWED_NUMBERS", "").strip()
+    if raw in ("", "*"):
+        return set()
     out = set()
     for part in raw.split(","):
         n = _normalize_phone(part)
         if n:
             out.add(n)
     return out
+
+def _is_phone_allowed(phone: str) -> bool:
+    allowed = _allowed_numbers()
+    if allowed:
+        return phone in allowed
+    return bool(_normalize_phone(phone))
+
+def _check_daily_call_cap(phone: str):
+    try:
+        max_per_day = max(1, int(os.environ.get("CALL_MAX_PER_DAY", "5") or 5))
+    except ValueError:
+        max_per_day = 5
+    day_ist = datetime.now(IST).strftime("%Y-%m-%d")
+    with db_lock:
+        row = db.execute(
+            "SELECT call_count FROM call_daily_limits WHERE phone=? AND day_ist=?",
+            (phone, day_ist),
+        ).fetchone()
+    count = int(row[0]) if row else 0
+    return count < max_per_day, max_per_day
+
+def _inc_daily_call_count(phone: str):
+    day_ist = datetime.now(IST).strftime("%Y-%m-%d")
+    with db_lock:
+        db.execute(
+            "INSERT INTO call_daily_limits(phone, day_ist, call_count) VALUES(?,?,1) "
+            "ON CONFLICT(phone, day_ist) DO UPDATE SET call_count=call_count+1",
+            (phone, day_ist),
+        )
+        db.commit()
 
 def _is_quiet_hours_ist(dt_ist: datetime) -> bool:
     return dt_ist.hour >= QUIET_START_HOUR or dt_ist.hour < QUIET_END_HOUR
@@ -1164,6 +1201,9 @@ def _trigger_sarvam_outbound(phone: str, task_name: str, lang_code: str, task_id
     cfg = _samvaad_config()
     if not cfg["ready"]:
         return False, None, "Sarvam Voice Agent env vars not configured"
+    ok_cap, cap_n = _check_daily_call_cap(phone)
+    if not ok_cap:
+        return False, None, f"Daily call limit reached ({cap_n} calls/day per number)."
     call_lang = lang_code if lang_code in SAMVAAD_LANGS else "hi-IN"
     url = (
         f"https://apps.sarvam.ai/api/outbounds/v1/orgs/"
@@ -1215,6 +1255,7 @@ def _trigger_sarvam_outbound(phone: str, task_name: str, lang_code: str, task_id
             except ValueError:
                 pass
             call_id = str(data.get("id") or data.get("call_id") or data.get("outbound_id") or "")
+            _inc_daily_call_count(phone)
             return True, call_id, ""
         return False, None, f"Sarvam outbound HTTP {resp.status_code}: {resp.text[:240]}"
     except Exception as exc:
@@ -1226,7 +1267,6 @@ def _process_due_calls(now_epoch: float = None):
     now_ist = datetime.fromtimestamp(now_epoch, tz=IST)
     if _is_quiet_hours_ist(now_ist):
         return 0
-    allowed = _allowed_numbers()
     due_rows = []
     with db_lock:
         rows = db.execute(
@@ -1242,7 +1282,7 @@ def _process_due_calls(now_epoch: float = None):
         ).fetchall()
         for row in rows:
             cid, user_id, task_id, task, call_lang, attempts, phone = row
-            if phone not in allowed:
+            if not _is_phone_allowed(phone):
                 db.execute(
                     "UPDATE scheduled_calls SET status='blocked', last_error=? WHERE id=?",
                     ("Number not in CALL_ALLOWED_NUMBERS", cid),
@@ -1364,6 +1404,7 @@ def get_call_settings(user_id: str):
         "lang": row[4] if row else "en-IN",
         "configured": cfg["ready"],
         "allowlist_configured": bool(_allowed_numbers()),
+        "open_access": not bool(_allowed_numbers()),
         "quiet_hours_ist": _is_quiet_hours_ist(now_ist),
         "scheduled_count": cnt,
     }
@@ -1378,8 +1419,7 @@ def request_call_otp(req: CallOtpRequest):
     phone = _normalize_phone(req.phone)
     if not phone:
         raise HTTPException(400, "Enter a valid phone number (for example +919876543210).")
-    allowed = _allowed_numbers()
-    if phone not in allowed:
+    if not _is_phone_allowed(phone):
         raise HTTPException(403, "This phone number is not allowed for the demo. Add it to CALL_ALLOWED_NUMBERS on the server.")
     otp = str(secrets.randbelow(900000) + 100000)
     otp_hash = _hash_otp(uid, phone, otp)
@@ -1425,7 +1465,7 @@ def verify_call_otp(req: CallOtpVerify):
     otp = re.sub(r"\D+", "", req.otp or "")
     if not uid or not phone or len(otp) != 6:
         raise HTTPException(400, "Enter the 6-digit OTP code.")
-    if phone not in _allowed_numbers():
+    if not _is_phone_allowed(phone):
         raise HTTPException(403, "This phone number is not allowed for the demo.")
     with db_lock:
         row = db.execute(
@@ -1575,7 +1615,7 @@ def place_test_call(req: CallTestReq):
     if not row or not row[1] or not row[2] or not row[3]:
         raise HTTPException(403, "Verify your phone number and enable call reminders first.")
     phone, _, _, _, user_lang = row
-    if phone not in _allowed_numbers():
+    if not _is_phone_allowed(phone):
         raise HTTPException(403, "This phone number is not in CALL_ALLOWED_NUMBERS.")
     if _is_quiet_hours_ist(datetime.now(IST)):
         raise HTTPException(403, "Quiet hours are active (9 PM – 8 AM IST). No calls placed.")

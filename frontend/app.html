@@ -468,6 +468,43 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
 .mailConnectBtns button{flex:1;min-width:120px;padding:7px 10px;font-size:12.5px;font-weight:800;border:2px solid var(--navy);border-radius:4px;background:var(--paper);color:var(--navy);box-shadow:2px 2px 0 var(--navy)}
 .mailConnectBtns .mailConnectPrimary{background:var(--navy);color:var(--paper)}
 .mailConnectBtns .mailDisconnectBtn{background:var(--pink);color:#172a3a}
+/* ---------- Mobile reminders, calendar export, pet picker & rewards ---------- */
+#remindCard{z-index:110!important}
+.remBody{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.remPet{flex:0 0 60px;width:60px;display:flex;align-items:center;justify-content:center}
+.remPet .psvg{width:58px;height:auto;cursor:default}
+.remCopy{flex:1;min-width:0}
+.taskActions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.taskActions .rgo{margin-top:0!important}
+.calExpBtn{background:var(--paper)!important;color:var(--navy)!important;border:2px solid var(--navy)!important;border-radius:4px!important;padding:5px 9px!important;font-size:11.5px!important;font-weight:800;box-shadow:2px 2px 0 var(--navy);display:inline-flex;align-items:center;gap:4px}
+.testRemRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.testRemBtn{flex:1;min-width:170px;padding:8px 10px!important;border:2px solid var(--navy)!important;border-radius:4px!important;background:var(--paper)!important;color:var(--navy)!important;font-size:12.5px!important;font-weight:800;box-shadow:3px 3px 0 var(--navy);text-align:center}
+.testRemBtn.armed{background:var(--orange)!important;color:#172a3a!important}
+.remStatusPill{padding:4px 8px;border:2px solid var(--navy);border-radius:999px;background:var(--paper);color:var(--navy);font-size:10.5px;font-weight:800;white-space:nowrap}
+.petTypeGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.petTypeGrid button{padding:8px 4px;border:2px solid var(--navy);border-radius:6px;background:var(--paper);color:var(--navy);font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:3px 3px 0 var(--navy)}
+.petTypeGrid button.sel{background:var(--yellow)!important;color:#172a3a!important}
+.petTypeGrid .ptMini{width:46px;height:52px;display:flex;align-items:center;justify-content:center}
+.petTypeGrid .ptMini .psvg{width:44px;height:auto;cursor:default;filter:none}
+#rewardsModal .sheet{max-height:86dvh;display:flex;flex-direction:column}
+.rewardsHero{display:flex;align-items:center;gap:12px;padding:10px;border:2px solid var(--navy);border-radius:6px;background:rgba(117,165,143,.16);box-shadow:3px 3px 0 var(--navy);margin:6px 0 10px}
+.rewardsPet{width:76px;flex:0 0 76px;display:flex;align-items:center;justify-content:center}
+.rewardsPet .psvg{width:74px;cursor:default}
+.rewardsMeta{flex:1;min-width:0;text-align:left}
+.rewardsMeta b{font:italic 700 18px Georgia,"Times New Roman",serif;display:block}
+.rewardsMeta span{font-size:12.5px;font-weight:700;opacity:.9}
+.rewardsProg{height:10px;border:1.5px solid var(--navy);border-radius:999px;background:var(--paper);overflow:hidden;margin-top:6px}
+.rewardsProg i{display:block;height:100%;width:0;background:var(--yellow)}
+.rewardsList{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px;margin:0 0 12px}
+.rwSubHead{font:italic 700 15px Georgia,"Times New Roman",serif;margin:6px 0 2px;text-align:left}
+.rwItem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:2px solid var(--navy);border-radius:6px;background:var(--paper);color:var(--navy);box-shadow:3px 3px 0 var(--navy);text-align:left}
+.rwItem.unlocked{background:var(--yellow);color:#172a3a}
+.rwItem.locked{opacity:.72}
+.rwItemInfo b{display:block;font-size:13.5px}
+.rwItemInfo small{display:block;font-size:11.5px;opacity:.85}
+.rwBadge{padding:2px 8px;border:1.5px solid var(--navy);border-radius:999px;background:var(--paper);color:var(--navy);font-size:10.5px;font-weight:800;white-space:nowrap}
+.rwWearBtn{padding:5px 10px!important;font-size:11.5px!important;font-weight:800;border:2px solid var(--navy)!important;border-radius:4px!important;background:var(--navy)!important;color:var(--paper)!important;white-space:nowrap}
+.rwWearBtn.active{background:var(--mint)!important;color:#172a3a!important}
 @media(min-width:860px){
   body{max-width:1040px!important;padding:18px 24px 140px}
   body::before{left:max(10px,calc(50% - 512px))}
@@ -509,6 +546,9 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
       <button type="button" data-gender="girl">Girl buddy</button>
       <button type="button" data-gender="boy">Boy buddy</button>
     </div>
+    <p class="lead">Pick your pet &amp; give it a name.</p>
+    <div id="petTypeGrid" class="petTypeGrid"></div>
+    <label class="editField" style="margin:4px 0 14px">Pet name<input id="petNameInput" type="text" maxlength="20" placeholder="e.g. Coco, Mochi, Sheru"></label>
     <p class="lead">Choose the language your pet will speak.</p>
     <div id="langGrid" class="langGrid"></div>
     <div class="callCard" id="callCard">
@@ -543,7 +583,7 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
   <header class="top">
     <div class="brandWrap">
       <div class="brand">Bahana</div>
-      <div class="brandSub">Your AI Companion</div>
+      <div id="brandSub" class="brandSub">Your AI Companion</div>
     </div>
     <div class="topbtns">
       <button id="menuBtn" title="Kal Se Rescue" aria-label="Kal Se Rescue">⋮</button>
@@ -612,6 +652,11 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
         <span class="mailLeft">✉️ <b>Check my mail</b> <small>Coco reads top 3</small></span>
         <span id="mailModePill" class="mailDemoPill">DEMO / LIVE</span>
       </button>
+
+      <div id="testRemRow" class="testRemRow">
+        <button id="testRemBtn" class="testRemBtn" type="button">⏱ Test reminder in 1 min</button>
+        <span id="remStatusPill" class="remStatusPill">🔇 Tap to unlock</span>
+      </div>
 
       <div id="tipCard" class="tipCard" role="button" tabindex="0" aria-label="Procrastination tip — tap to speak your emotion or problem">
         <div class="tipCardHead">
@@ -782,9 +827,35 @@ body{max-width:520px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(140
   </div>
 </div>
 
+<div id="rewardsModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Badges and pet outfits">
+  <div class="sheet">
+    <h2>Badges &amp; Outfits</h2>
+    <div class="rewardsHero">
+      <div id="rewardsPetPreview" class="rewardsPet"></div>
+      <div class="rewardsMeta">
+        <b id="rewardsPetName">Coco</b>
+        <span id="rewardsCount">0 tasks proved</span>
+        <div class="rewardsProg"><i id="rewardsProgBar"></i></div>
+      </div>
+    </div>
+    <div id="rewardsList" class="rewardsList">
+      <div class="rwSubHead">Permanent Badges</div>
+      <div id="rewardsBadges" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="rwSubHead">Pet Outfits (never removed)</div>
+      <div id="rewardsOutfits" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+    <button id="rewardsClose" type="button" class="primary big">Close</button>
+  </div>
+</div>
+
 <div id="remindCard" role="alert">
-  <div class="rt">⏰ <span id="remTitle"></span></div>
-  <div class="rs" id="remSub"></div>
+  <div class="remBody">
+    <div id="remPet" class="remPet"></div>
+    <div class="remCopy">
+      <div class="rt">⏰ <span id="remTitle"></span></div>
+      <div class="rs" id="remSub"></div>
+    </div>
+  </div>
   <div class="rbtns"><button id="remDone" class="rgo">Give proof</button><button id="remOk">OK</button></div>
 </div>
 <div id="pet" class="pet"><div class="petbox"><div id="petChar"></div></div></div>
@@ -824,6 +895,7 @@ const rawFetch=window.fetch;
 window.fetch=async(u,o={})=>{const send=()=>rawFetch(u,{...o,headers:{...o.headers,"x-code":localStorage.code||""}});let r=await send();if(r.status===401){localStorage.code=prompt("Access code")||"";r=await send()}return r};
 
 const $=i=>document.getElementById(i), player=new Audio();
+player.playsInline=true;player.preload="auto";
 const LANGS=[["en-IN","English","English"],["hi-IN","हिंदी","Hindi"],["bn-IN","বাংলা","Bengali"],["ta-IN","தமிழ்","Tamil"],["te-IN","తెలుగు","Telugu"],["kn-IN","ಕನ್ನಡ","Kannada"],["ml-IN","മലയാളം","Malayalam"],["mr-IN","मराठी","Marathi"],["gu-IN","ગુજરાતી","Gujarati"],["pa-IN","ਪੰਜਾਬੀ","Punjabi"],["od-IN","ଓଡ଼ିଆ","Odia"],["ur-IN","اردو","Urdu"]];
 const HAIRS=["#241c18","#5a3a24","#a5683a","#d4bd63","#931221","#55748a","#bd7f89","#75a58f"];
 
@@ -836,7 +908,7 @@ if(profile && !profile.lang){profile=null;localStorage.removeItem("saathiProfile
 let days=JSON.parse(localStorage.getItem("saathiDays")||"{}");
 let viewDate=new Date();viewDate.setHours(0,0,0,0);
 let mode="idle";           // idle | time | proof | verify
-let queue=[], draft=null, verifyTask=null, rec=null, voiceRec=null, obGender="girl", obHair="", obLang="en-IN";
+let queue=[], draft=null, verifyTask=null, rec=null, voiceRec=null, obGender="girl", obHair="", obLang="en-IN", obPetType="dog", obPetName="Coco";
 
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
@@ -851,6 +923,73 @@ const dayTasks=dt=>days[iso(dt)]||[];
 const lang=()=>profile?.lang||"en-IN";
 const wantsFemale=()=>(profile?.gender||"girl")!=="boy";
 const petSpeaker=()=>wantsFemale()?"priya":"shubh";
+const petName=()=>(profile?.petName||"Coco").trim()||"Coco";
+const petType=()=>["dog","cat","bunny","panda"].includes(profile?.petType)?profile.petType:"dog";
+const PET_SPECIES=[["dog","🐶","Puppy"],["cat","🐱","Kitty"],["bunny","🐰","Bunny"],["panda","🐼","Panda"]];
+const PROOF_MILESTONES=[
+  {count:1,id:"first",badge:"🌱 First Proof",badgeDesc:"Proved 1 task",outfitId:"scarf",outfitName:"🧣 Cozy Scarf"},
+  {count:5,id:"five",badge:"🔥 Proof Streak",badgeDesc:"Proved 5 tasks",outfitId:"shades",outfitName:"🕶️ Cool Shades"},
+  {count:10,id:"ten",badge:"👑 Master Prover",badgeDesc:"Proved 10 tasks",outfitId:"crown",outfitName:"👑 Crown & Cape"}
+];
+function readJsonArr(key){try{const a=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+function countExistingProved(){
+  let n=0;
+  Object.values(days).forEach(ts=>{if(Array.isArray(ts))ts.forEach(t=>{if(t&&t.done&&!noProof(t))n++})});
+  return n;
+}
+function getProvedTotal(){
+  const stored=Math.max(0,Math.floor(Number(localStorage.getItem("bahanaProvedTotal")||0)||0));
+  const best=Math.max(stored,countExistingProved());
+  if(best>stored)localStorage.setItem("bahanaProvedTotal",String(best));
+  return best;
+}
+function getUnlockedBadges(){
+  return new Set(readJsonArr("bahanaUnlockedBadges"));
+}
+function getUnlockedOutfits(){
+  return new Set(readJsonArr("bahanaUnlockedOutfits"));
+}
+function syncMilestones(){
+  const total=getProvedTotal();
+  const badges=getUnlockedBadges();
+  const outfits=getUnlockedOutfits();
+  const newly=[];
+  PROOF_MILESTONES.forEach(m=>{
+    if(total>=m.count){
+      const wasNew=!badges.has(m.id)||!outfits.has(m.outfitId);
+      badges.add(m.id);
+      outfits.add(m.outfitId);
+      if(wasNew)newly.push(m);
+    }
+  });
+  localStorage.setItem("bahanaUnlockedBadges",JSON.stringify([...badges]));
+  localStorage.setItem("bahanaUnlockedOutfits",JSON.stringify([...outfits]));
+  return newly;
+}
+function getActiveOutfit(){
+  const saved=localStorage.getItem("bahanaActiveOutfit")||"auto";
+  const outfits=getUnlockedOutfits();
+  if(saved==="none")return "none";
+  if(saved!=="auto"&&outfits.has(saved))return saved;
+  for(let i=PROOF_MILESTONES.length-1;i>=0;i--){
+    if(outfits.has(PROOF_MILESTONES[i].outfitId))return PROOF_MILESTONES[i].outfitId;
+  }
+  return "none";
+}
+function recordProvedTask(t){
+  if(t&&!t.countedProved){
+    t.countedProved=true;
+    const next=getProvedTotal()+1;
+    localStorage.setItem("bahanaProvedTotal",String(next));
+  }
+  const newly=syncMilestones();
+  if(newly.length){
+    localStorage.setItem("bahanaActiveOutfit",newly[newly.length-1].outfitId);
+  }
+  petKey="";
+  updateRewardsCard();
+  return newly;
+}
 // Only a break task does not need proof. Word match for English; plain text match for Indian languages.
 const BREAK_EN=/\bbreak\b/i;
 const BREAK_IN=["ब्रेक","ब्रेक","বিরতি","இடைவேளை","విరామం","ವಿರಾಮ","ഇടവേള","विराम","વિરામ","ਬਰੇਕ","ବିରତି","وقفہ"];
@@ -1021,58 +1160,92 @@ function mix(hex,amt){
   return "#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("");
 }
 let svgUid=0;
-function petSVG(kind){
+function petSVG(kind,speciesOverride,outfitOverride){
   const isBoy=(kind||profile?.gender||"girl")==="boy";
+  const species=["dog","cat","bunny","panda"].includes(speciesOverride)?speciesOverride:petType();
+  const outfit=outfitOverride!==undefined?outfitOverride:getActiveOutfit();
   const p="p"+(++svgUid)+"_";
+  const pal={
+    dog:{f0:"#eab777",f1:"#d1904f",f2:"#a9672f",e0:"#9c6433",e1:"#6d4420",m0:"#fff3e2",m1:"#f3d3ac",stroke:"#8a5427"},
+    cat:{f0:"#f4d3b0",f1:"#df9e6c",f2:"#b56e3e",e0:"#c77d48",e1:"#7f4520",m0:"#fff9f0",m1:"#f5e3cc",stroke:"#7c4724"},
+    bunny:{f0:"#f7f2f2",f1:"#e5dada",f2:"#c5b5b5",e0:"#e8cfd2",e1:"#c99aa2",m0:"#ffffff",m1:"#f5e6ea",stroke:"#7d6b6d"},
+    panda:{f0:"#fafafa",f1:"#ececec",f2:"#d2d2d2",e0:"#343a40",e1:"#181c20",m0:"#ffffff",m1:"#ebebeb",stroke:"#22262b"}
+  }[species];
   const defs=`<defs>
-    <linearGradient id="${p}Fur" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#eab777"/><stop offset=".55" stop-color="#d1904f"/><stop offset="1" stop-color="#a9672f"/></linearGradient>
-    <linearGradient id="${p}Ear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c6433"/><stop offset="1" stop-color="#6d4420"/></linearGradient>
-    <radialGradient id="${p}Muzzle" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3e2"/><stop offset="1" stop-color="#f3d3ac"/></radialGradient>
+    <linearGradient id="${p}Fur" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${pal.f0}"/><stop offset=".55" stop-color="${pal.f1}"/><stop offset="1" stop-color="${pal.f2}"/></linearGradient>
+    <linearGradient id="${p}Ear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal.e0}"/><stop offset="1" stop-color="${pal.e1}"/></linearGradient>
+    <radialGradient id="${p}Muzzle" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="${pal.m0}"/><stop offset="1" stop-color="${pal.m1}"/></radialGradient>
     <radialGradient id="${p}Iris" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#7a4c24"/><stop offset="1" stop-color="#231207"/></radialGradient>
     <linearGradient id="${p}Collar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${isBoy?"#75a58f":"#bd7f89"}"/><stop offset="1" stop-color="${isBoy?"#172a3a":"#931221"}"/></linearGradient>
     <linearGradient id="${p}Ball" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d8"/><stop offset="1" stop-color="#d4bd63"/></linearGradient>
   </defs>`;
   const shadow=`<ellipse class="pshadow" cx="62" cy="166" rx="44" ry="7" fill="#000" opacity=".2"/>`;
-  const tail=`<g class="tail"><path d="M30 104 C12 100 4 82 14 72 C18 68 25 70 23 76 C17 86 22 94 34 95 Z" fill="url(#${p}Fur)" stroke="#8a5427" stroke-width="2" stroke-linejoin="round"/></g>`;
+  const tail=species==="bunny"
+    ?`<g class="tail"><circle cx="24" cy="116" r="12" fill="url(#${p}Muzzle)" stroke="${pal.stroke}" stroke-width="2"/></g>`
+    :species==="panda"
+    ?`<g class="tail"><circle cx="25" cy="114" r="9" fill="url(#${p}Ear)"/></g>`
+    :species==="cat"
+    ?`<g class="tail"><path d="M28 108 C8 96 6 66 20 56 C24 53 29 58 25 64 C16 74 18 92 34 100 Z" fill="url(#${p}Fur)" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/></g>`
+    :`<g class="tail"><path d="M30 104 C12 100 4 82 14 72 C18 68 25 70 23 76 C17 86 22 94 34 95 Z" fill="url(#${p}Fur)" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/></g>`;
+  const legFill=species==="panda"?`url(#${p}Ear)`:`url(#${p}Fur)`;
+  const legBack=species==="panda"||species==="dog"?`url(#${p}Ear)`:`url(#${p}Fur)`;
   const legs=`
-    <g class="leg legL" style="transform-origin:44px 130px"><rect x="37" y="126" width="14" height="34" rx="7" fill="url(#${p}Ear)"/><ellipse cx="44" cy="160" rx="11" ry="6" fill="url(#${p}Muzzle)"/></g>
-    <g class="leg legR" style="transform-origin:52px 130px"><rect x="45" y="126" width="14" height="34" rx="7" fill="url(#${p}Ear)"/><ellipse cx="52" cy="161" rx="11" ry="6" fill="url(#${p}Muzzle)"/></g>
-    <g class="leg legR paw pawL" style="transform-origin:84px 130px"><rect x="77" y="126" width="14" height="34" rx="7" fill="url(#${p}Fur)"/><ellipse cx="84" cy="160" rx="11" ry="6" fill="url(#${p}Muzzle)"/></g>
-    <g class="leg legL paw pawR" style="transform-origin:94px 130px"><rect x="87" y="126" width="14" height="34" rx="7" fill="url(#${p}Fur)"/><ellipse cx="94" cy="161" rx="11" ry="6" fill="url(#${p}Muzzle)"/></g>`;
+    <g class="leg legL" style="transform-origin:44px 130px"><rect x="37" y="126" width="14" height="34" rx="7" fill="${legBack}"/><ellipse cx="44" cy="160" rx="11" ry="6" fill="url(#${p}Muzzle)"/></g>
+    <g class="leg legR" style="transform-origin:52px 130px"><rect x="45" y="126" width="14" height="34" rx="7" fill="${legBack}"/><ellipse cx="52" cy="161" rx="11" ry="6" fill="url(#${p}Muzzle)"/></g>
+    <g class="leg legR paw pawL" style="transform-origin:84px 130px"><rect x="77" y="126" width="14" height="34" rx="7" fill="${legFill}"/><ellipse cx="84" cy="160" rx="11" ry="6" fill="url(#${p}Muzzle)"/></g>
+    <g class="leg legL paw pawR" style="transform-origin:94px 130px"><rect x="87" y="126" width="14" height="34" rx="7" fill="${legFill}"/><ellipse cx="94" cy="161" rx="11" ry="6" fill="url(#${p}Muzzle)"/></g>`;
+  const cape=outfit==="crown"?`<g class="petCape"><path d="M84 102 C62 104 34 114 20 132 L38 140 C58 128 76 122 96 116 Z" fill="#931221" stroke="#f8b72d" stroke-width="2.5" stroke-linejoin="round"/></g>`:"";
   const body=`<g class="body">
+    ${cape}
     <ellipse cx="62" cy="118" rx="41" ry="29" fill="url(#${p}Fur)"/>
-    <ellipse cx="66" cy="132" rx="27" ry="12" fill="url(#${p}Muzzle)" opacity=".5"/>
-    <path d="M74 97 q10 8 5 19" fill="none" stroke="#a9672f" stroke-width="2" opacity=".35"/>
+    ${species==="panda"?`<ellipse cx="76" cy="108" rx="22" ry="18" fill="url(#${p}Ear)" opacity=".88"/>`:""}
+    <ellipse cx="66" cy="132" rx="27" ry="12" fill="url(#${p}Muzzle)" opacity=".55"/>
+    <path d="M74 97 q10 8 5 19" fill="none" stroke="${pal.stroke}" stroke-width="2" opacity=".28"/>
   </g>`;
   const collar=`<g class="collar"><path d="M82 100 Q97 113 113 100 L111 111 Q97 124 82 111 Z" fill="url(#${p}Collar)"/><path d="M97 118 C92 112 86 117 90 122 L97 128 L104 122 C108 117 102 112 97 118 Z" fill="#faf3a6" stroke="#8a5427" stroke-width="1.4" stroke-linejoin="round"/><circle cx="94.5" cy="118" r="1.5" fill="#fff" opacity=".8"/></g>`;
-  const ears=`<g class="ear earL" style="transform-origin:74px 54px"><ellipse cx="72" cy="68" rx="11" ry="21" transform="rotate(16 72 68)" fill="url(#${p}Ear)"/></g>
-    <g class="ear earR" style="transform-origin:118px 54px"><ellipse cx="119" cy="68" rx="11" ry="21" transform="rotate(-16 119 68)" fill="url(#${p}Ear)"/></g>`;
+  const scarf=outfit==="scarf"?`<g class="petScarf"><path d="M72 96 Q97 115 121 96 L119 109 Q97 126 74 109 Z" fill="#931221" stroke="#172a3a" stroke-width="1.8" stroke-linejoin="round"/><path d="M82 108 L74 134 L86 136 L93 113 Z" fill="#bd7f89" stroke="#172a3a" stroke-width="1.6" stroke-linejoin="round"/><path d="M76 125 L88 127" stroke="#f8b72d" stroke-width="2.5"/></g>`:"";
+  const ears=species==="cat"
+    ?`<g class="ear earL" style="transform-origin:78px 54px"><polygon points="68,62 72,30 92,50" fill="url(#${p}Ear)" stroke="${pal.stroke}" stroke-width="1.8" stroke-linejoin="round"/><polygon points="73,56 75,38 86,50" fill="#f2b8c0"/></g>
+      <g class="ear earR" style="transform-origin:116px 54px"><polygon points="102,50 122,30 126,62" fill="url(#${p}Ear)" stroke="${pal.stroke}" stroke-width="1.8" stroke-linejoin="round"/><polygon points="108,50 119,38 121,56" fill="#f2b8c0"/></g>`
+    :species==="bunny"
+    ?`<g class="ear earL" style="transform-origin:84px 50px"><ellipse cx="81" cy="29" rx="9" ry="24" transform="rotate(-12 81 29)" fill="url(#${p}Fur)" stroke="${pal.stroke}" stroke-width="1.8"/><ellipse cx="81" cy="30" rx="4.5" ry="17" transform="rotate(-12 81 30)" fill="url(#${p}Ear)"/></g>
+      <g class="ear earR" style="transform-origin:110px 50px"><ellipse cx="113" cy="29" rx="9" ry="24" transform="rotate(12 113 29)" fill="url(#${p}Fur)" stroke="${pal.stroke}" stroke-width="1.8"/><ellipse cx="113" cy="30" rx="4.5" ry="17" transform="rotate(12 113 30)" fill="url(#${p}Ear)"/></g>`
+    :species==="panda"
+    ?`<g class="ear earL" style="transform-origin:75px 52px"><circle cx="74" cy="49" r="12" fill="url(#${p}Ear)"/></g>
+      <g class="ear earR" style="transform-origin:119px 52px"><circle cx="120" cy="49" r="12" fill="url(#${p}Ear)"/></g>`
+    :`<g class="ear earL" style="transform-origin:74px 54px"><ellipse cx="72" cy="68" rx="11" ry="21" transform="rotate(16 72 68)" fill="url(#${p}Ear)"/></g>
+      <g class="ear earR" style="transform-origin:118px 54px"><ellipse cx="119" cy="68" rx="11" ry="21" transform="rotate(-16 119 68)" fill="url(#${p}Ear)"/></g>`;
+  const pandaPatches=species==="panda"?`<ellipse cx="85" cy="70" rx="11" ry="11" transform="rotate(-14 85 70)" fill="#22262b"/><ellipse cx="109" cy="70" rx="11" ry="11" transform="rotate(14 109 70)" fill="#22262b"/>`:"";
   const eyesOpen=`<g class="eyesOpen">
     <g class="eye"><ellipse cx="86" cy="70" rx="7" ry="8" fill="#fff"/><ellipse cx="86" cy="71" rx="5.2" ry="6.2" fill="url(#${p}Iris)"/><circle cx="84" cy="68" r="2" fill="#fff"/><circle cx="88" cy="73.5" r=".9" fill="#fff" opacity=".8"/></g>
     <g class="eye"><ellipse cx="108" cy="70" rx="7" ry="8" fill="#fff"/><ellipse cx="108" cy="71" rx="5.2" ry="6.2" fill="url(#${p}Iris)"/><circle cx="106" cy="68" r="2" fill="#fff"/><circle cx="110" cy="73.5" r=".9" fill="#fff" opacity=".8"/></g>
   </g>`;
-  const eyesHappy=`<g class="eyesHappy" fill="none" stroke="#3b271a" stroke-width="3.2" stroke-linecap="round"><path d="M79 72 Q86 62 93 72"/><path d="M101 72 Q108 62 115 72"/></g>`;
-  const eyesSleep=`<g class="eyesSleep" fill="none" stroke="#3b271a" stroke-width="3.2" stroke-linecap="round"><path d="M79 69 Q86 76 93 69"/><path d="M101 69 Q108 76 115 69"/></g>`;
+  const eyesHappy=`<g class="eyesHappy" fill="none" stroke="${species==="panda"?"#fff":"#3b271a"}" stroke-width="3.2" stroke-linecap="round"><path d="M79 72 Q86 62 93 72"/><path d="M101 72 Q108 62 115 72"/></g>`;
+  const eyesSleep=`<g class="eyesSleep" fill="none" stroke="${species==="panda"?"#fff":"#3b271a"}" stroke-width="3.2" stroke-linecap="round"><path d="M79 69 Q86 76 93 69"/><path d="M101 69 Q108 76 115 69"/></g>`;
+  const shades=outfit==="shades"?`<g class="petShades"><rect x="74" y="61" width="21" height="15" rx="5" fill="#172a3a" stroke="#f8b72d" stroke-width="2"/><rect x="99" y="61" width="21" height="15" rx="5" fill="#172a3a" stroke="#f8b72d" stroke-width="2"/><line x1="95" y1="67" x2="99" y2="67" stroke="#f8b72d" stroke-width="2.5"/><path d="M78 65 L84 65 M103 65 L109 65" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".65"/></g>`:"";
   const muzzle=`<ellipse cx="97" cy="92" rx="18" ry="13" fill="url(#${p}Muzzle)"/>
-    <ellipse cx="97" cy="86" rx="6" ry="4.4" fill="#3b2412"/><ellipse cx="95" cy="84.6" rx="2" ry="1.2" fill="#fff" opacity=".5"/>
+    <ellipse cx="97" cy="86" rx="${species==="cat"||species==="bunny"?4.8:6}" ry="4" fill="${species==="bunny"?"#d98492":"#3b2412"}"/><ellipse cx="95" cy="84.6" rx="2" ry="1.2" fill="#fff" opacity=".5"/>
     <path class="mouthSmile" d="M91 96 Q97 102 103 96" fill="none" stroke="#5a2c1c" stroke-width="2.6" stroke-linecap="round"/>
     <ellipse class="mouthOpen" cx="97" cy="98" rx="5.5" ry="4.5" fill="#b5484a"/>
     <ellipse class="mouthSleep" cx="97" cy="98" rx="3" ry="3" fill="#b5484a"/>`;
   const hasCap=Math.max(Number(localStorage.getItem("bahanaRescueStars")||0)||0,Number(localStorage.getItem("stars")||0)||0)>=3;
-  const cap=hasCap?`<g class="petCap"><path d="M68 49 C70 25 124 25 126 49 Z" fill="#172a3a" stroke="#172a3a" stroke-width="2"/><path d="M68 49 C78 44 116 44 126 49 L136 53 C124 59 98 59 84 53 Z" fill="#f8b72d" stroke="#172a3a" stroke-width="2" stroke-linejoin="round"/><path d="M84 34 Q97 29 109 34" fill="none" stroke="#fff4d8" stroke-width="2" opacity=".65" stroke-linecap="round"/><circle cx="97" cy="29" r="3.4" fill="#931221" stroke="#172a3a" stroke-width="1.5"/></g>`:"";
+  const crown=outfit==="crown"?`<g class="petCrown"><polygon points="75,49 79,28 89,40 97,23 105,40 115,28 119,49" fill="#f8b72d" stroke="#172a3a" stroke-width="2" stroke-linejoin="round"/><circle cx="97" cy="39" r="3.4" fill="#931221" stroke="#172a3a" stroke-width="1.2"/></g>`:"";
+  const cap=(hasCap&&outfit!=="crown")?`<g class="petCap"><path d="M68 49 C70 25 124 25 126 49 Z" fill="#172a3a" stroke="#172a3a" stroke-width="2"/><path d="M68 49 C78 44 116 44 126 49 L136 53 C124 59 98 59 84 53 Z" fill="#f8b72d" stroke="#172a3a" stroke-width="2" stroke-linejoin="round"/><path d="M84 34 Q97 29 109 34" fill="none" stroke="#fff4d8" stroke-width="2" opacity=".65" stroke-linecap="round"/><circle cx="97" cy="29" r="3.4" fill="#931221" stroke="#172a3a" stroke-width="1.5"/></g>`:"";
   const head=`<g class="head" style="transform-origin:97px 86px">
     ${ears}
-    <ellipse cx="97" cy="74" rx="31" ry="29" fill="url(#${p}Fur)"/>
-    <path d="M88 47 Q94 38 100 44 Q104 37 108 46" fill="none" stroke="#c98544" stroke-width="3" stroke-linecap="round"/>
-    ${isBoy?"":`<g class="bow"><path d="M78 42 L64 32 L66 50 Z" fill="#bd7f89" stroke="#931221" stroke-width="2" stroke-linejoin="round"/><path d="M78 42 L92 32 L90 50 Z" fill="#bd7f89" stroke="#931221" stroke-width="2" stroke-linejoin="round"/><circle cx="78" cy="42" r="5" fill="#931221" stroke="#931221" stroke-width="2"/><circle cx="76.5" cy="40.5" r="1.6" fill="#fff4d8" opacity=".7"/></g>`}
-    ${cap}
+    <ellipse cx="97" cy="74" rx="31" ry="29" fill="url(#${p}Fur)" stroke="${species==="bunny"||species==="panda"?pal.stroke:"none"}" stroke-width="${species==="bunny"||species==="panda"?"1.4":"0"}"/>
+    <path d="M88 47 Q94 38 100 44 Q104 37 108 46" fill="none" stroke="${pal.stroke}" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+    ${isBoy||outfit==="crown"?"":`<g class="bow"><path d="M78 42 L64 32 L66 50 Z" fill="#bd7f89" stroke="#931221" stroke-width="2" stroke-linejoin="round"/><path d="M78 42 L92 32 L90 50 Z" fill="#bd7f89" stroke="#931221" stroke-width="2" stroke-linejoin="round"/><circle cx="78" cy="42" r="5" fill="#931221" stroke="#931221" stroke-width="2"/><circle cx="76.5" cy="40.5" r="1.6" fill="#fff4d8" opacity=".7"/></g>`}
+    ${cap}${crown}
+    ${pandaPatches}
     ${eyesOpen}${eyesHappy}${eyesSleep}
+    ${shades}
     <g fill="none" stroke="#3b271a" stroke-width="2" stroke-linecap="round"><path d="M79 67 l-6 -4"/><path d="M79 71 l-7 -1"/><path d="M115 67 l6 -4"/><path d="M115 71 l7 -1"/></g>
     ${muzzle}
   </g>`;
   const zzz=`<g class="zzz" fill="#fff" stroke="#123c34" stroke-width="1" font-weight="700" font-family="Georgia,serif"><text x="94" y="40" font-size="14">z</text><text x="104" y="26" font-size="18">z</text><text x="114" y="11" font-size="22">Z</text></g>`;
   const ball=`<g class="ball"><circle cx="112" cy="152" r="11" fill="url(#${p}Ball)" stroke="#8a5427" stroke-width="2"/><path d="M103 148 Q112 157 121 148" fill="none" stroke="#e02b2b" stroke-width="2.6"/><path d="M112 141 Q117 152 112 163" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/></g>`;
-  return `<svg class="psvg dog" viewBox="0 0 130 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isBoy?"Boy pet":"Girl pet"}">${defs}${shadow}${tail}${legs}${body}${collar}${head}${zzz}${ball}</svg>`;
+  return `<svg class="psvg dog" viewBox="0 0 130 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${petName()}">${defs}${shadow}${tail}${legs}${body}${collar}${scarf}${head}${zzz}${ball}</svg>`;
 }
 let petSvgEl=null, petX=8, petDir=1, petTimer=null, petKey="", lastActive=Date.now();
 const PET_MIN=8;
@@ -1086,8 +1259,7 @@ function setState(s){
 function later(fn,ms){clearTimeout(petTimer);petTimer=setTimeout(fn,ms)}
 function buildPet(){
   const kind=profile?.gender==="boy"?"boy":"girl";
-  const hair=profile?.hair||(kind==="boy"?"#241c18":"#3a2418");
-  $("petChar").innerHTML=petSVG(kind,hair);
+  $("petChar").innerHTML=petSVG(kind,petType(),getActiveOutfit());
   petSvgEl=$("petChar").querySelector(".psvg");
   petSvgEl.onclick=petClick;
   setState("idle");
@@ -1136,13 +1308,42 @@ function petClick(){
   const t=ts[0];
   say(noProof(t)?`Next task: ${t.task}, from ${t.start} to ${t.end}.`:`Next task: ${t.task}, from ${t.start} to ${t.end}. Proof needed: ${t.proof}`,noProof(t)?"nextNo":"next",{task:t.task,start:t.start,end:t.end,proof:t.proof});
 }
-// System notification on the phone screen (works when notification is allowed).
+// Mobile-safe notification: Android Chrome requires Service Worker showNotification().
 function notify(title,body){
+  const opts={body,icon:"icon.png",badge:"icon.png",tag:"bahana-remind",renotify:true,vibrate:[400,150,400]};
   try{
     if("Notification" in window&&Notification.permission==="granted"){
+      if("serviceWorker" in navigator){
+        navigator.serviceWorker.ready.then(reg=>{
+          if(reg&&typeof reg.showNotification==="function")return reg.showNotification(title,opts);
+          const n=new Notification(title,{body,icon:"icon.png",tag:"bahana-remind"});
+          n.onclick=()=>{window.focus();n.close()};
+        }).catch(()=>{
+          try{const n=new Notification(title,{body,icon:"icon.png",tag:"bahana-remind"});n.onclick=()=>{window.focus();n.close()}}catch(e){}
+        });
+        return;
+      }
       const n=new Notification(title,{body,icon:"icon.png",tag:"bahana-remind"});
       n.onclick=()=>{window.focus();n.close()};
     }
+  }catch(e){}
+}
+function playChime(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!audioCtx)audioCtx=new AC();
+    if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+    const now=audioCtx.currentTime;
+    [[880,0],[1174.66,0.16]].forEach(([freq,off])=>{
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.type="sine";osc.frequency.setValueAtTime(freq,now+off);
+      gain.gain.setValueAtTime(0.001,now+off);
+      gain.gain.exponentialRampToValueAtTime(0.18,now+off+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001,now+off+0.35);
+      osc.connect(gain);gain.connect(audioCtx.destination);
+      osc.start(now+off);osc.stop(now+off+0.38);
+    });
   }catch(e){}
 }
 function remind(t){
@@ -1150,6 +1351,7 @@ function remind(t){
   if(petSvgEl&&petSvgEl.classList.contains("sleep"))setState("idle");
   setState("jump");
   later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);
+  playChime();
   navigator.vibrate?.([400,150,400]);
   showRemind(t);
   const proofLine=noProof(t)?"":" · Proof at end: "+(t.proof||"—");
@@ -1162,6 +1364,7 @@ function remindEnd(t){
   if(petSvgEl&&petSvgEl.classList.contains("sleep"))setState("idle");
   setState("jump");
   later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);
+  playChime();
   navigator.vibrate?.([400,150,400]);
   showRemind(t,true);
   notify("Bahana: time is over \u2013 give proof",`${t.task} · ${t.start} \u2013 ${t.end} · You have 20 minutes to give proof`);
@@ -1174,23 +1377,66 @@ function remindLock(t){
   say(`Time is over for ${t.task}. The task is locked and stays pending.`,"lock",{task:t.task});
 }
 let remTask=null, remTimer=null;
+function paintRemPet(){
+  const box=$("remPet");
+  if(!box)return;
+  box.innerHTML=petSVG(profile?.gender||"girl",petType(),getActiveOutfit());
+  const svg=box.querySelector(".psvg");
+  if(svg)svg.classList.add("jump","happy","talk");
+}
 function showRemind(t,isEnd){
   remTask=t;
+  paintRemPet();
+  $("remDone").classList.toggle("hidden",noProof(t));
   $("remTitle").textContent=(isEnd?"Time is over \u2013 give proof: ":"Start the task: ")+t.task;
   $("remSub").textContent=`${t.start} \u2013 ${t.end} \u00b7 `+(isEnd?"Give proof in 20 minutes to tick it or tap OK":`Proof at the end: ${t.proof||"\u2014"}`);
   $("remindCard").classList.add("on");
+  if(window.scrollY>120)window.scrollTo({top:0,behavior:"smooth"});
   clearTimeout(remTimer);remTimer=setTimeout(hideRemind,45000);
 }
 function hideRemind(){$("remindCard").classList.remove("on");clearTimeout(remTimer)}
-// Browsers may block sound until the first tap. Speak again on the first tap, and wake the pet.
-let audioUnlocked=false;
-document.addEventListener("pointerdown",()=>{
+// Browsers may block sound until the first tap. Unlock Web Audio + HTMLAudio + wake lock on first gesture.
+let audioUnlocked=false, audioCtx=null;
+function updateRemStatusPill(){
+  const pill=$("remStatusPill");
+  if(!pill)return;
+  const snd=audioUnlocked||(audioCtx&&audioCtx.state==="running");
+  const wk=!!wakeLock;
+  if(snd&&wk)pill.textContent="🔊 Sound ready · ☀ Awake";
+  else if(snd)pill.textContent="🔊 Sound ready";
+  else if(wk)pill.textContent="🔇 Tap for sound · ☀ Awake";
+  else pill.textContent="🔇 Tap to unlock";
+}
+function unlock(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){
+      if(!audioCtx)audioCtx=new AC();
+      if(audioCtx.state==="suspended")audioCtx.resume().then(updateRemStatusPill).catch(()=>{});
+    }
+  }catch(e){}
+  if(!audioUnlocked&&player.paused){
+    try{
+      player.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+      const pr=player.play();
+      if(pr&&typeof pr.then==="function"){
+        pr.then(()=>{audioUnlocked=true;updateRemStatusPill()}).catch(()=>{audioUnlocked=false;updateRemStatusPill()});
+      }else{audioUnlocked=true;updateRemStatusPill()}
+    }catch(e){audioUnlocked=false}
+  }
+  try{if("speechSynthesis" in window)speechSynthesis.getVoices()}catch(e){}
+  updateRemStatusPill();
+}
+function onFirstGesture(){
   lastActive=Date.now();
   if(petSvgEl&&petSvgEl.classList.contains("sleep"))setState("idle");
   unlock();keepAwake();
   if(pendingSpeak){const p=pendingSpeak;pendingSpeak=null;speakNow(p.text,p.lang,p.key,p.vars,p.audio)}
-});
-const unlock=()=>{if(!audioUnlocked){audioUnlocked=true;player.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";player.play().catch(()=>{audioUnlocked=false})}};
+}
+document.addEventListener("touchstart",onFirstGesture,{passive:true});
+document.addEventListener("pointerdown",onFirstGesture,{passive:true});
+document.addEventListener("click",onFirstGesture,{passive:true});
+document.addEventListener("keydown",onFirstGesture,{passive:true});
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 
 /* ---------- ask banner ---------- */
@@ -1213,7 +1459,8 @@ function render(){
   $("greetTitle").textContent="Good "+(viewDate.getHours()<12?"Morning":viewDate.getHours()<18?"Afternoon":"Evening");
   $("greetSub").textContent=viewDate.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
   renderDays();updateYMLabel();updateProgress();
-  const want=(profile?.gender||"girl")+"|"+(profile?.hair||"");
+  if($("brandSub"))$("brandSub").textContent=`${petName()} · Your AI Companion`;
+  const want=(profile?.gender||"girl")+"|"+petType()+"|"+petName()+"|"+getActiveOutfit()+"|"+(Math.max(Number(localStorage.getItem("bahanaRescueStars")||0)||0,Number(localStorage.getItem("stars")||0)||0)>=3?1:0);
   if(want!==petKey){petKey=want;buildPet()}
   renderList();
 }
@@ -1226,6 +1473,71 @@ function endDate(t,day=viewDate){
 const GRACE_MIN=20;
 // Proof-needed task is locked when the 20 minute proof window after its end time is over.
 function isLocked(t,day=viewDate){return !t.done&&!noProof(t)&&new Date()>new Date(endDate(t,day).getTime()+GRACE_MIN*60000)}
+function icsEscape(s){
+  return String(s||"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+}
+function fmtIcsLocal(dt){
+  const p=n=>String(n).padStart(2,"0");
+  return dt.getFullYear()+p(dt.getMonth()+1)+p(dt.getDate())+"T"+p(dt.getHours())+p(dt.getMinutes())+"00";
+}
+function fmtIcsUtc(dt){
+  const p=n=>String(n).padStart(2,"0");
+  return dt.getUTCFullYear()+p(dt.getUTCMonth()+1)+p(dt.getUTCDate())+"T"+p(dt.getUTCHours())+p(dt.getUTCMinutes())+p(dt.getUTCSeconds())+"Z";
+}
+function buildTaskICS(task,dayDate){
+  const base=dayDate||viewDate;
+  const [y,m,d]=iso(base).split("-").map(Number);
+  const sMin=toMin(task.start);
+  const sh=sMin>=0?Math.floor(sMin/60):9,sm=sMin>=0?sMin%60:0;
+  const startDt=new Date(y,m-1,d,sh,sm,0);
+  const eMin=toMin(task.end);
+  let endDt;
+  if(eMin>=0){
+    endDt=new Date(y,m-1,d,Math.floor(eMin/60),eMin%60,0);
+    if(endDt<=startDt)endDt.setDate(endDt.getDate()+1);
+  }else{
+    endDt=new Date(startDt.getTime()+(task.minutes||45)*60000);
+  }
+  const desc=(noProof(task)?"No proof needed":"Proof needed: "+(task.proof||"Your word"))+" | Buddy: "+petName();
+  const uid="bahana-"+String(task.id||Date.now()).replace(/[^A-Za-z0-9_-]/g,"")+"@bahaana.app";
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Bahana//Task Reminder//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:"+uid,
+    "DTSTAMP:"+fmtIcsUtc(new Date()),
+    "DTSTART:"+fmtIcsLocal(startDt),
+    "DTEND:"+fmtIcsLocal(endDt),
+    "SUMMARY:"+icsEscape("Bahana: "+(task.task||"Task")),
+    "DESCRIPTION:"+icsEscape(desc),
+    "BEGIN:VALARM",
+    "TRIGGER:-PT0M",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:"+icsEscape("Time to start: "+(task.task||"Task")),
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+    ""
+  ].join("\r\n");
+}
+function downloadTaskICS(task,dayDate){
+  try{
+    const ics=buildTaskICS(task,dayDate);
+    const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    const slug=String(task.task||"task").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,32)||"task";
+    a.href=url;a.download="bahana-"+slug+".ics";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    bubble("📅 Calendar file ready! Open it to add an alarm to your phone calendar.");
+  }catch(e){
+    bubble("Could not create calendar file. Please try again.");
+  }
+}
 function renderList(){
   const ts=dayTasks(viewDate), now=new Date();
   $("empty").classList.toggle("hidden",ts.length>0);
@@ -1256,10 +1568,18 @@ function renderList(){
     meta.append(time,tag);
     const proof=document.createElement("div");proof.className="proofLine";proof.textContent=noProof(t)?"No proof needed":"Proof needed: "+(t.proof||"—");
     body.append(head,meta,proof);
+    const acts=document.createElement("div");acts.className="taskActions";
     if(!noProof(t)&&!t.done&&!lk){
-      const gp=document.createElement("button");gp.className="rgo";gp.textContent="Give Proof";gp.onclick=()=>startVerify(t);
-      body.append(gp);
+      const gp=document.createElement("button");gp.type="button";gp.className="rgo";gp.textContent="Give Proof";gp.onclick=()=>startVerify(t);
+      acts.append(gp);
     }
+    if(toMin(t.start)>=0){
+      const calBtn=document.createElement("button");calBtn.type="button";calBtn.className="calExpBtn";calBtn.textContent="📅 Add to phone calendar";
+      calBtn.title="Download .ics reminder with alarm for phone calendar";
+      calBtn.onclick=()=>downloadTaskICS(t,viewDate);
+      acts.append(calBtn);
+    }
+    if(acts.childNodes.length)body.append(acts);
     li.append(tick,body);
     return li;
   }));
@@ -1448,7 +1768,18 @@ async function checkProof(text){
     reply="I cannot check your proof now. Please try again.";
   }
   if(ok&&isLocked(t)){ok=false;verifyBuf="";verifyTask=null;mode="idle";ask("");render();const lm=`Time is over for ${t.task}. The task is locked and stays pending.`;bubble(lm);return say(lm,"lock",{task:t.task})}
-  if(ok){verifyBuf="";t.done=true;cancelServerCall(t.id);safeSet("jump");later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);save();verifyTask=null;mode="idle";ask("");render();say(reply);if(queue.length)nextDraft()}
+  if(ok){
+    verifyBuf="";t.done=true;
+    const unlockedNow=recordProvedTask(t);
+    cancelServerCall(t.id);safeSet("jump");later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);
+    save();verifyTask=null;mode="idle";ask("");render();
+    if(unlockedNow.length){
+      const m=unlockedNow[unlockedNow.length-1];
+      const msg=`${reply} Unlocked ${m.badge} & ${m.outfitName} for ${petName()}!`;
+      say(msg);
+    }else{say(reply)}
+    if(queue.length)nextDraft();
+  }
   else{verifyBuf=all;bubble(reply);say(reply)}
 }
 const safeSet=s=>{if(petSvgEl)setState(s)};
@@ -1476,9 +1807,77 @@ function showSummary(){
 }
 
 /* ---------- reminders ---------- */
+let testRemAt=0, testRemTick=null, testRemTimeout=null, testRemCached=null;
+function cancelTestReminder(){
+  testRemAt=0;
+  testRemCached=null;
+  clearInterval(testRemTick);testRemTick=null;
+  clearTimeout(testRemTimeout);testRemTimeout=null;
+  const b=$("testRemBtn");
+  if(b){b.classList.remove("armed");b.textContent="⏱ Test reminder in 1 min"}
+}
+function fireTestReminder(){
+  if(!testRemAt)return;
+  const cached=testRemCached;
+  cancelTestReminder();
+  remTask=null;
+  lastActive=Date.now();
+  if(petSvgEl&&petSvgEl.classList.contains("sleep"))setState("idle");
+  setState("jump");
+  later(()=>{if(petSvgEl&&!talking)setState("idle")},1900);
+  playChime();
+  navigator.vibrate?.([400,150,400]);
+  paintRemPet();
+  $("remDone").classList.add("hidden");
+  $("remTitle").textContent="Test reminder worked!";
+  $("remSub").textContent=`${petName()} says: Sound, chime, and screen wake are active while Bahana is open.`;
+  $("remindCard").classList.add("on");
+  if(window.scrollY>120)window.scrollTo({top:0,behavior:"smooth"});
+  clearTimeout(remTimer);remTimer=setTimeout(hideRemind,45000);
+  notify("Bahana test reminder",`${petName()} says: Mobile reminders are working!`);
+  if(cached&&cached.text){
+    bubble(cached.text);
+    if(cached.audio){
+      playServerAudio(cached.audio,cached.text,lang()).then(res=>{
+        if(res!=="ok"&&res!=="blocked")browserSpeak(cached.text,lang());
+      });
+    }else{
+      browserSpeak(cached.text,lang());
+    }
+  }else{
+    say("Test reminder worked! Your reminders are ready.");
+  }
+}
+function updateTestRemLabel(){
+  if(!testRemAt)return;
+  const left=Math.max(0,Math.ceil((testRemAt-Date.now())/1000));
+  if(left<=0){fireTestReminder();return}
+  const b=$("testRemBtn");
+  if(b){b.classList.add("armed");b.textContent=`⏳ Test in ${left}s (tap to cancel)`}
+}
+$("testRemBtn").onclick=()=>{
+  unlock();keepAwake();
+  if("Notification" in window&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
+  if(testRemAt){cancelTestReminder();bubble("Test reminder canceled.");return}
+  testRemAt=Date.now()+60000;
+  testRemCached=null;
+  const msg="Test reminder worked! Your reminders are ready.";
+  api("/say",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({text:msg,task:"",extra:lang(),speaker:petSpeaker(),localized:false})
+  }).then(r=>{
+    if(testRemAt&&r&&!r.error){testRemCached={text:r.text||msg,audio:r.audio||null}}
+  }).catch(()=>{});
+  updateTestRemLabel();
+  testRemTick=setInterval(updateTestRemLabel,1000);
+  testRemTimeout=setTimeout(fireTestReminder,60050);
+  bubble(`Test reminder set for 1 minute! Keep this screen open — ${petName()} will ring.`);
+};
 function checkReminders(){
   if(!profile)return;
   try{
+    if(testRemAt&&Date.now()>=testRemAt)fireTestReminder();
     const now=new Date(),key=iso(now),ts=dayTasks(now),cur=hm(now),nowMin=toMin(cur);
     const due=ts.find(t=>!t.done&&!t.reminded&&toMin(t.start)>=0&&nowMin>=toMin(t.start));
     if(due){due.reminded=true;save();render();remind(due)}
@@ -1500,11 +1899,19 @@ function checkReminders(){
 setInterval(checkReminders,2000);
 // Keep the screen awake while the app is open, so the timer is not paused by the phone.
 let wakeLock=null;
-async function keepAwake(){try{if("wakeLock" in navigator&&document.visibilityState==="visible"&&!wakeLock)wakeLock=await navigator.wakeLock.request("screen")}catch(e){wakeLock=null}}
-if("wakeLock" in navigator)navigator.wakeLock.addEventListener?.("release",()=>{wakeLock=null});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){wakeLock=null;keepAwake();checkReminders()}});
-window.addEventListener("focus",checkReminders);
-window.addEventListener("pageshow",checkReminders);
+async function keepAwake(){
+  try{
+    if("wakeLock" in navigator&&document.visibilityState==="visible"&&!wakeLock){
+      const wl=await navigator.wakeLock.request("screen");
+      wakeLock=wl;
+      wl.addEventListener("release",()=>{if(wakeLock===wl)wakeLock=null;updateRemStatusPill()});
+      updateRemStatusPill();
+    }
+  }catch(e){wakeLock=null;updateRemStatusPill()}
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){keepAwake();checkReminders()}else{updateRemStatusPill()}});
+window.addEventListener("focus",()=>{keepAwake();checkReminders()});
+window.addEventListener("pageshow",()=>{keepAwake();checkReminders()});
 keepAwake();
 
 /* ---------- calendar ---------- */
@@ -1583,22 +1990,96 @@ function getRescueStars(){
   return Math.max(0,Math.floor(Math.max(Number(localStorage.getItem("bahanaRescueStars")||0)||0,Number(localStorage.getItem("stars")||0)||0)));
 }
 function updateRewardsCard(){
+  syncMilestones();
   const span=$("sumCard2")?.querySelector("span");
   if(!span)return;
+  const total=getProvedTotal();
+  const bCount=getUnlockedBadges().size;
   const s=getRescueStars();
-  if(s>=3)span.textContent=`⭐ ${s} stars · 🧢 Cap unlocked`;
-  else if(s>0)span.textContent=`⭐ ${s} ${s===1?"star":"stars"} · ${3-s} more for pet cap`;
-  else span.textContent="Earn points and unlock rewards";
+  const parts=[`${total} proved`];
+  if(bCount>0)parts.push(`${bCount}/3 badges`);
+  if(s>=3)parts.push("🧢 cap");
+  else if(s>0)parts.push(`⭐ ${s}`);
+  span.textContent=parts.join(" · ");
+}
+function openRewardsModal(){
+  syncMilestones();
+  const total=getProvedTotal();
+  const badges=getUnlockedBadges();
+  const outfits=getUnlockedOutfits();
+  const active=getActiveOutfit();
+  $("rewardsPetName").textContent=petName();
+  $("rewardsPetPreview").innerHTML=petSVG(profile?.gender||"girl",petType(),active);
+  const nextM=PROOF_MILESTONES.find(m=>total<m.count);
+  $("rewardsCount").textContent=nextM?`${total} task${total===1?"":"s"} proved · ${nextM.count-total} more to ${nextM.badge}`:`${total} tasks proved · All milestones unlocked!`;
+  const pct=nextM?Math.min(100,Math.round(total/nextM.count*100)):100;
+  $("rewardsProgBar").style.width=pct+"%";
+
+  const bWrap=$("rewardsBadges");
+  bWrap.replaceChildren();
+  PROOF_MILESTONES.forEach(m=>{
+    const unlocked=badges.has(m.id);
+    const row=document.createElement("div");
+    row.className="rwItem "+(unlocked?"unlocked":"locked");
+    const info=document.createElement("div");info.className="rwItemInfo";
+    const bt=document.createElement("b");bt.textContent=m.badge;
+    const sm=document.createElement("small");sm.textContent=unlocked?m.badgeDesc+" (permanent)":`Prove ${m.count} task${m.count===1?"":"s"} (${Math.max(0,m.count-total)} more)`;
+    info.append(bt,sm);
+    const tag=document.createElement("span");tag.className="rwBadge";tag.textContent=unlocked?"✓ Unlocked":`${m.count} proved`;
+    row.append(info,tag);
+    bWrap.append(row);
+  });
+  const rescueStars=getRescueStars();
+  const rRow=document.createElement("div");
+  rRow.className="rwItem "+(rescueStars>=3?"unlocked":"locked");
+  const rInfo=document.createElement("div");rInfo.className="rwItemInfo";
+  const rB=document.createElement("b");rB.textContent="🧢 Kal Se Rescue Cap";
+  const rS=document.createElement("small");rS.textContent=rescueStars>=3?`Unlocked with ⭐ ${rescueStars} stars (permanent)`:`Earn 3 rescue stars (${3-rescueStars} more)`;
+  rInfo.append(rB,rS);
+  const rTag=document.createElement("span");rTag.className="rwBadge";rTag.textContent=rescueStars>=3?"✓ Unlocked":`⭐ ${rescueStars}/3`;
+  rRow.append(rInfo,rTag);
+  bWrap.append(rRow);
+
+  const oWrap=$("rewardsOutfits");
+  oWrap.replaceChildren();
+  const noneRow=document.createElement("div");
+  noneRow.className="rwItem unlocked";
+  const nInfo=document.createElement("div");nInfo.className="rwItemInfo";
+  const nB=document.createElement("b");nB.textContent="Classic Look";
+  const nS=document.createElement("small");nS.textContent="Default collar & bow";
+  nInfo.append(nB,nS);
+  const nBtn=document.createElement("button");nBtn.type="button";nBtn.className="rwWearBtn"+(active==="none"?" active":"");
+  nBtn.textContent=active==="none"?"Wearing":"Wear";
+  nBtn.onclick=()=>{localStorage.setItem("bahanaActiveOutfit","none");petKey="";buildPet();openRewardsModal()};
+  noneRow.append(nInfo,nBtn);
+  oWrap.append(noneRow);
+
+  PROOF_MILESTONES.forEach(m=>{
+    const unlocked=outfits.has(m.outfitId);
+    const isWearing=active===m.outfitId;
+    const row=document.createElement("div");
+    row.className="rwItem "+(unlocked?"unlocked":"locked");
+    const info=document.createElement("div");info.className="rwItemInfo";
+    const bt=document.createElement("b");bt.textContent=m.outfitName;
+    const sm=document.createElement("small");sm.textContent=unlocked?"Unlocked permanently":`Unlocks at ${m.count} proved task${m.count===1?"":"s"}`;
+    info.append(bt,sm);
+    if(unlocked){
+      const wb=document.createElement("button");wb.type="button";wb.className="rwWearBtn"+(isWearing?" active":"");
+      wb.textContent=isWearing?"Wearing":"Wear";
+      wb.onclick=()=>{localStorage.setItem("bahanaActiveOutfit",m.outfitId);petKey="";buildPet();openRewardsModal()};
+      row.append(info,wb);
+    }else{
+      const lk=document.createElement("span");lk.className="rwBadge";lk.textContent="Locked";
+      row.append(info,lk);
+    }
+    oWrap.append(row);
+  });
+  $("rewardsModal").classList.remove("hidden");
 }
 $("sumCard1").onclick=showSummary;
-$("sumCard2").onclick=()=>{
-  const s=getRescueStars();
-  const done=dayTasks(viewDate).filter(t=>t.done).length;
-  const pts=done*10;
-  if(s>=3)bubble(`You have ${pts} task points, ⭐ ${s} rescue stars, and your pet's 🧢 cap is unlocked!`);
-  else if(s>0)bubble(`You have ${pts} task points and ⭐ ${s} rescue ${s===1?"star":"stars"}. ${3-s} more for your pet's cap!`);
-  else bubble("Finish tasks for points, or use I'm stuck to earn stars for your pet's cap.");
-};
+$("sumCard2").onclick=openRewardsModal;
+$("rewardsClose").onclick=()=>$("rewardsModal").classList.add("hidden");
+$("rewardsModal").addEventListener("click",e=>{if(e.target===$("rewardsModal"))$("rewardsModal").classList.add("hidden")});
 $("bnavHome").onclick=()=>{pickCalDate(new Date());window.scrollTo({top:0,behavior:"smooth"})};
 $("bnavTrophy").onclick=()=>showSummary();
 $("bnavChart").onclick=()=>updateProgress();
@@ -1736,24 +2217,46 @@ $("callTestBtn").onclick=async()=>{
     $("callMsg").textContent=err.message||"Test call failed.";
   }
 };
+function paintPetTypes(){
+  const g=$("petTypeGrid");
+  if(!g)return;
+  g.replaceChildren(...PET_SPECIES.map(([id,emoji,label])=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.dataset.pet=id;
+    b.className=id===obPetType?"sel":"";
+    const pv=document.createElement("div");pv.className="ptMini";
+    pv.innerHTML=petSVG(obGender||"girl",id,"none");
+    const lbl=document.createElement("span");lbl.textContent=emoji+" "+label;
+    b.append(pv,lbl);
+    b.onclick=()=>{obPetType=id;paintPetTypes()};
+    return b;
+  }));
+}
 function openOnboard(){
   obLang=profile?.lang||obLang||"en-IN";
   obGender=profile?.gender||obGender||"girl";
+  obPetType=profile?.petType||obPetType||"dog";
+  obPetName=profile?.petName||obPetName||"Coco";
   if(!profile)obLang="en-IN";
   $("onboard").scrollTop=0;
   window.scrollTo(0,0);
   document.querySelectorAll("#genderGrid button").forEach(b=>b.classList.toggle("sel",b.dataset.gender===obGender));
+  if($("petNameInput"))$("petNameInput").value=obPetName;
+  paintPetTypes();
   paintLangs();
   loadCallSettings();
   $("onboard").classList.remove("hidden");
 }
 $("settings").onclick=openOnboard;
-document.querySelectorAll("#genderGrid button").forEach(b=>b.onclick=()=>{obGender=b.dataset.gender;document.querySelectorAll("#genderGrid button").forEach(x=>x.classList.toggle("sel",x===b))});
+document.querySelectorAll("#genderGrid button").forEach(b=>b.onclick=()=>{obGender=b.dataset.gender;document.querySelectorAll("#genderGrid button").forEach(x=>x.classList.toggle("sel",x===b));paintPetTypes()});
 $("langNext").onclick=()=>{
   unlock();
   obGender=obGender||"girl";
   obLang=obLang||"en-IN";
-  profile={gender:obGender,lang:obLang};
+  obPetType=obPetType||"dog";
+  obPetName=($("petNameInput")?.value||"").trim()||"Coco";
+  profile={gender:obGender,lang:obLang,petType:obPetType,petName:obPetName};
   localStorage.setItem("saathiSetupComplete","true");
   localStorage.setItem("saathiProfile",JSON.stringify(profile));
   $("onboard").classList.add("hidden");$("app").classList.remove("hidden");
@@ -1837,7 +2340,10 @@ if(!profile || !validLanguages.has(profile.lang)){
   obGender="girl";
   obLang="en-IN";
 }
+paintPetTypes();
 paintLangs();
+syncMilestones();
+updateRemStatusPill();
 const splashDuration=matchMedia("(prefers-reduced-motion: reduce)").matches?350:1700;
 setTimeout(()=>{
   $("splash").classList.add("out");
